@@ -1,0 +1,109 @@
+---
+layout: none
+permalink: /estado-vial/
+title: "Estado vial de Colombia: novedades, obras y restricciones"
+description: "Estado de las vías de Colombia por corredor y tramo: novedades (accidentes, derrumbes, cierres, paros), obras y restricciones vigentes, con fuente, ubicación y hora. Se actualiza en cada corte de Vial Core."
+lang: es
+---
+<!doctype html>
+<html lang="es">
+<head>
+{% include analytics.html %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Estado vial de Colombia: novedades, obras y restricciones | ATIEMPPO</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="https://atiemppo.com/estado-vial/">
+  <link rel="alternate" hreflang="es" href="https://atiemppo.com/estado-vial/">
+  <link rel="alternate" hreflang="x-default" href="https://atiemppo.com/estado-vial/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="ATIEMPPO">
+  <meta property="og:title" content="Estado vial de Colombia | ATIEMPPO">
+  <meta property="og:description" content="Novedades, obras y restricciones vigentes en las vías de Colombia, por corredor y tramo, con fuente y hora.">
+  <meta property="og:url" content="https://atiemppo.com/estado-vial/">
+  <meta property="og:image" content="https://atiemppo.com/assets/images/logo-atiemppo.png">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://atiemppo.com/estado-vial/#webpage",
+    "url": "https://atiemppo.com/estado-vial/",
+    "name": "Estado vial de Colombia: novedades, obras y restricciones",
+    "description": "{{ page.description }}",
+    "inLanguage": "es-CO",
+    "isPartOf": {"@type": "WebSite", "name": "ATIEMPPO", "url": "https://atiemppo.com/"},
+    "publisher": {"@type": "Organization", "name": "ATIEMPPO", "url": "https://atiemppo.com/", "logo": "https://atiemppo.com/assets/images/logo-atiemppo.png"},
+    "about": [{"@type": "Thing", "name": "Estado de las vías en Colombia"}, {"@type": "Thing", "name": "Transporte de carga por carretera"}],
+    "spatialCoverage": {"@type": "Country", "name": "Colombia"}
+  }
+  </script>
+  <link rel="preconnect" href="https://kpdlneddaqvkpwfbqejk.supabase.co" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/assets/css/site-foundation.css?v=20261031"/>
+  <link rel="stylesheet" href="/estado-vial/styles.css?v=20261129a">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="/estado-vial/app.js?v=20261129a" defer></script>
+</head>
+<body>
+  {% include header.html %}
+
+  <main id="main-content" class="ev">
+    <header class="ev-hero">
+      <div class="ev-wrap ev-hero-grid">
+        <div>
+          <p class="ev-eyebrow">Operación vial · Colombia</p>
+          <h1>Estado vial de Colombia</h1>
+          <p class="ev-lede">Novedades, obras y restricciones vigentes en la red vial, organizadas por corredor y tramo. Cada registro indica su ubicación, la fuente, la hora del último reporte y desde cuándo está vigente.</p>
+        </div>
+        <dl class="ev-cut" aria-label="Corte de datos">
+          <div><dt>Corte</dt><dd id="ev-cut">Cargando…</dd></div>
+          <div><dt>Evaluado</dt><dd id="ev-cut-time">—</dd></div>
+          <div><dt>Consultado</dt><dd id="ev-fetched">—</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="ev-wrap ev-summary" aria-labelledby="ev-summary-title">
+      <h2 id="ev-summary-title" class="ev-sr">Resumen</h2>
+      <p id="ev-summary" class="ev-summary-text" aria-live="polite">Cargando el estado vial del corte vigente…</p>
+      <noscript><p class="ev-summary-text">Esta página carga el estado vial en su navegador. Active JavaScript para ver las novedades, obras y restricciones vigentes.</p></noscript>
+      <div class="ev-counters" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="ev-chip is-active" data-cat="todas" aria-pressed="true">Todo <span id="ev-n-todas">–</span></button>
+        <button type="button" class="ev-chip ev-c-novedad" data-cat="novedad" aria-pressed="false">Novedades <span id="ev-n-novedad">–</span></button>
+        <button type="button" class="ev-chip ev-c-obra" data-cat="obra" aria-pressed="false">Obras <span id="ev-n-obra">–</span></button>
+        <button type="button" class="ev-chip ev-c-restriccion" data-cat="restriccion" aria-pressed="false">Restricciones <span id="ev-n-restriccion">–</span></button>
+      </div>
+      <label class="ev-search"><span>Buscar corredor, tramo o municipio</span>
+        <input id="ev-q" type="search" placeholder="Ej.: Villavicencio, Ruta 4006, Medellín" autocomplete="off"></label>
+    </section>
+
+    <section class="ev-wrap ev-map-wrap" aria-labelledby="ev-map-title">
+      <h2 id="ev-map-title">Mapa de tramos</h2>
+      <div id="ev-map" class="ev-map" role="region" aria-label="Mapa de novedades, obras y restricciones"></div>
+      <p class="ev-legend"><span class="ev-dot ev-c-novedad"></span>Novedad <span class="ev-dot ev-c-obra"></span>Obra <span class="ev-dot ev-c-restriccion"></span>Restricción</p>
+    </section>
+
+    <section class="ev-wrap" aria-labelledby="ev-list-title">
+      <h2 id="ev-list-title">Por corredor y tramo</h2>
+      <div id="ev-status" class="ev-status" role="status" aria-live="polite"></div>
+      <div id="ev-list"></div>
+    </section>
+
+    <section class="ev-wrap ev-notes" aria-labelledby="ev-notes-title">
+      <h2 id="ev-notes-title">Cómo leer esta página</h2>
+      <dl>
+        <div><dt>Novedad</dt><dd>Hecho en la vía: accidente, derrumbe, cierre, paso restringido o paro. Sigue vigente mientras el seguimiento de cada corte encuentre señales; si una revisión dirigida no encuentra señales, el caso se marca como habilitado.</dd></div>
+        <div><dt>Obra</dt><dd>Intervención en la vía con ubicación y tramo en el grafo vial. Sigue vigente hasta que se reporte terminada o llegue su fecha de fin.</dd></div>
+        <div><dt>Restricción</dt><dd>Medida de tránsito definida por una norma o autoridad (horarios, tipos de vehículo, eventos). Rige según lo que establece la norma.</dd></div>
+        <div><dt>Cortes</dt><dd>Vial Core publica dos cortes al día: mañana y 2:00 p. m. (hora de Bogotá). La página se actualiza sola con cada corte.</dd></div>
+      </dl>
+      <p>Antes de despachar, confirme el estado con la fuente indicada en cada registro o con la línea #767 de INVÍAS. ¿Necesita esta información para su operación? Escríbanos a <a href="mailto:juanmatiz@atiemppo.co">juanmatiz@atiemppo.co</a>.</p>
+    </section>
+  </main>
+
+  {% include footer.html %}
+</body>
+</html>
