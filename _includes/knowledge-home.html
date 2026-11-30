@@ -8,11 +8,13 @@
   {%- assign kh_sicetac_alt = "Pencil illustration on a black field: a freight truck crosses a mountain highway while blue route diagrams float above the road." -%}
   {%- assign kh_talks_alt = "Pencil illustration of a conference hall: a speaker at the podium faces the audience, and the screen shows a blue route diagram." -%}
   {%- assign kh_consult_alt = "Conceptual illustration of a logistics region, relationships between market participants and possible future scenarios" -%}
+  {%- assign kh_index_alt = "Infographic titled Three freight patterns. Monthly RNDC loading and unloading index for configuration 3S3, from January 2025 through September 2026, for Buenaventura, Barranquilla and Bogotá, D.C. It compares manifests originating in each city with manifests destined there." -%}
 {%- else -%}
   {%- assign kh_courses_alt = "Ilustración a lápiz de un taller de IA: una persona señala un diagrama de proceso en azul en el tablero y los participantes trabajan en portátiles." -%}
   {%- assign kh_sicetac_alt = "Ilustración a lápiz sobre fondo negro: un tractocamión recorre una vía de montaña y unos diagramas de rutas en azul flotan sobre el camino." -%}
   {%- assign kh_talks_alt = "Ilustración a lápiz de un auditorio: una persona habla desde el podio ante el público y la pantalla muestra un diagrama de rutas en azul." -%}
   {%- assign kh_consult_alt = "Ilustración conceptual: territorio logístico, relaciones entre actores y posibles escenarios de mercado" -%}
+  {%- assign kh_index_alt = "Infografía Tres comportamientos de la carga. Serie mensual del índice de cargue y descargue del RNDC, configuración 3S3, de enero de 2025 a septiembre de 2026, para Buenaventura, Barranquilla y Bogotá, D.C. Compara los manifiestos con origen en cada ciudad y los manifiestos con destino en ella." -%}
 {%- endif -%}
 <section class="knowledge-hero knowledge-training-hero" aria-labelledby="knowledge-title">
   <div class="container knowledge-training-opening">
@@ -43,10 +45,13 @@
       {% if kh.reports_language != '' %}<p class="knowledge-reports-language">{{ kh.reports_language }}</p>{% endif %}
       <a class="btn knowledge-reports-action" href="{{ kh.reports_url }}">{{ kh.reports_action }} <span aria-hidden="true">→</span></a>
     </div>
-    <a class="knowledge-reports-example" href="/reportes/indice-cargue-descargue-rndc/#infografia" hreflang="es">
-      <img src="/reportes/indice-cargue-descargue-rndc/infografia-cargue-descargue-rndc.png" width="1440" height="1800" loading="lazy" decoding="async" alt=""/>
-      <span>{{ kh.reports_example }} <span aria-hidden="true">→</span></span>
-    </a>
+    <div class="knowledge-reports-feature">
+      <a class="knowledge-reports-example" href="/reportes/indice-cargue-descargue-rndc/#infografia" hreflang="es">
+        <img src="/reportes/indice-cargue-descargue-rndc/infografia-cargue-descargue-rndc.png" width="1440" height="1800" loading="lazy" decoding="async" alt="{{ kh_index_alt }}"/>
+        <span>{{ kh.reports_example }} <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="knowledge-reports-text" href="https://atiemppo.com/reportes/indice-cargue-descargue-rndc/report.md" hreflang="es">Versión textual</a>
+    </div>
   </div>
 </section>
 

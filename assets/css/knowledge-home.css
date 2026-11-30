@@ -307,6 +307,29 @@
   border-color: #dadada;
 }
 
+.knowledge-reports-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+.knowledge-home .knowledge-reports .knowledge-reports-text {
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.knowledge-home .knowledge-reports .knowledge-reports-text:hover {
+  text-decoration-thickness: 2px;
+}
+
 .knowledge-reports .knowledge-reports-example {
   display: grid;
   grid-template-columns: minmax(0, 136px) minmax(0, 1fr);
