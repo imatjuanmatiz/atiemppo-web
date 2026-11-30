@@ -1,0 +1,58 @@
+---
+layout: none
+title: "Definiciones de los reportes RNDC y SICETAC"
+description: "Diccionario público de ATIEMPPO para leer y citar los reportes de transporte de carga en Colombia: RNDC, SICETAC, valor en plaza, índice de cargue y descargue, y cómo interpretar una cifra."
+lang: es-CO
+canonical: https://atiemppo.com/reportes/definiciones/
+permalink: /reportes/definiciones/
+---
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+{% include analytics.html %}
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>{{ page.title | escape }} | ATIEMPPO</title>
+<meta name="description" content="{{ page.description | escape }}"/>
+<link rel="canonical" href="{{ page.canonical }}"/>
+<link rel="alternate" type="text/markdown" href="https://atiemppo.com/reportes/definiciones/report.md" title="Definiciones de los reportes RNDC y SICETAC"/>
+<meta property="og:title" content="{{ page.title | escape }}"/>
+<meta property="og:description" content="{{ page.description | escape }}"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="{{ page.canonical }}"/>
+<meta property="og:locale" content="es_CO"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/site-foundation.css?v=20261021"/>
+<style>
+.definiciones{box-sizing:border-box;width:min(48rem,100%);margin:0 auto;padding:28px 22px 72px;color:#142033;font:400 1.0625rem/1.65 "Instrument Sans",system-ui,sans-serif}
+.definiciones-tools{margin:0 0 1.25rem;font-size:.95rem}
+.definiciones-tools a{color:#1f4e79}
+.definiciones h1{margin:0 0 .6em;font-family:"DM Serif Display",serif;font-size:clamp(2rem,4vw,2.75rem);font-weight:400;line-height:1.15;color:#15385a}
+.definiciones h2{margin:2rem 0 .6rem;font-size:1.45rem;line-height:1.25;color:#15385a}
+.definiciones h3{margin:1.5rem 0 .4rem;font-size:1.12rem;line-height:1.3;color:#15385a}
+.definiciones p,.definiciones li{overflow-wrap:anywhere}
+.definiciones a{color:#1f4e79}
+.definiciones a:hover{text-decoration:underline}
+.definiciones table{border-collapse:collapse;width:100%;margin:1rem 0 1.5rem;font-size:.95rem}
+.definiciones th,.definiciones td{padding:10px 12px;border-bottom:1px solid #d5dfe7;text-align:left;vertical-align:top}
+.definiciones th{background:#edf3f7;color:#18364d}
+.definiciones tr:last-child td{border-bottom:0}
+@media (max-width:720px){
+  .definiciones{padding:20px 16px 56px}
+  .definiciones table{display:block;overflow-x:auto}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTermSet","name":"Definiciones de los reportes RNDC y SICETAC","description":"Diccionario público de ATIEMPPO para leer y citar los reportes de transporte de carga en Colombia: RNDC, SICETAC, valor en plaza, índice de cargue y descargue, y cómo interpretar una cifra.","url":"https://atiemppo.com/reportes/definiciones/","inLanguage":"es-CO","hasDefinedTerm":[{"@type":"DefinedTerm","name":"RNDC","description":"Registro Nacional de Despachos de Carga del Ministerio de Transporte. Describe la actividad declarada. Un movimiento por carretera puede tener varias remesas.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"SICETAC o SICE-TAC","description":"Sistema de Información de Costos Eficientes para el Transporte Automotor de Carga. Las referencias de costo dependen del corte, la variante, el vehículo, la carga, la carrocería, la condición y las horas logísticas.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"DIVIPOLA y MGN","description":"Codificación político-administrativa de Colombia y marco de geometrías territoriales del DANE. Conserva el nivel (municipio, departamento u otro) y la versión del catálogo.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"ACPM","description":"Aceite combustible para motores (diésel), en pesos colombianos por galón. Se indica ciudad, vigencia y si el valor es una referencia observada o un supuesto de escenario.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"OD, dirección y código territorial","description":"Ruta ordenada origen → destino. Para cruzar reportes, los códigos se normalizan como texto DANE de 8 dígitos, en la forma origen8-destino8. El municipio padre usa los primeros cinco dígitos cuando la ficha define ese nivel. El departamento conserva los dos dígitos, con ceros a la izquierda. 11001000-76109000 y 76109000-11001000 son dos sentidos distintos.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"Variante de vía (rutasid)","description":"Una misma OD puede tener varias variantes en el catálogo SICETAC, con diferencias de distancia, terreno, peajes o vías. Para cotizar se elige la variante explícita. Antes de sumar actividad del RNDC hay que resolver esa relación de una OD con varias vías.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"Viajes RNDC","description":"Suma de los viajes reportados en las estadísticas, con los filtros del informe. Los viajes con valor pagado cero son una categoría distinta y solo entran en un denominador de viajes pagados cuando la ficha lo indica.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"Toneladas y galones","description":"Las toneladas son métricas (kilogramos divididos entre 1.000). Los galones miden el volumen líquido. Peso, volumen y conteo se mantienen separados.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"Valor pagado RNDC","description":"Suma de los valores pagados reportados, en pesos colombianos nominales, salvo que el estudio aplique un deflactor. El costo unitario agregado divide esos pesos entre las toneladas o los viajes válidos del mismo universo.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"Viaje vacío, valor cero y contenedor vacío","description":"Son categorías distintas. El viaje vacío suma los viajes cuya operación se declara como vacía. Un contenedor vacío transportado es una categoría de carga en SICETAC. Un viaje con valor cero solo describe el pago registrado.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"Valor en plaza","description":"Estimación del pago típico de mercado, en pesos colombianos por movimiento, por mes, OD, configuración y tipo de carga. Puede apoyarse en remesas, en la estadística o en una mezcla, según la edición. Otros estudios usan poblaciones y estimadores propios. El método y el corte se leen en la ficha que se esté citando.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"Movilización y valor-hora SICETAC","description":"La movilización (valormoviliza) es el valor de referencia del recorrido, en pesos por viaje. El valor-hora es el costo de referencia por hora logística, para la variante y la categoría. En un escenario lineal, el valor con H horas es la movilización más H veces el valor-hora. Para una consulta operativa se usan las reglas y los parámetros del producto que la calcula.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"Horas logísticas y horas operativas","description":"Las logísticas son espera y operación de cargue o descargue por viaje. H0, H2 y H8 son escenarios de 0, 2 y 8 horas adicionales. Las operativas mensuales son la capacidad del vehículo usada para repartir costos fijos. El escenario de 230 horas de los informes parte de 182 ordinarias más 48 extra, según el corte normativo de julio de 2026 que documentan sus fuentes.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"Diferencias, participaciones e índices","description":"La diferencia absoluta es actual menos base, en la unidad original. La variación relativa es 100 × (actual / base − 1), con base positiva y comparable. La participación es 100 × parte / total. Los puntos porcentuales restan dos porcentajes. Un índice base 100 transforma cada serie según su canasta; sobre un par comparable se calcula como 100 × actual / base. El cambio entre dos meses del índice puede expresarse como resta en puntos o como cociente en porcentaje: hay que decir cuál se usó.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"Referencia, escenario, estimación y pronóstico","description":"Observado es un registro con soporte en la fuente. Derivado es un agregado o una razón calculada. Referencia SICETAC es un costo oficial o su índice. Estimado es una inferencia o un proxy. Escenario es un resultado condicional. Pronóstico es un valor de fecha futura emitido con un corte de información. Un backtest documenta el desempeño retrospectivo.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"},{"@type":"DefinedTerm","name":"Cobertura","description":"Se reportan el denominador, el grano y el filtro. Pueden ser pares OD, variantes de vía, combinaciones de ruta y configuración, productos, filas o geometrías. Que una canasta de costos esté cubierta y que una línea aparezca en el mapa son comprobaciones distintas.","inDefinedTermSet":"https://atiemppo.com/reportes/definiciones/"}]}</script>
+</head>
+<body>
+{% include header.html lang="es" %}
+<main id="main-content" class="definiciones">
+<p class="definiciones-tools"><a href="/reportes/">Reportes</a> · <a href="report.md">Versión textual</a></p>
+{% capture definiciones_md %}{% include_relative report.md %}{% endcapture %}
+{{ definiciones_md | markdownify }}
+</main>
+{% include footer.html lang="es" %}
+</body>
+</html>
