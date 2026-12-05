@@ -48,7 +48,7 @@ sitemap: false
     {%- endunless -%}
   {%- endif -%}
 {%- endfor -%}
-{%- assign text_reports = '/reportes/scorecard-datos-transporte/report.md,/reportes/indice-cargue-descargue-rndc/report.md,/reportes/definiciones/report.md,/reportes/llms.txt' | split: ',' -%}
+{%- assign text_reports = '/reportes/scorecard-datos-transporte/report.md,/reportes/indice-cargue-descargue-rndc/report.md,/reportes/definiciones/report.md,/reportes/impacto-diesel-rutas-sicetac-202612/report.md,/reportes/llms.txt' | split: ',' -%}
 {%- for path in text_reports -%}
   {%- assign key = path | prepend: '|' | append: '|' -%}
   {%- unless seen_urls contains key -%}<url><loc>{{ path | absolute_url | xml_escape }}</loc></url>{%- endunless -%}
