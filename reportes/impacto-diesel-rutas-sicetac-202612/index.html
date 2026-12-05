@@ -178,6 +178,12 @@ function table(headers,rows,caption=''){
     (rows.length?rows.map(row=>'<tr>'+row.map((cell,i)=>i===0?'<th scope="row">'+cell+'</th>':'<td>'+cell+'</td>').join('')+'</tr>').join(''):
      '<tr><td colspan="'+headers.length+'">Sin coincidencias para estos filtros.</td></tr>')+'</tbody></table>';
 }
+function populateBody(){
+  const before=$('body').value;
+  const permitted=A.config.filter(r=>r.vehiculo===$('vehicle').value).map(r=>r.categoria);
+  put('body',Object.entries(A.categories).filter(([k])=>permitted.includes(k)).map(([k,v])=>option(k,v)).join(''));
+  if(permitted.includes(before)) $('body').value=before;
+}
 function bars(target,rows,factor){
   const values=rows.map(r=>[r.zona_destino,r.h8_pct_mean*factor,r.h8_pct_p90*factor]);
   const max=Math.max(1,...values.flatMap(v=>v.slice(1)));
