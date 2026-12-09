@@ -10,10 +10,29 @@
   var defaultSubmitLabel = submitButton ? submitButton.textContent : "";
   var origin = form.querySelector('[name="origen"]');
   if (origin && typeof window.atiemppoContactOrigin === "function") origin.value = window.atiemppoContactOrigin();
-  // .bruno-link is the menu button. Rewrite only real WhatsApp anchors.
+
+  var legacyMap = {
+    "consultoria-mercado": "consultoria",
+    "consultoria-red": "consultoria",
+    "consultoria-costos": "consultoria",
+    "consultoria-operacion": "consultoria",
+    "consultoria-politica": "consultoria",
+    "cuenta-gratuita-atica": "sesion-red",
+    "base-sicetac": "sesion-red",
+    "indice-red": "sesion-red",
+    "api-sicetac": "sesion-red",
+    "cotizador": "agentes",
+    "profe-bruno": "taller-equipo",
+    "sesion-gerentes": "taller-equipo",
+    "conferencia-datos": "conferencias",
+    "descubre-ia": "taller-equipo",
+    "curso-personal": "acompanamiento-ia",
+    "estrategia-ia": "consultoria",
+    "reportes-vivos": "consultoria"
+  };
+
   var brunoLinks = [];
   var inline = typeof form.dataset.contactInline !== "undefined";
-  // Inline forms share the page with contextual Bruno menus for other services.
   var brunoAnchors = inline ? [] : document.querySelectorAll("[data-bruno-menu] a[href]");
   Array.prototype.forEach.call(brunoAnchors, function (link) {
     var href = link.href;
@@ -25,42 +44,62 @@
     }
     brunoLinks.push({ link: link, href: href });
   });
-  // Register before link updates so a bad href cannot drop the mensaje prefix.
+
   form.addEventListener("formdata", function (event) {
     if (typeof window.atiemppoContactOrigin === "function") event.formData.set("origen", window.atiemppoContactOrigin());
     if (!service || !service.value) return;
     var label = service.options[service.selectedIndex].text;
     event.formData.set("mensaje", (en ? "Service: " : "Servicio: ") + label + "\n\n" + (event.formData.get("mensaje") || ""));
   });
+
   var hints = en ? {
-    "profe-bruno": "What task would you like to improve? Tell us where you are starting.",
-    "acompanamiento-ia": "What does your team do today, and what would you like to improve?",
-    "conferencias": "Who is the event for? Include the date, city or format if you know them.",
-    "sesion-red": "What routes, costs or transport changes would you like to discuss?",
-    "taller-equipo": "What task would you like to practise, and who would participate?"
+    "taller-equipo": "How many people are on the team and what daily tasks would you like to practise?",
+    "consultoria": "What decision, cost, network or operational question do you want to accelerate?",
+    "agentes": "Which recurring task and data sources should the agent handle?",
+    "conferencias": "Who is the audience, and do you have a target date or city?",
+    "sesion-red": "Which routes, SICETAC references or transport indicators do you need?",
+    "acompanamiento-ia": "What does your team do today and what skills do you want to build?"
   } : {
-    "profe-bruno": "¿Qué tarea personal te gustaría mejorar? Cuéntanos desde dónde empiezas.",
-    "acompanamiento-ia": "¿Qué hace tu equipo hoy y qué les gustaría mejorar?",
-    "conferencias": "¿Para quién es el evento? Si ya tienes fecha, ciudad o modalidad, cuéntanos.",
-    "sesion-red": "¿Qué rutas, costos o cambios del transporte te gustaría revisar?",
-    "taller-equipo": "¿Qué tarea quieren practicar y quiénes participarían?"
+    "taller-equipo": "¿Cuántas personas participarían y qué tareas del día a día quieren trabajar?",
+    "consultoria": "¿Qué pregunta de costos, red, mercado u operación quieres acelerar con IA?",
+    "agentes": "¿Qué proceso repetitivo y qué fuentes de datos quieres resolver con un agente propio?",
+    "conferencias": "¿Para quién es el evento? Si ya tienes fecha, ciudad o modalidad, inclúyelas.",
+    "sesion-red": "¿Qué rutas, referencias SICETAC o análisis de red necesitas revisar?",
+    "acompanamiento-ia": "¿Qué hace tu equipo hoy y qué capacidades en IA y datos quieren fortalecer?"
   };
+
+  var requestLabels = en ? {
+    "taller-equipo": "Request Workshop + Bruno proposal",
+    "consultoria": "Request AI-Accelerated Consulting call",
+    "agentes": "Explore a custom AI agent",
+    "conferencias": "Enquire about a keynote talk",
+    "sesion-red": "Consult on SICETAC & transport data",
+    "acompanamiento-ia": "Request team training proposal"
+  } : {
+    "taller-equipo": "Solicitar propuesta de Workshop + Bruno",
+    "consultoria": "Solicitar Consultoría Acelerada con IA",
+    "agentes": "Evaluar un agente de IA propio",
+    "conferencias": "Consultar una conferencia",
+    "sesion-red": "Consultar sobre SICETAC y datos",
+    "acompanamiento-ia": "Solicitar propuesta de formación"
+  };
+
   if (service) {
-    if (!Array.prototype.some.call(service.options, function (o) { return o.value === "reportes-vivos"; })) {
-      var option = document.createElement("option");
-      option.value = "reportes-vivos";
-      option.textContent = en ? "Living reports for my company" : "Reportes Vivos para mi empresa";
-      service.appendChild(option);
-    }
     var requested = new URLSearchParams(window.location.search).get("servicio");
-    if (requested && Array.prototype.some.call(service.options, function (o) { return o.value === requested; })) service.value = requested;
-    var defaultHint = message ? message.placeholder : "";
-    var languageLink = document.querySelector('.global-language');
+    if (requested) {
+      var mapped = legacyMap[requested] || requested;
+      if (Array.prototype.some.call(service.options, function (o) { return o.value === mapped; })) {
+        service.value = mapped;
+      }
+    }
+
+    var defaultHelp = help ? help.textContent : "";
+    var languageLink = document.querySelector(".global-language");
     var translationHref = languageLink ? languageLink.href : "";
+
     function updateLanguageLink() {
-      if (!languageLink) return;
+      if (!languageLink || !translationHref) return;
       var translation = new URL(translationHref);
-      // Share only a supported service choice; never copy entered contact details.
       translation.search = "";
       if (service.value) translation.searchParams.set("servicio", service.value);
       var home = translation.pathname === "/" || translation.pathname === "/en/";
@@ -69,34 +108,38 @@
       translation.hash = (home || contact) && (window.location.hash === "#contacto" || (home && service.value)) ? "contacto" : "";
       languageLink.href = translation.href;
     }
+
     function updateHint() {
-      var hint = hints[service.value] || defaultHint;
-      if (message) message.placeholder = hint;
+      var hint = hints[service.value] || defaultHelp;
       if (help) help.textContent = hint;
-      var requestLabels = en ? {
-        "conferencias": "Enquire about a specialized talk",
-        "taller-equipo": "Request a workshop proposal",
-        "acompanamiento-ia": "Request specialized team support"
-      } : {
-        "conferencias": "Consultar una conferencia especializada",
-        "taller-equipo": "Solicitar propuesta de workshop",
-        "acompanamiento-ia": "Solicitar acompañamiento especializado"
-      };
       if (submitButton) submitButton.textContent = requestLabels[service.value] || defaultSubmitLabel;
       brunoLinks.forEach(function (entry) {
         if (!service.value) { entry.link.href = entry.href; return; }
         var label = service.options[service.selectedIndex].text;
         var url = new URL(entry.href);
-        url.searchParams.set("text", en ? "Hi, I am interested in " + label + ". I would like to discuss the scope and arrange a meeting." : "Hola, me interesa " + label + ". Quiero conocer el alcance y coordinar una reunión.");
+        url.searchParams.set("text", en ? "Hi, I am interested in " + label + ". I would like to discuss scope and next steps." : "Hola, me interesa " + label + ". Quiero conocer el alcance y coordinar el siguiente paso.");
         entry.link.href = url.href;
       });
       updateLanguageLink();
     }
+
+    // Allow CTA buttons with data-select-service to pre-select the right offer when jumping to #contacto.
+    document.addEventListener("click", function (event) {
+      var trigger = event.target && event.target.closest ? event.target.closest("[data-select-service]") : null;
+      if (!trigger) return;
+      var targetService = trigger.getAttribute("data-select-service");
+      if (targetService && Array.prototype.some.call(service.options, function (o) { return o.value === targetService; })) {
+        service.value = targetService;
+        updateHint();
+      }
+    });
+
     updateHint();
     service.addEventListener("change", updateHint);
     window.addEventListener("hashchange", updateLanguageLink);
     if (languageLink) languageLink.addEventListener("click", updateLanguageLink);
   }
+
   var endpoint = form.dataset.googleScriptUrl;
   if (endpoint) form.action = endpoint;
   var userAgent = form.querySelector('input[name="user_agent"]');
