@@ -263,16 +263,16 @@
 
     <div class="h27-eco-feature">
       <div>
-        <p class="eyebrow">{{ h.ecosystem.featured_report_eyebrow }}</p>
-        <h3>{{ h.ecosystem.featured_report_title }}</h3>
-        <p>{{ h.ecosystem.featured_report_text }}</p>
+        <p class="eyebrow">{{ h.ecosystem.featured_eyebrow }}</p>
+        <h3>{{ h.ecosystem.featured_title }}</h3>
+        <p>{{ h.ecosystem.featured_text }}</p>
         <div class="h27-eco-feature-actions">
-          <a class="h27-btn h27-btn--light" href="{{ h.ecosystem.featured_report_url }}">{{ h.ecosystem.featured_report_cta }} →</a>
-          <a class="h27-link" href="/reportes/indice-cargue-descargue-rndc/report.md" hreflang="es">{{ h.ecosystem.featured_report_md }}</a>
+          <a class="h27-btn h27-btn--light" href="{{ h.ecosystem.featured_url }}">{{ h.ecosystem.featured_cta }} →</a>
+          <a class="h27-link" href="{{ h.ecosystem.featured_secondary_url }}">{{ h.ecosystem.featured_secondary_label }} →</a>
         </div>
       </div>
-      <a class="h27-eco-img" href="/reportes/indice-cargue-descargue-rndc/#infografia" hreflang="es">
-        <img src="/reportes/indice-cargue-descargue-rndc/infografia-cargue-descargue-rndc.png" width="1440" height="1800" loading="lazy" decoding="async" alt="{{ h.ecosystem.featured_report_title }}"/>
+      <a class="h27-eco-img h27-eco-img--card" href="{{ h.ecosystem.featured_url }}">
+        <img src="{{ h.ecosystem.featured_img }}" width="736" height="531" loading="lazy" decoding="async" alt="{{ h.ecosystem.featured_img_alt }}"/>
       </a>
     </div>
 
