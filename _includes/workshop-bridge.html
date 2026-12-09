@@ -1,0 +1,42 @@
+{%- assign b_lang = include.lang | default: 'es' -%}
+{%- assign b_ctx = include.context | default: 'sicetac' -%}
+<aside class="ati-bridge-wrap" aria-label="{% if b_lang == 'en' %}AI Workshop and Consulting{% else %}Workshop de IA y Consultoría{% endif %}">
+  <div class="ati-bridge">
+    <div>
+      {%- if b_lang == 'en' -%}
+        {%- if b_ctx == 'reportes' -%}
+        <p class="ati-bridge-eyebrow">From public reports to your team's decisions</p>
+        <h2>Want your team to query this data directly on WhatsApp with AI?</h2>
+        <p>Start with our tailored 2-hour AI &amp; Data Workshop + 1 month practicing with Bruno (SICETAC, Vial Core, Regulations &amp; Freight Stats), or accelerate a strategic decision with AI-Accelerated Consulting.</p>
+        {%- else -%}
+        <p class="ati-bridge-eyebrow">Take SICETAC &amp; AI to your entire team</p>
+        <h2>Want your team to check routes, roads and norms directly on WhatsApp with Bruno?</h2>
+        <p>Start with a tailored 2-hour AI &amp; Data Workshop plus 1 full month experimenting with Bruno—no internal systems connected and zero lock-in.</p>
+        {%- endif -%}
+      {%- else -%}
+        {%- if b_ctx == 'reportes' -%}
+        <p class="ati-bridge-eyebrow">Del dato público a las decisiones de tu empresa</p>
+        <h2>¿Quieres que tu equipo consulte estos datos directo desde WhatsApp con IA?</h2>
+        <p>Empieza con el Workshop a la medida de 2 horas + 1 mes probando a Bruno (SICETAC, Vial Core, Normas y Estadísticas), o acelera una decisión estratégica con Consultoría Acelerada con IA.</p>
+        {%- elsif b_ctx == 'vias' -%}
+        <p class="ati-bridge-eyebrow">Lleva Vial Core y SICETAC a tu equipo de despacho</p>
+        <h2>¿Quieres consultar vías y costos SICETAC desde WhatsApp con un agente de IA?</h2>
+        <p>Con el Workshop de IA y datos (2 horas) tu equipo entrena sobre casos reales y prueba a Bruno durante un mes en WhatsApp, sin conectar sistemas internos ni permanencia.</p>
+        {%- else -%}
+        <p class="ati-bridge-eyebrow">Lleva SICETAC y la IA a todo tu equipo</p>
+        <h2>¿Quieres que tu equipo consulte rutas, vías y normas desde WhatsApp con Bruno?</h2>
+        <p>Empieza con el Workshop de IA y datos a la medida (2 horas) + 1 mes de práctica con Bruno. Ningún workshop es igual al otro y tu conocimiento se queda en casa.</p>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+    <div class="ati-bridge-actions">
+      {%- if b_lang == 'en' -%}
+      <a class="ati-bridge-btn" href="/en/workshop/">Explore Workshop + Bruno →</a>
+      <a class="ati-bridge-link" href="/en/consultoria/">Or explore AI-Accelerated Consulting →</a>
+      {%- else -%}
+      <a class="ati-bridge-btn" href="/workshop/">Conocer Workshop + Bruno →</a>
+      <a class="ati-bridge-link" href="/consultoria/">O explorar Consultoría Acelerada con IA →</a>
+      {%- endif -%}
+    </div>
+  </div>
+</aside>

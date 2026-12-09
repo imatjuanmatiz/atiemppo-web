@@ -464,6 +464,18 @@
 .h27-step-meta { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--cobalt); }
 .h27-step-card p:last-child { margin: 0; font-size: 14.5px; }
 
+.h27-workshop-focus {
+  margin: 0 0 28px;
+  padding: 22px 26px;
+  border-radius: var(--radius);
+  background: var(--cobalt-soft);
+  border: 1px solid var(--cobalt-border);
+  border-left: 4px solid var(--cobalt);
+}
+.h27-workshop-focus .eyebrow { margin-bottom: 6px; }
+.h27-workshop-focus h3 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 700; color: var(--navy); }
+.h27-workshop-focus p:last-child { margin: 0; font-size: 15px; line-height: 1.6; color: #1E293B; max-width: 78ch; }
+
 .h27-workshop-details {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
@@ -659,6 +671,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
+.h27-team-grid--single {
+  grid-template-columns: 1fr;
+}
 .h27-member {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);
@@ -669,10 +684,20 @@
   background: #fff;
   border: 1px solid var(--line);
 }
+.h27-member--featured {
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding: 30px 32px;
+  box-shadow: 0 10px 30px rgba(11, 23, 42, 0.04);
+}
 .h27-member-photo {
   width: 112px; height: 112px; border-radius: 16px;
-  object-fit: cover; display: block;
+  object-fit: cover; object-position: center 15%; display: block;
   border: 1px solid var(--line);
+}
+.h27-member--featured .h27-member-photo {
+  width: 164px; height: 200px; border-radius: 16px;
 }
 .h27-member-initials {
   width: 112px; height: 112px; border-radius: 16px;
@@ -680,9 +705,15 @@
   display: flex; align-items: center; justify-content: center;
   font-size: 28px; font-weight: 700; letter-spacing: -0.02em;
 }
-.h27-member h3 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 700; }
+.h27-member h3 { margin: 0 0 4px; font-size: 1.35rem; font-weight: 700; }
 .h27-member-role { margin: 0 0 10px; font-size: 13.5px; font-weight: 600; color: var(--cobalt); }
-.h27-member p:not(.h27-member-role) { margin: 0 0 12px; font-size: 14.5px; }
+.h27-member p:not(.h27-member-role) { margin: 0 0 14px; font-size: 15px; max-width: 72ch; }
+.h27-member-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
 .h27-events-bar {
   margin-top: 24px;
   display: grid;
@@ -782,9 +813,17 @@
 .h27-post-body p:not(.h27-post-meta) { margin: 0 0 16px; font-size: 14px; line-height: 1.55; }
 .h27-post-read { margin-top: auto; font-size: 13.5px; font-weight: 600; color: var(--cobalt); }
 
+.h27-hero-grid--about {
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+}
+.h27-eco-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 /* RESPONSIVE */
 @media (max-width: 1024px) {
   .h27-hero-grid,
+  .h27-hero-grid--about,
   .h27-workshop-top,
   .h27-workshop-details,
   .h27-eco-feature { grid-template-columns: 1fr; }
@@ -802,6 +841,7 @@
   .h27-tools-list,
   .h27-pillars-grid,
   .h27-eco-grid,
+  .h27-eco-grid--2,
   .h27-team-grid,
   .h27-events-bar,
   .h27-faq-list,
@@ -809,6 +849,9 @@
   .h27-path-card { padding: 24px 20px; }
   .h27-member { grid-template-columns: 76px minmax(0, 1fr); padding: 20px; }
   .h27-member-photo, .h27-member-initials { width: 76px; height: 76px; font-size: 22px; }
+  .h27-member--featured { grid-template-columns: 1fr; padding: 22px 20px; gap: 18px; }
+  .h27-member--featured .h27-member-photo { width: 120px; height: 148px; }
+  .h27-workshop-focus { padding: 18px 18px; }
   .h27-blog-head { flex-direction: column; align-items: flex-start; gap: 8px; }
   .h27-demo-head { flex-direction: column; align-items: flex-start; }
 }
