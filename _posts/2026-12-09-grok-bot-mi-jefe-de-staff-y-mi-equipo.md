@@ -13,7 +13,7 @@ series: mi-experiencia-con-agentes
 series_order: 1
 ---
 
-<p>Este artículo es el <strong>#1</strong> de la serie <a href="/blog/mi-experiencia-con-agentes/">Mi experiencia con agentes</a>. También en <a href="https://x.com/juanmatizg/status/2130706832968781943">X</a> y en <a href="https://linkedin.com/in/juanmatizg">LinkedIn</a>.</p>
+<p>Este artículo es el <strong>#1</strong> de la serie <a href="/blog/mi-experiencia-con-agentes/">Mi experiencia con agentes</a>. También en <a href="https://x.com/juanmatizg/status/2130706832968781943">X</a> y en <a href="https://www.linkedin.com/pulse/mi-experiencia-con-agentes-1-grok-bot-jefe-de-staff-y-matiz-gaviria-icftc">LinkedIn</a>.</p>
 
 Empiezo una serie de artículos sobre mi experiencia con agentes de IA. El primero va para uno de mis favoritos hoy: Grok Bot.
 
