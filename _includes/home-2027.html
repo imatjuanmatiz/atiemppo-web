@@ -140,6 +140,14 @@
       {%- endfor -%}
     </div>
 
+    {%- if h.workshop.focus_title -%}
+    <div class="h27-workshop-focus">
+      <p class="eyebrow">{{ h.workshop.focus_eyebrow }}</p>
+      <h3>{{ h.workshop.focus_title }}</h3>
+      <p>{{ h.workshop.focus_text }}</p>
+    </div>
+    {%- endif -%}
+
     <div class="h27-workshop-details">
       <div class="h27-box">
         <h3>{{ h.workshop.tools_title }}</h3>
@@ -289,11 +297,11 @@
       <h2 id="team-title">{{ h.team.title }}</h2>
       <p>{{ h.team.lead }}</p>
     </header>
-    <div class="h27-team-grid">
+    <div class="h27-team-grid{% if h.team.members.size == 1 %} h27-team-grid--single{% endif %}">
       {%- for m in h.team.members -%}
-      <article class="h27-member">
+      <article class="h27-member{% if h.team.members.size == 1 %} h27-member--featured{% endif %}">
         {%- if m.photo -%}
-        <img class="h27-member-photo" src="{{ m.photo }}" alt="{{ m.photo_alt }}" width="112" height="112" loading="lazy" decoding="async"/>
+        <img class="h27-member-photo" src="{{ m.photo }}" alt="{{ m.photo_alt }}" width="160" height="196" loading="lazy" decoding="async"/>
         {%- else -%}
         <div class="h27-member-initials" aria-hidden="true">{{ m.initials }}</div>
         {%- endif -%}
@@ -301,7 +309,12 @@
           <h3>{{ m.name }}</h3>
           <p class="h27-member-role">{{ m.role }}</p>
           <p>{{ m.bio }}</p>
-          <a class="h27-link" href="{{ m.link_url }}" target="_blank" rel="noopener noreferrer">{{ m.link_label }}</a>
+          <div class="h27-member-links">
+            <a class="h27-link" href="{{ m.link_url }}" target="_blank" rel="noopener noreferrer">{{ m.link_label }}</a>
+            {%- if m.secondary_url -%}
+            <a class="h27-link" href="{{ m.secondary_url }}">{{ m.secondary_label }}</a>
+            {%- endif -%}
+          </div>
         </div>
       </article>
       {%- endfor -%}
