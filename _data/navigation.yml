@@ -1,20 +1,19 @@
-# Shared primary navigation. Page-specific shortcuts belong below this header.
+# Shared primary navigation. Focused on commercial clarity and lead generation.
 # Flat menu: child links for courses and SICETAC live on those pages and in the footer.
-# English Courses and SICETAC point at /en/cursos/ and /en/sicetac/.
 items:
   - path: /cursos/
-    es: Cursos de IA
-    en: Courses
-    sections: [/cursos/]
-    en_sections: [/cursos/]
-  - path: /conferencias/
-    es: Conferencias
-    en: Talks
-    sections: [/conferencias/]
+    es: Workshop y Cursos
+    en: Workshops & Courses
+    sections: [/cursos/, /workshop/, /experiencias/]
+    en_sections: [/cursos/, /workshop/, /experiencias/]
   - path: /consultoria/
-    es: Consultoría
-    en: Consulting
+    es: Consultoría IA
+    en: AI Consulting
     sections: [/consultoria/]
+  - path: /agentes/
+    es: Agentes IA
+    en: AI Agents
+    sections: [/agentes/]
   - path: /sicetac/
     es: SICETAC
     en: SICETAC
@@ -24,14 +23,14 @@ items:
     es: Reportes Vivos
     en: Living Reports
     sections: [/reportes/]
+  - path: /conferencias/
+    es: Conferencias
+    en: Talks
+    sections: [/conferencias/]
   - path: /blog/
     es: Blog
     en: Blog
     sections: [/blog/]
-  - path: /contacto/
-    es: Contacto
-    en: Contact
-    sections: [/contacto/]
 es:
   prefix: ''
   home: /
@@ -41,7 +40,10 @@ es:
   close: Cerrar navegación
   menu: Menú
   contact: Contacto
-  account: Cuenta gratuita
+  cta: Solicitar propuesta
+  cta_short: Hablemos
+  cta_title: Solicita un workshop o una consultoría acelerada con IA
+  account: Portal ATICA
   account_title: Crea tu cuenta gratuita en el portal ATIEMPPO
   other_lang: en
   other_home: /en/
@@ -53,7 +55,7 @@ es:
   previous: Anterior
   next: Siguiente
   footer:
-    description: Un taller de conocimiento para explorar, usar herramientas y trabajar juntos sobre un reto.
+    description: Consultoría acelerada con IA, workshops prácticos y herramientas de datos con más de 25 años de experiencia en logística y transporte.
     navigation: Navegación
     ecosystem: Transporte y herramientas
     contact: Contacto
@@ -67,6 +69,8 @@ es:
         label: Transporte
       - path: /quienes-somos/
         label: Quiénes somos
+      - path: /contacto/
+        label: Contacto
     products:
       - path: /sicetac-al-instante/
         label: SICETAC al Instante
@@ -77,9 +81,11 @@ es:
       - path: /indices-sicetac/
         label: Índices SICETAC
       - path: /estado-vial/
-        label: Estado vial
+        label: Estado vial (Vial Core)
       - path: https://clientes.atiemppo.com/clientes
         label: ATICA · portal de clientes
+      - path: https://clientes.atiemppo.com/registro
+        label: Cuenta gratuita ATICA
       - path: https://sicetac-lab.vercel.app/
         label: SICETAC Lab
       - path: https://www.eldatologistico.com
@@ -93,7 +99,10 @@ en:
   close: Close navigation
   menu: Menu
   contact: Contact
-  account: Free account · ES
+  cta: Request a proposal
+  cta_short: Let's talk
+  cta_title: Request an AI workshop or AI-accelerated consulting
+  account: ATICA Portal
   account_title: Create your free account in the Spanish-language portal
   other_lang: es
   other_home: /
@@ -105,7 +114,7 @@ en:
   previous: Previous
   next: Next
   footer:
-    description: A knowledge workshop to explore ideas, use tools and work through a challenge together.
+    description: AI-accelerated consulting, practical workshops and data tools backed by 25+ years of logistics and transport experience.
     navigation: Navigation
     ecosystem: Transport and tools
     contact: Contact
@@ -119,6 +128,8 @@ en:
         label: Transport
       - path: /en/quienes-somos/
         label: About us
+      - path: /en/contacto/
+        label: Contact
     products:
       - path: /en/sicetac-al-instante/
         label: SICETAC al Instante
@@ -132,6 +143,9 @@ en:
         label: Road updates
       - path: https://clientes.atiemppo.com/clientes
         label: ATICA · client portal
+        lang: es
+      - path: https://clientes.atiemppo.com/registro
+        label: Free ATICA account
         lang: es
       - path: https://sicetac-lab.vercel.app/
         label: SICETAC Lab
