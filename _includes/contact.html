@@ -8,7 +8,7 @@
           <p class="contact-promise-title">What you receive when you write:</p>
           <ul>
             <li>A short alignment call to understand your team's real priorities.</li>
-            <li>A tailored proposal with scope, format and clear timelines—no lock-in.</li>
+            <li>A tailored proposal with scope, format and clear timelines.</li>
             <li>Direct response from Juan Pablo Matiz, lead consultant.</li>
           </ul>
         </div>
@@ -31,12 +31,12 @@
       <div class="contact-copy">
         <p class="eyebrow">Siguiente paso</p>
         <{% if page.layout == "contact" %}h1{% else %}h2{% endif %}>Solicita un workshop o conversa sobre tu reto</{% if page.layout == "contact" %}h1{% else %}h2{% endif %}>
-        <p>Cuéntanos qué quiere lograr tu equipo o qué decisión necesitas acelerar. Te respondemos con una propuesta clara de alcance y siguientes pasos, sin compromiso.</p>
+        <p>Cuéntanos qué quiere lograr tu equipo o qué decisión necesitas acelerar. Te respondemos con una propuesta clara de alcance y siguientes pasos.</p>
         <div class="contact-promise">
           <p class="contact-promise-title">Qué recibes al escribirnos:</p>
           <ul>
             <li>Una conversación breve para entender las prioridades reales de tu equipo.</li>
-            <li>Una propuesta a la medida con agenda, alcance y tiempos claros, sin compromiso.</li>
+            <li>Una propuesta a la medida con agenda, alcance y tiempos claros.</li>
             <li>Respuesta directa de Juan Pablo Matiz, consultor experto y fundador.</li>
           </ul>
         </div>
@@ -51,7 +51,7 @@
         <div class="field service-interest"><label for="contact-service">¿En qué te podemos ayudar?</label><select id="contact-service" name="servicio"><option value="">Quiero orientación para elegir</option><option value="taller-equipo"{% if include.default_service == "taller-equipo" %} selected{% endif %}>Workshop de IA y datos (2h) + 1 mes con Bruno</option><option value="consultoria"{% if include.default_service == "consultoria" %} selected{% endif %}>Consultoría Acelerada con IA</option><option value="agentes"{% if include.default_service == "agentes" %} selected{% endif %}>Agentes y proyectos de IA propios</option><option value="conferencias"{% if include.default_service == "conferencias" %} selected{% endif %}>Conferencia para evento o junta directiva</option><option value="sesion-red"{% if include.default_service == "sesion-red" %} selected{% endif %}>SICETAC, ATICA y datos de transporte</option><option value="acompanamiento-ia"{% if include.default_service == "acompanamiento-ia" %} selected{% endif %}>Cursos de IA para mi equipo</option></select></div>
         <div class="form-row"><div class="field"><label for="contact-name">Tu nombre</label><input id="contact-name" type="text" name="nombre" placeholder="Nombre y apellido" autocomplete="name" required/></div><div class="field"><label for="contact-email">Correo corporativo</label><input id="contact-email" type="email" name="email" placeholder="tu@empresa.com" autocomplete="email" required/></div></div>
         <div class="form-row"><div class="field"><label for="contact-company">Empresa (opcional)</label><input id="contact-company" type="text" name="empresa" placeholder="Nombre de tu empresa" autocomplete="organization"/></div><div class="field"><label for="contact-phone">Teléfono o WhatsApp (opcional)</label><input id="contact-phone" type="tel" name="telefono" placeholder="+57 300 000 0000" autocomplete="tel"/></div></div>
-        <div class="field"><label for="contact-message">Cuéntanos brevemente tu objetivo o pregunta</label><textarea id="contact-message" name="mensaje" required placeholder="Ejemplo: Queremos entrenar a nuestro equipo de logística en IA y probar a Bruno, o analizar costos de nuestra red." aria-describedby="contact-message-help"></textarea><small id="contact-message-help" aria-live="polite">No necesitas tener todo definido: una pregunta basta para empezar.</small></div><button class="btn btn-primary" type="submit">Solicitar propuesta</button><p class="form-note">Juan Pablo te responderá directamente para coordinar el siguiente paso.</p>
+        <div class="field"><label for="contact-message">Cuéntanos brevemente tu objetivo o pregunta</label><textarea id="contact-message" name="mensaje" required placeholder="Ejemplo: Queremos entrenar a nuestro equipo de logística en IA y probar a Bruno, o analizar costos de nuestra red." aria-describedby="contact-message-help"></textarea><small id="contact-message-help" aria-live="polite">Una pregunta inicial basta para empezar a conversar.</small></div><button class="btn btn-primary" type="submit">Solicitar propuesta</button><p class="form-note">Juan Pablo te responderá directamente para coordinar el siguiente paso.</p>
       </form>
     </div><details class="special-work" id="trabajos-especiales"><summary>Trabajos especiales</summary><p>La producción de eventos y los encargos de captura en campo, auditorías, inventarios o dispersión de pagos se atienden de forma específica. Cuéntanos el alcance para revisar cómo podemos ayudarte.</p></details></div></section>
 {% endif %}
