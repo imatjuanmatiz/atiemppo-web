@@ -1,25 +1,61 @@
 ---
 layout: none
 permalink: /workshop/
+title: Workshop de IA para empresas y equipos | ATIEMPPO
+description: En dos horas, tu equipo trabaja un caso de la empresa con Bruno y otros agentes de IA. Cada persona se lleva una primera acción para probar en su trabajo.
+casos:
+  - id: cotizacion
+    label: Cotizar un viaje
+    pregunta: Bruno, nos piden cotizar un viaje de Bogotá a Barranquilla. ¿Qué falta para preparar la propuesta?
+    respuesta: ¿Qué vehículo y carrocería van a usar? ¿Cuánto tiempo estiman para el cargue y el descargue? Con esos datos podemos consultar una referencia de costo en ATICA-SICE.
+    accion: Voy a pedirle a la IA que identifique qué datos faltan en una solicitud que ya cotizamos.
+    prueba: Compararé su lista con las preguntas que le hicimos al cliente antes de darle una tarifa.
+    mensaje: Nos gustaría trabajar con el equipo en cómo revisar las solicitudes de cotización antes de calcular el flete.
+  - id: informe
+    label: Revisar un informe
+    pregunta: Bruno, ¿por qué crecieron las ventas este mes si atendimos a los mismos clientes?
+    respuesta: Con las ventas de los dos meses podemos separar el efecto de los precios del de las cantidades. ¿Tenemos el detalle por producto y cliente para hacer la comparación?
+    accion: Voy a pedirle a la IA que me muestre qué productos explican el cambio y en qué filas del informe se basó.
+    prueba: Revisaré esas filas con mi equipo y comprobaré si las diferencias suman lo que creció la venta.
+    mensaje: Nos gustaría que el equipo aprendiera a explicar las variaciones de un informe y a comprobarlas con los datos de origen.
+  - id: despacho
+    label: Programar un despacho
+    pregunta: Bruno, recibimos un aviso de cierre en la vía. ¿Afecta el despacho de mañana?
+    respuesta: ¿Cuál es el recorrido y a qué hora piensan salir? Con Vial Core podemos revisar el tramo, el sentido de la vía y la hora del reporte antes de decidir si conviene ajustar la salida.
+    accion: Voy a pedirle a la IA que ubique el tramo del aviso en la ruta prevista y me indique la fuente.
+    prueba: Volveré al reporte original para confirmar si la restricción aplica a nuestro vehículo y a la hora de paso.
+    mensaje: Queremos practicar con el equipo cómo revisar las novedades de una ruta antes de programar un despacho.
+faq:
+  - q: ¿Cómo se define el contenido del workshop?
+    a: Antes de la sesión conversamos con los líderes de tu empresa. Acordamos qué quieren lograr, hasta dónde vamos a llegar en dos horas y qué caso nos permitirá poner a prueba lo aprendido.
+  - q: ¿Quiénes pueden participar y qué experiencia necesitan?
+    a: Pueden participar líderes y equipos operativos, comerciales o administrativos. Quien empieza puede traer una pregunta de su trabajo y quien ya usa la IA puede traer una tarea que quiera mejorar.
+  - q: ¿Qué necesitamos para hacer el taller?
+    a: Podemos reunirnos presencialmente o por videollamada. Antes del encuentro acordamos la fecha, quiénes participarán, los equipos y la conexión que necesitaremos para la práctica.
+  - q: ¿Cómo se protege la información de la empresa?
+    a: Trabajamos con ejemplos didácticos, datos públicos o información que la empresa autorice. Acordamos de antemano qué podemos consultar. Bruno opera por fuera de tus sistemas internos.
+  - q: ¿El workshop sirve para empresas de otros sectores?
+    a: Sí. En ATIEMPPO venimos de la logística y el transporte, pero también podemos trabajar en cómo comparar propuestas, explicar las ventas del mes o preparar un comité. Escogemos el caso con ustedes.
 translations:
   es: /workshop/
   en: /en/workshop/
 ---
 {%- assign h = site.data.home_2027.es -%}
+{%- assign preguntas = page.faq | push: site.data.servicios_portada.es.faq.items[1] -%}
 <!DOCTYPE html>
 <html lang="es">
 <head>
 {% include analytics.html %}
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
-<title>Workshop de IA y datos para equipos | ATIEMPPO</title>
-<meta content="Workshop de IA y datos para equipos. Dos horas con un caso de tu empresa y práctica en vivo con Bruno. El mes adicional por WhatsApp es opcional." name="description"/>
+<title>{{ page.title | escape }}</title>
+<meta content="{{ page.description | escape }}" name="description"/>
 <link href="https://atiemppo.com/workshop/" rel="canonical"/>
 <link href="https://atiemppo.com/workshop/" hreflang="es" rel="alternate"/>
 <link href="https://atiemppo.com/en/workshop/" hreflang="en" rel="alternate"/>
 <link href="https://atiemppo.com/workshop/" hreflang="x-default" rel="alternate"/>
-<meta content="Workshop de IA y datos para equipos | ATIEMPPO" property="og:title"/>
-<meta content="Workshop de IA y datos para equipos. Dos horas con un caso de tu empresa y práctica en vivo con Bruno. El mes adicional por WhatsApp es opcional." property="og:description"/>
+<meta content="{{ page.title | escape }}" property="og:title"/>
+<meta content="{{ page.description | escape }}" property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://atiemppo.com/workshop/" property="og:url"/>
 <meta content="es_CO" property="og:locale"/>
@@ -27,15 +63,14 @@ translations:
 <meta content="https://atiemppo.com/assets/images/home/cursos-taller-1152.webp" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@atiemppo" name="twitter:site"/>
-<meta content="Workshop de IA y datos para equipos | ATIEMPPO" name="twitter:title"/>
-<meta content="Workshop de IA y datos para equipos. Dos horas con un caso de tu empresa y práctica en vivo con Bruno. El mes adicional por WhatsApp es opcional." name="twitter:description"/>
+<meta content="{{ page.title | escape }}" name="twitter:title"/>
+<meta content="{{ page.description | escape }}" name="twitter:description"/>
 <meta content="https://atiemppo.com/assets/images/home/cursos-taller-1152.webp" name="twitter:image"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="/assets/css/site-foundation.css?v=20261021"/>
 <link rel="stylesheet" href="/assets/css/home-2026.css"/>
 <link rel="stylesheet" href="/assets/css/home-2027.css?v=20261209"/>
+<link rel="stylesheet" href="/assets/css/ruta-workshop.css?v=20261212"/>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -43,7 +78,7 @@ translations:
       "@type": "WebPage",
       "@id": "https://atiemppo.com/workshop/#webpage",
       "url": "https://atiemppo.com/workshop/",
-      "name": "Workshop de IA y datos para equipos | ATIEMPPO",
+      "name": {{ page.title | jsonify }},
       "inLanguage": "es",
       "isPartOf": { "@id": "https://atiemppo.com/#website" },
       "about": { "@id": "https://atiemppo.com/#organization" }
@@ -72,38 +107,13 @@ translations:
       "@type": "FAQPage",
       "@id": "https://atiemppo.com/workshop/#faq",
       "mainEntity": [
+        {% for item in preguntas %}
         {
           "@type": "Question",
-          "name": "¿Cómo se define el contenido del workshop?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Antes de la sesión conversamos con los líderes para entender las prioridades reales de su equipo en IA. Cada workshop se diseña a la medida: adaptamos los casos, herramientas y ejercicios a la realidad de tu empresa."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué perfiles pueden participar y cómo se protege nuestra información?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Pueden participar líderes y equipos operativos, comerciales y administrativos. Antes del taller acordamos con ustedes qué información se puede usar. La práctica con Bruno se hace en un entorno independiente de los sistemas internos."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": {{ site.data.servicios_portada.es.faq.items[1].q | jsonify }},
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": {{ site.data.servicios_portada.es.faq.items[1].a | jsonify }}
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿El workshop aplica a empresas fuera de logística y transporte?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Logística y transporte son nuestra especialidad probada y el origen de herramientas como SICETAC al Instante, ATICA y Vial Core, y el método de trabajo con IA, verificación de fuentes y diseño de agentes aplica a equipos de cualquier sector."
-          }
-        }
+          "name": {{ item.q | jsonify }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | jsonify }} }
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
       ]
     }
   ]
@@ -116,84 +126,48 @@ translations:
     <section class="h27-hero" aria-labelledby="ws-hero-title">
       <div class="container h27-hero-grid">
         <div>
-          <p class="eyebrow">Workshop a la medida · 2 horas</p>
-          <h1 id="ws-hero-title">Aprende de IA, descubre sus posibilidades y experiméntala con tu equipo.</h1>
-          <p class="h27-hero-lead">{{ site.data.servicios_portada.es.services[0].body }}</p>
+          <p class="eyebrow">Dos horas · Presencial o virtual</p>
+          <h1 id="ws-hero-title">Workshop de IA para empresas y equipos</h1>
+          <p class="h27-hero-lead">¿Qué te gustaría que tu equipo pudiera hacer mejor mañana? En ATIEMPPO empezamos por conversar con los líderes de tu empresa. Juntos escogemos una tarea que valga la pena trabajar en el taller.</p>
+          <p class="h27-hero-lead">En esas dos horas, pasamos de las novedades en inteligencia artificial a probar el caso en vivo con Bruno y otros agentes. Cada persona se lleva una ficha con su primera acción y una forma de comprobar si le sirvió.</p>
           <div class="h27-hero-actions">
-            <a class="h27-btn h27-btn--primary" href="#contacto" data-select-service="taller-equipo" data-track-cta="ws_hero_primary">Solicitar propuesta para mi equipo</a>
-            <a class="h27-btn h27-btn--outline" href="#ruta">Ver la ruta en 3 pasos</a>
+            <a class="h27-btn h27-btn--primary" href="#pedir-ficha" data-track-cta="ws_hero_pdf">Recibir el PDF con la inversión</a>
+            <a class="h27-btn h27-btn--outline" href="#ruta">Ver cómo es el taller</a>
           </div>
-          <p class="h27-hero-utility">¿Buscas un programa más amplio de formación? <a href="/cursos/">Explora los 3 cursos de IA →</a></p>
-          <div class="h27-proof-strip" aria-label="Características del workshop">
-            <div class="h27-proof-item">
-              <strong>100% a medida</strong>
-              <span>diseñado con tus líderes</span>
-            </div>
-            <div class="h27-proof-item">
-              <strong>2 horas</strong>
-              <span>workshop práctico en vivo</span>
-            </div>
-            <div class="h27-proof-item">
-              <strong>Opcional</strong>
-              <span>Un mes de práctica con Bruno por WhatsApp</span>
-            </div>
-            <div class="h27-proof-item">
-              <strong>Entorno seguro</strong>
-              <span>independiente y flexible</span>
-            </div>
-          </div>
+          <p class="h27-hero-utility">¿Estás pensando en una sesión para ti? <a href="/formacion-ia/" data-track-cta="ws_comparar">Compara las dos rutas de formación →</a></p>
         </div>
 
-        <aside class="h27-demo" data-bruno-demo aria-label="{{ h.demo.title }}">
+        <aside class="h27-demo ws-practica" aria-labelledby="ws-casos">
           <div class="h27-demo-head">
             <div class="h27-demo-id">
               <span class="h27-demo-avatar" aria-hidden="true">B</span>
               <div>
-                <strong>{{ h.demo.title }}</strong>
-                <span>{{ h.demo.subtitle }}</span>
+                <strong>Bruno · Agente de ATIEMPPO</strong>
+                <span>Ejemplos de la práctica en el taller</span>
               </div>
             </div>
-            <span class="h27-demo-badge">{{ h.demo.badge }}</span>
           </div>
-          <div class="h27-demo-prompts">
-            <p class="h27-demo-prompt-label">{{ h.demo.prompt_label }}</p>
-            <div class="h27-demo-tabs" role="tablist" aria-label="{{ h.demo.prompt_label }}">
-              {%- for sc in h.demo.scenarios -%}
-              <button
-                class="h27-demo-tab"
-                type="button"
-                role="tab"
-                id="ws-bruno-tab-{{ sc.id }}"
-                aria-controls="ws-bruno-panel-{{ sc.id }}"
-                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-                data-bruno-prompt="{{ sc.id }}"
-              >{{ sc.label }}</button>
-              {%- endfor -%}
-            </div>
-          </div>
-          <div class="h27-demo-chat" aria-live="polite">
-            {%- for sc in h.demo.scenarios -%}
-            <div
-              id="ws-bruno-panel-{{ sc.id }}"
-              role="tabpanel"
-              aria-labelledby="ws-bruno-tab-{{ sc.id }}"
-              data-bruno-panel="{{ sc.id }}"
-              {% unless forloop.first %}hidden{% endunless %}
-            >
-              <div class="h27-msg h27-msg--user">{{ sc.question }}</div>
-              <div class="h27-msg h27-msg--bruno" style="margin-top:12px;">
-                <span class="h27-msg-tool">{{ sc.tool }}</span>
-                <p class="h27-msg-body">{{ sc.answer }}</p>
-                <p class="h27-msg-source">{{ sc.source }}</p>
-                <p class="h27-msg-guard">{{ sc.guardrail }}</p>
+          <fieldset>
+            <legend id="ws-casos">Elige una tarea de tu equipo</legend>
+            <div class="ws-opciones">
+              {% for caso in page.casos %}
+              <input type="radio" id="ws-opcion-{{ caso.id }}" name="ws-caso" value="{{ caso.id }}" aria-controls="ws-ejemplo-{{ caso.id }}"{% if forloop.first %} checked{% endif %}/>
+              <label class="h27-demo-tab" for="ws-opcion-{{ caso.id }}">{{ caso.label }}</label>
+              <div id="ws-ejemplo-{{ caso.id }}" class="ws-ejemplo" role="group" aria-label="{{ caso.label }}">
+                <div class="h27-msg h27-msg--user">{{ caso.pregunta }}</div>
+                <div class="h27-msg h27-msg--bruno">
+                  <span class="h27-msg-tool">Bruno</span>
+                  <p class="h27-msg-body">{{ caso.respuesta }}</p>
+                </div>
+                <div class="ws-ficha">
+                  <p><b>Mi primera acción</b> {{ caso.accion }}</p>
+                  <p><b>Cómo lo comprobaré</b> {{ caso.prueba }}</p>
+                </div>
+                <a class="h27-link" href="#contacto" data-select-service="taller-equipo" data-track-cta="ws_caso_{{ caso.id }}" data-ws-mensaje="{{ caso.mensaje | escape }}">Proponer este caso para mi equipo →</a>
               </div>
+              {% endfor %}
             </div>
-            {%- endfor -%}
-          </div>
-          <div class="h27-demo-foot">
-            <span>{{ h.demo.note }}</span>
-            <a href="#contacto" data-select-service="taller-equipo">Pedir propuesta →</a>
-          </div>
+          </fieldset>
         </aside>
       </div>
     </section>
@@ -202,9 +176,10 @@ translations:
       <div class="container">
         <div class="h27-workshop-top">
           <header class="h27-section-head" style="margin-bottom:0;">
-            <p class="eyebrow">El workshop te ofrece una ruta en tres pasos</p>
-            <h2 id="ws-ruta-title">Un entrenamiento a tu medida, construido sobre tus retos reales.</h2>
-            <p>{{ site.data.servicios_portada.es.workshop.lead }}</p>
+            <p class="eyebrow">El recorrido del workshop</p>
+            <h2 id="ws-ruta-title">Del panorama de la IA al reto de tu equipo</h2>
+            <p>Con los líderes definimos el objetivo y el alcance del taller. Así podemos preparar un ejercicio que les sirva tanto a quienes están empezando como a quienes ya usan la IA a diario.</p>
+            <p>Quien empieza hoy tiene la ventaja de aprender con herramientas cada vez más capaces. Quien ya las usa puede traer una respuesta que le haya costado trabajo comprobar. De ahí salen algunas de las mejores preguntas del taller.</p>
           </header>
           <figure class="h27-workshop-media">
             {% include responsive-image.html src="/assets/images/home/cursos-taller.jpg" alt=h.workshop.image_alt loading="lazy" sizes="(max-width: 1024px) calc(100vw - 32px), 480px" %}
@@ -225,7 +200,38 @@ translations:
         <div class="h27-workshop-focus">
           <p class="eyebrow">{{ h.workshop.focus_eyebrow }}</p>
           <h3>{{ h.workshop.focus_title }}</h3>
-          <p>{{ h.workshop.focus_text }}</p>
+          <p>En ATIEMPPO nos obsesiona que los equipos aprendan a aprender. Por eso, cuando aparece una herramienta nueva, les proponemos volver a una tarea que conocen bien. Con las mismas fuentes y las reglas de su negocio, pueden comparar lo que hizo la IA con lo que decidieron en su momento y saber en qué les conviene usarla.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="h27-section h27-section--dark" aria-labelledby="ws-after-title">
+      <div class="container">
+        <header class="h27-section-head">
+          <p class="eyebrow">La ficha de cada participante</p>
+          <h2 id="ws-after-title">¿Qué probarías al volver a tu puesto de trabajo?</h2>
+          <p>«Necesito llevar 15 toneladas de Bogotá a Barranquilla el viernes. ¿Cuánto me cuesta?». Imagina que ese fue el correo que recibieron de un cliente. Así podría quedar la ficha de alguien de tu equipo comercial.</p>
+        </header>
+        <div class="h27-pillars-grid ws-resultados">
+          <article class="h27-pillar">
+            <span class="h27-pillar-num">01</span>
+            <h3>Mi tarea</h3>
+            <p>Quiero tener los datos del viaje completos antes de pasarle la solicitud al compañero que calcula el flete.</p>
+          </article>
+          <article class="h27-pillar">
+            <span class="h27-pillar-num">02</span>
+            <h3>Mi primera acción</h3>
+            <p>Voy a tomar una solicitud que ya revisamos y a pedirle a la IA que me diga qué tendría que preguntarle al cliente.</p>
+          </article>
+          <article class="h27-pillar">
+            <span class="h27-pillar-num">03</span>
+            <h3>Cómo lo comprobaré</h3>
+            <p>Revisaré si la IA detectó, como lo hizo el equipo, que faltaban la carrocería y el tiempo previsto de descargue.</p>
+          </article>
+        </div>
+        <div class="h27-section-cta">
+          <a class="h27-btn h27-btn--light" href="#contacto" data-select-service="taller-equipo" data-track-cta="ws_resultado_contacto">Cuéntanos el reto de tu equipo</a>
+          <a class="h27-link" href="#pedir-ficha" data-track-cta="ws_resultado_pdf">Recibir el PDF con la inversión →</a>
         </div>
       </div>
     </section>
@@ -253,49 +259,12 @@ translations:
           <div class="h27-box h27-box--guard">
             <h3>{{ h.workshop.guardrails_title }}</h3>
             <ul>
-              {%- for g in h.workshop.guardrails -%}
-              <li>{{ g }}</li>
-              {%- endfor -%}
-              <li>Memoria controlada: retoma las rutas y criterios acordados para avanzar sobre lo ya construido.</li>
-              <li>Cuando falta un dato para responder con precisión, Bruno lo solicita de inmediato.</li>
+              <li>Antes de abrir el grupo de WhatsApp, definimos quiénes tendrán acceso, qué fuentes usará Bruno y qué reglas debe seguir.</li>
+              <li>Probamos una consulta con una persona autorizada y acordamos cómo resolver las dudas del mes.</li>
+              <li>Bruno trabaja por fuera de tus sistemas internos. Tu equipo revisa la fuente, la fecha y los supuestos antes de decidir.</li>
+              <li>Al terminar el mes pueden renovar el acceso mes a mes, sin permanencia.</li>
             </ul>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="h27-section h27-section--dark" aria-labelledby="ws-after-title">
-      <div class="container">
-        <header class="h27-section-head">
-          <p class="eyebrow">Lo que gana tu equipo · Total flexibilidad</p>
-          <h2 id="ws-after-title">¿Qué se lleva tu equipo del workshop?</h2>
-          <p>{{ site.data.servicios_portada.es.workshop.steps[2].text }}</p>
-        </header>
-        <div class="h27-pillars-grid">
-          <article class="h27-pillar">
-            <span class="h27-pillar-num">RESULTADO 01</span>
-            <h3>Mapa de oportunidades</h3>
-            <p>Cada participante identifica tareas reales donde la IA aporta valor inmediato con verificación humana.</p>
-          </article>
-          <article class="h27-pillar">
-            <span class="h27-pillar-num">RESULTADO 02</span>
-            <h3>Conocimiento documentado</h3>
-            <p>Criterios claros sobre qué reglas, datos y memoria conviene estructurar para que se queden en casa.</p>
-          </article>
-          <article class="h27-pillar">
-            <span class="h27-pillar-num">OPCIÓN A</span>
-            <h3>Seguir con Bruno</h3>
-            <p>Si el equipo encuentra valor, puede continuar con Bruno en entorno estándar o dedicado con renovación mensual flexible.</p>
-          </article>
-          <article class="h27-pillar">
-            <span class="h27-pillar-num">OPCIÓN B</span>
-            <h3>Siguiente nivel propio</h3>
-            <p>Si deciden avanzar hacia un agente conectado a sus reglas o una Consultoría Acelerada con IA, lo planteamos como proyecto independiente.</p>
-          </article>
-        </div>
-        <div class="h27-section-cta">
-          <a class="h27-btn h27-btn--light" href="#contacto" data-select-service="taller-equipo">Solicitar propuesta y condiciones</a>
-          <a class="h27-link" href="/consultoria/">Conocer Consultoría Acelerada con IA →</a>
         </div>
       </div>
     </section>
@@ -304,7 +273,7 @@ translations:
       <div class="container">
         <header class="h27-section-head">
           <p class="eyebrow">Quién te acompaña</p>
-          <h2 id="ws-guide-title">Conocimiento de primera mano, construido haciendo</h2>
+          <h2 id="ws-guide-title">En ATIEMPPO enseñamos desde lo que hacemos</h2>
         </header>
         <div class="h27-team-grid h27-team-grid--single">
           {%- assign jp = h.team.members[0] -%}
@@ -313,10 +282,11 @@ translations:
             <div>
               <h3>{{ jp.name }}</h3>
               <p class="h27-member-role">{{ jp.role }}</p>
-              <p>{{ jp.bio }}</p>
+              <p>Fundé ATIEMPPO y llevo más de 25 años trabajando en logística, transporte y analítica en América Latina. Como consultor y docente, me gusta empezar por una decisión que le resulte familiar al equipo. A partir de ahí podemos discutir qué información hace falta y cómo nos puede ayudar la IA.</p>
+              <p>En el taller podemos explorar cómo construimos <a href="/sicetac-al-instante/">SICETAC al Instante</a> para consultar los costos de una ruta, qué nos cuentan los <a href="/reportes/">Reportes Vivos</a> sobre el movimiento de carga y cómo revisamos las <a href="/estado-vial/">novedades de la vía</a> antes de un despacho.</p>
               <div class="h27-member-links">
                 <a class="h27-link" href="{{ jp.link_url }}" target="_blank" rel="noopener noreferrer">{{ jp.link_label }}</a>
-                <a class="h27-link" href="/quienes-somos/">Conoce Quiénes somos →</a>
+                <a class="h27-link" href="/quienes-somos/">Conoce a ATIEMPPO →</a>
               </div>
             </div>
           </article>
@@ -331,31 +301,23 @@ translations:
           <h2 id="ws-faq-title">Lo que suelen preguntar los líderes antes de agendar</h2>
         </header>
         <div class="h27-faq-list">
-          <details class="h27-faq-item" open>
-            <summary>¿Cómo se define el contenido del workshop?</summary>
-            <p>Antes de la sesión conversamos con los líderes para entender las prioridades reales de su equipo en IA. Cada workshop se diseña a la medida: adaptamos los casos, herramientas y ejercicios a la realidad de tu empresa.</p>
+          {% for item in preguntas %}
+          <details class="h27-faq-item"{% if forloop.first %} open{% endif %}>
+            <summary>{{ item.q }}</summary>
+            <p>{{ item.a }}</p>
           </details>
-          <details class="h27-faq-item" open>
-            <summary>¿Qué perfiles pueden participar y cómo se protege nuestra información?</summary>
-            <p>Pueden participar líderes y equipos operativos, comerciales y administrativos. Antes del taller acordamos con ustedes qué información se puede usar. La práctica con Bruno se hace en un entorno independiente de los sistemas internos.</p>
-          </details>
-          <details class="h27-faq-item">
-            <summary>{{ site.data.servicios_portada.es.faq.items[1].q }}</summary>
-            <p>{{ site.data.servicios_portada.es.faq.items[1].a }}</p>
-          </details>
-          <details class="h27-faq-item">
-            <summary>¿El workshop aplica a empresas fuera de transporte y logística?</summary>
-            <p>Logística y transporte son nuestra especialidad probada y el origen de herramientas como SICETAC al Instante, ATICA y Vial Core, y el método de trabajo con IA, verificación de fuentes y diseño de agentes aplica a equipos de cualquier sector.</p>
-          </details>
+          {% endfor %}
         </div>
+        <p class="ws-otras-rutas">Si quieren profundizar en lo aprendido, pueden explorar nuestros <a href="/cursos/">cursos de IA</a>. También podemos acompañarlos a través de la <a href="/consultoria/">consultoría acelerada con IA</a> o construir un <a href="/agentes/">agente a la medida</a>. Estos proyectos se contratan por separado.</p>
       </div>
     </section>
 
+    {% include solicitud-ficha.html ruta="workshop" %}
     {% include contact.html lang="es" spotlight=true default_service="taller-equipo" %}
   </main>
 
   {% include footer.html %}
-  <script src="/assets/js/home-2027.js?v=20261209" defer></script>
   <script src="/assets/js/contact.js?v=20261211-servicios" defer></script>
+  <script src="/assets/js/ruta-workshop.js?v=20261212" defer></script>
 </body>
 </html>

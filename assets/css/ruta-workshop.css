@@ -1,0 +1,40 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/assets/fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+.home-2027 .h27-hero-actions .h27-btn { text-align: center; text-wrap: balance; }
+.home-2027 .h27-hero-utility { font-size: 15px; }
+.ws-practica { min-width: 0; }
+.ws-practica fieldset { min-width: 0; margin: 0; padding: 0 20px 12px; border: 0; }
+.ws-practica legend { font-size: 16px; font-weight: 650; padding: 18px 0 10px; }
+.ws-opciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ws-opciones > input { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+.ws-opciones > label { display: grid; place-items: center; min-height: 42px; padding: 7px 12px; font-size: 14px; }
+.ws-opciones > input:checked + label { color: white; background: var(--cobalt); border-color: var(--cobalt); }
+.ws-opciones > input:focus-visible + label, .home-2027 :is(a, summary):focus-visible {
+  outline: 3px solid #5185f9;
+  outline-offset: 3px;
+}
+/* The selected case stays readable and operable without JavaScript. */
+.ws-ejemplo { display: none; order: 1; width: 100%; padding-top: 10px; flex-direction: column; gap: 12px; }
+.ws-opciones > input:checked + label + .ws-ejemplo { display: flex; }
+.ws-practica .h27-msg, .ws-practica .h27-msg-body { font-size: 15px; line-height: 1.44; }
+.ws-practica .ws-ficha { border-top: 1px solid var(--line); padding-top: 12px; }
+.ws-practica .ws-ficha p { margin: 0; font-size: 15px; line-height: 1.46; }
+.ws-practica .ws-ficha p + p { margin-top: 8px; }
+.ws-practica .ws-ficha b { color: var(--navy); padding-right: 4px; }
+.ws-practica .h27-link { align-self: flex-start; }
+.ws-otras-rutas { margin: 28px 0 0; max-width: 79ch; font-size: 16px; }
+.ws-otras-rutas a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 768px) {
+  .h27-pillars-grid.ws-resultados { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 520px) {
+  .ws-practica fieldset { padding-inline: 14px; }
+  .ws-opciones > label { flex: auto; text-align: center; }
+  .ws-practica .h27-msg { max-width: 98%; }
+}
+
+.h27-member p a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }

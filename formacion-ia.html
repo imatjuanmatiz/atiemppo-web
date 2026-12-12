@@ -1,0 +1,99 @@
+---
+layout: none
+lang: es
+permalink: /formacion-ia/
+title: Formación en IA para equipos y directivos | ATIEMPPO
+description: Compara el workshop de IA para empresas y el entrenamiento personalizado para directivos. Explora los casos y pide por correo la ficha con la inversión.
+---
+{%- assign canonical = page.url | absolute_url -%}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% include analytics.html %}
+  <title>{{ page.title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:site_name" content="ATIEMPPO">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:image" content="{{ '/assets/images/home/cursos-taller-1152.webp' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | escape }}">
+  <meta name="twitter:description" content="{{ page.description | escape }}">
+  <meta name="twitter:image" content="{{ '/assets/images/home/cursos-taller-1152.webp' | absolute_url }}">
+  <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site-foundation.css?v=20261021">
+  <link rel="stylesheet" href="/assets/css/home-2026.css">
+  <link rel="stylesheet" href="/assets/css/home-2027.css?v=20261209">
+  <link rel="stylesheet" href="/assets/css/formacion-ia.css?v=20261212">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "inLanguage": "es-CO",
+    "name": {{ page.title | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "url": "{{ canonical }}",
+    "isPartOf": {"@id": "https://atiemppo.com/#website"},
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Workshop de IA para empresas y equipos","url":"https://atiemppo.com/workshop/"},
+        {"@type":"ListItem","position":2,"name":"Entrenamiento en IA para ejecutivos y directivos","url":"https://atiemppo.com/sesion-personalizada/"}
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  {% include header.html %}
+  <main class="home-2027" id="main-content">
+    <div class="container formacion-ia">
+      <div class="formacion-intro">
+        <h1>Formación en IA <span>para tu equipo o para ti</span></h1>
+        <div>
+          <p>Imagina que el lunes tienes comité y las ventas crecieron. En ATIEMPPO podemos trabajar con tu equipo para explicar de dónde viene ese crecimiento o contigo para decidir qué hacer con él.</p>
+          <a class="h27-link" href="#pedir-ficha" data-track-cta="formacion_pedir_pdf">Recibir el PDF con la inversión <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="formacion-rutas">
+        <article class="formacion-ruta">
+          <div class="formacion-portada">
+            <div>
+              <p class="eyebrow">Para tu equipo</p>
+              <h2>Workshop de IA y datos</h2>
+            </div>
+            <img src="/assets/images/formacion/taller.webp" width="720" height="540" alt="Un equipo practica en sus computadores junto al facilitador.">
+          </div>
+          <div class="formacion-contenido">
+            <p class="formacion-duracion">2 horas · Presencial o virtual</p>
+            <p>Con tus líderes elegimos un caso y lo probamos con Bruno y otros agentes de IA. Cada persona se lleva una ficha con su primera acción y cómo comprobar si le sirvió.</p>
+            <a class="h27-link" href="/workshop/" data-track-cta="formacion_ver_workshop">Explorar el workshop <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="formacion-ruta">
+          <div class="formacion-portada">
+            <div>
+              <p class="eyebrow">Para directivos</p>
+              <h2>Entrenamiento individual</h2>
+            </div>
+            <img src="/assets/images/formacion/directivos.webp" width="720" height="480" alt="Una directiva trabaja con el facilitador en su computador.">
+          </div>
+          <div class="formacion-contenido">
+            <p class="formacion-duracion">2 horas presenciales y 2 seguimientos virtuales de 1 hora</p>
+            <p>Con Bruno defines tu reto por WhatsApp. En tu computador aplicamos el método DATO y te llevas una hoja de ruta para orientar el uso de la IA en tu empresa.</p>
+            <a class="h27-link" href="/sesion-personalizada/" data-track-cta="formacion_ver_directivos">Explorar el entrenamiento <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+    {% include solicitud-ficha.html ruta="comparar" %}
+  </main>
+  {% include footer.html %}
+</body>
+</html>

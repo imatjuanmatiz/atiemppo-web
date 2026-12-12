@@ -1,0 +1,41 @@
+{% assign ficha = include.ruta %}
+<link rel="stylesheet" href="/assets/css/solicitud-ficha.css?v=20261212">
+<section id="pedir-ficha" class="pf-solicitud" aria-labelledby="pf-titulo">
+  <div class="container pf-grid">
+    <div class="pf-info">
+      <p class="pf-kicker">Propuesta en PDF · 2027</p>
+      <h2 id="pf-titulo">{% if ficha == 'comparar' %}¿Cuál de las dos propuestas te enviamos?{% else %}¿Te enviamos la propuesta con la inversión?{% endif %}</h2>
+      <p>{% if ficha == 'workshop' %}Si estás preparando el encuentro de tu equipo, te enviamos una propuesta que puedes compartir con tus líderes. Allí verás qué incluyen las dos horas del workshop y cuánto cuesta seguir practicando con Bruno durante un mes, si les interesa.{% elsif ficha == 'directivos' %}En la ficha encontrarás la inversión de la ruta completa, con las dos horas presenciales y los dos seguimientos virtuales. También podrás consultar el valor de una sesión independiente.{% else %}Si estás revisando estas opciones con alguien de tu empresa, puedes pedir las dos fichas en un solo correo. En cada una encontrarás cómo trabajaremos contigo, qué incluye la propuesta y cuál es la inversión.{% endif %}</p>
+      {% unless ficha == 'comparar' %}<a class="pf-link" href="/formacion-ia/" data-track-cta="ficha_comparar_{{ ficha }}">Comparar las dos rutas de formación <span aria-hidden="true">→</span></a>{% endunless %}
+    </div>
+    <div class="pf-panel">
+      <form id="pf-form" method="post" action="https://script.google.com/macros/s/AKfycbyfn9zk-1O3hBi3DVZeq-0i6fi-K9P7_S-ntWTMhkiY_EnOrg45dYr4-qgvxDpElRfiew/exec" hidden>
+        <input type="hidden" name="formato" value="fichas-2027-v1">
+        <input type="text" name="web" hidden tabindex="-1" aria-hidden="true" autocomplete="off">
+        <label for="pf-ruta">Quiero recibir</label>
+        <select name="ruta" id="pf-ruta" required>
+          {% if ficha == 'comparar' %}<option value="" selected disabled>Elige una opción</option>{% endif %}
+          <option value="workshop"{% if ficha == 'workshop' %} selected{% endif %}>Workshop de IA para equipos</option>
+          <option value="directivos"{% if ficha == 'directivos' %} selected{% endif %}>Entrenamiento para directivos</option>
+          <option value="ambas">Las dos propuestas</option>
+        </select>
+        <div class="pf-campos">
+          <div><label for="pf-nombre">Tu nombre</label><input type="text" id="pf-nombre" name="nombre" minlength="2" maxlength="80" autocomplete="given-name" required></div>
+          <div><label for="pf-correo">Tu correo</label><input type="email" id="pf-correo" name="email" maxlength="254" autocomplete="email" required></div>
+        </div>
+        <div class="pf-terminos">
+          <input id="pf-uso" type="checkbox" name="autorizo" value="si" required>
+          <label for="pf-uso">Autorizo a ATIEMPPO a registrar mi solicitud y usar mis datos para enviarme la propuesta. <a href="/legal/#tratamiento-de-datos-personales" target="_blank" rel="noopener">Tratamiento de datos</a>.</label>
+        </div>
+        <div class="pf-terminos">
+          <input id="pf-contacto" type="checkbox" name="contacto" value="si">
+          <label for="pf-contacto">También quiero que me escriban para conversar sobre mi caso (opcional).</label>
+        </div>
+        <button class="pf-boton" type="submit">Recibir el PDF por correo</button>
+      </form>
+      <div id="pf-mensaje" role="status" tabindex="-1" aria-live="polite"></div>
+      <p id="pf-alternativa">También puedes pedir la propuesta directamente a <a href="mailto:juanmatiz@atiemppo.co?subject=Propuesta%20de%20formaci%C3%B3n%20en%20IA">juanmatiz@atiemppo.co</a>.</p>
+    </div>
+  </div>
+</section>
+<script src="/assets/js/solicitud-ficha.js?v=20261212" defer></script>

@@ -1,0 +1,136 @@
+<section class="h27-hero" aria-labelledby="titulo-directivos">
+  <div class="container h27-hero-grid">
+    <div>
+      <p class="eyebrow"><a href="/experiencias/">Experiencias con IA</a> · Formación individual</p>
+      <h1 id="titulo-directivos">{{ page.h1 }}</h1>
+      <p class="h27-hero-lead">Imagina que el lunes tienes comité y ya sabes qué cifra te van a preguntar. ¿Cómo aprovecharías la IA para entender qué cambió y llegar con una recomendación que puedas sustentar?</p>
+      <p class="h27-hero-lead">En ATIEMPPO hemos diseñado este entrenamiento para que trabajes con Juan Pablo Matiz en una decisión que tengas entre manos. En tu computador y con las herramientas que usas a diario, exploramos cómo ganar tiempo y qué exigirle a la IA cuando tú y tu equipo se apoyen en ella.</p>
+      <div class="h27-hero-actions">
+        <a class="h27-btn h27-btn--primary" href="#pedir-ficha" data-track-cta="directivos_pdf">Recibir el PDF con la inversión</a>
+        <a class="h27-btn h27-btn--outline" href="#como-trabajamos">Ver la ruta de cuatro horas ↓</a>
+      </div>
+      <p class="h27-hero-utility">¿Tienes una pregunta puntual? <a href="#como-contratar">Conoce la sesión independiente →</a></p>
+    </div>
+    <aside id="ejemplo" class="h27-demo rd-casos" aria-labelledby="casos-titulo">
+      <header>
+        <p class="eyebrow">Elige un ejemplo</p>
+        <h2 id="casos-titulo">¿Qué te gustaría resolver?</h2>
+      </header>
+      {% for caso in page.casos %}
+      <details class="h27-faq-item" name="caso-directivos"{% if forloop.first %} open{% endif %}>
+        <summary>{{ caso.pregunta }}</summary>
+        <p>{{ caso.practica }}</p>
+        <p class="rd-resultado"><strong>Te llevarías</strong> {{ caso.resultado }}</p>
+      </details>
+      {% endfor %}
+    </aside>
+  </div>
+</section>
+
+<section class="h27-section" id="como-trabajamos" aria-labelledby="ruta-titulo">
+  <div class="container">
+    <header class="h27-section-head">
+      <span class="eyebrow">Tu ruta en cuatro momentos</span>
+      <h2 id="ruta-titulo">Primero te escuchamos. Luego dedicamos cuatro horas a tu caso</h2>
+      <p>Cuando nos sentemos frente a tu computador ya habremos preparado la sesión alrededor de tus preguntas. Así, desde el primer encuentro podrás poner a prueba una idea en tu trabajo.</p>
+    </header>
+    <ol class="h27-steps-grid rd-pasos">
+      <li class="h27-step-card">
+        <span class="h27-step-num" aria-hidden="true">01</span>
+        <h3>Conversas con Bruno</h3>
+        <p class="h27-step-meta">Diagnóstico previo por WhatsApp</p>
+        <p>Puedes enviarle notas de voz, fotos o mensajes a Bruno, nuestro agente de IA. Él documenta tus preguntas, ideas y proyectos para que Juan Pablo prepare el encuentro.</p>
+      </li>
+      <li class="h27-step-card">
+        <span class="h27-step-num" aria-hidden="true">02</span>
+        <h3>Trabajamos en tu computador</h3>
+        <p class="h27-step-meta">Presencial · 2 horas</p>
+        <p>Te enseñamos a usar y conectar tus herramientas. Escogemos una de tus preguntas, hacemos una primera prueba y acordamos cómo la vas a aplicar por tu cuenta.</p>
+      </li>
+      <li class="h27-step-card">
+        <span class="h27-step-num" aria-hidden="true">03</span>
+        <h3>Revisamos cómo te fue</h3>
+        <p class="h27-step-meta">Primer seguimiento virtual · 1 hora</p>
+        <p>Nos muestras qué pasó al llevar la idea a tu trabajo. Comparamos el resultado con lo que esperabas, revisamos las fuentes y afinamos las instrucciones.</p>
+      </li>
+      <li class="h27-step-card">
+        <span class="h27-step-num" aria-hidden="true">04</span>
+        <h3>Acordamos cómo seguir</h3>
+        <p class="h27-step-meta">Segundo seguimiento virtual · 1 hora</p>
+        <p>Probamos los ajustes y dejamos por escrito qué aprendiste, qué herramientas te sirvieron y cuáles son los próximos pasos de tu proyecto.</p>
+      </li>
+    </ol>
+    <p class="rd-entrega">Al terminar, te llevas una hoja de ruta que podrás compartir con tu equipo. Allí quedan las herramientas que probaste, las instrucciones que te funcionaron y los criterios para revisar los resultados.</p>
+    <a class="h27-link" href="/contacto/?servicio=capacitacion-directivos" data-track-cta="directivos_ruta">Quiero conversar sobre mi caso →</a>
+  </div>
+</section>
+
+<section class="h27-section h27-section--dark" id="metodo-dato" aria-labelledby="dato-titulo">
+  <div class="container">
+    <header class="h27-section-head">
+      <span class="eyebrow">El método DATO</span>
+      <h2 id="dato-titulo">¿Cómo sabrás si una herramienta nueva te sirve?</h2>
+      <p>Puedes volver al informe que llevaste al comité y pedirle que haga el mismo análisis. Con el método que llamamos DATO tendrás cómo comparar su trabajo con lo que tú y tu equipo ya conocen.</p>
+    </header>
+    <div class="h27-pillars-grid">
+      <div class="h27-pillar"><span class="h27-pillar-num" aria-hidden="true">D</span><h3>Diagnosticar</h3><p>Eliges la pregunta que quieres resolver. Por ejemplo, qué parte del aumento en los costos se explica por el número de viajes.</p></div>
+      <div class="h27-pillar"><span class="h27-pillar-num" aria-hidden="true">A</span><h3>Asegurar el dato</h3><p>Compruebas que los dos informes cubran los mismos conceptos y que puedas rastrear cada cifra hasta su fuente.</p></div>
+      <div class="h27-pillar"><span class="h27-pillar-num" aria-hidden="true">T</span><h3>Transformar el flujo</h3><p>Ensayas cómo encargarle a la IA el primer comparativo para dedicar tu tiempo a interpretar las diferencias.</p></div>
+      <div class="h27-pillar"><span class="h27-pillar-num" aria-hidden="true">O</span><h3>Operar con criterio</h3><p>Contrastas los cálculos y documentas qué puede repetir el equipo y qué conviene revisar antes de cada comité.</p></div>
+    </div>
+    <a class="h27-link" href="/workshop/">¿Quieres hacer la práctica con tu equipo? Conoce el workshop de IA →</a>
+  </div>
+</section>
+
+<section class="h27-section" id="trabajo-publico" aria-labelledby="facilitador-titulo">
+  <div class="container">
+    <div class="h27-member h27-member--featured">
+      <img class="h27-member-photo" src="/assets/images/team/juan-pablo-matiz-consultor.webp" width="720" height="899" alt="Juan Pablo Matiz" loading="lazy" decoding="async">
+      <div>
+        <span class="eyebrow">Quién te acompaña</span>
+        <h2 id="facilitador-titulo">Juan Pablo Matiz</h2>
+        <p class="h27-member-role">Fundador de ATIEMPPO, consultor y docente</p>
+        <p>«Llevo más de 25 años trabajando en logística, transporte y analítica en América Latina. Cuando nos sentemos frente a tu computador, quiero que aprovechemos ese tiempo para resolver algo que tienes entre manos».</p>
+        <p>Desde 2024, en ATIEMPPO usamos IA para investigar, analizar datos y crear herramientas como ATICA-SICE, que permite consultar costos de transporte a partir de una conversación.</p>
+        <div class="h27-member-links">
+          {% for link in ec.evidence.links %}<a class="h27-link" href="{{ link.path }}">{{ link.label }} →</a>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="h27-section h27-section--alt" id="como-contratar" aria-labelledby="modalidad-titulo">
+  <div class="container">
+    <header class="h27-section-head">
+      <span class="eyebrow">Cómo empezar</span>
+      <h2 id="modalidad-titulo">Elige el acompañamiento que te sirva hoy</h2>
+    </header>
+    <div class="h27-paths-grid">
+      <article class="h27-box">
+        <h3>La ruta completa</h3>
+        <p>Incluye el diagnóstico con Bruno, la preparación de tu caso, dos horas presenciales y dos seguimientos virtuales de una hora cada uno. Cuando termines la ruta podrás pedir seguimientos adicionales de una hora durante 2027.</p>
+        <a class="h27-link" href="/contacto/?servicio=capacitacion-directivos" data-track-cta="directivos_completa">Solicitar el entrenamiento →</a>
+      </article>
+      <article class="h27-box rd-demanda">
+        <h3>Una sesión a demanda</h3>
+        <p>Si quieres destrabar una idea, aprender a manejar una herramienta o decidir por dónde empezar, puedes pedir una sesión de aproximadamente una hora sin contratar la ruta completa.</p>
+        <a class="h27-link" href="/contacto/?servicio=sesion-individual" data-track-cta="directivos_individual">Solicitar una sola sesión →</a>
+      </article>
+    </div>
+    <p class="h27-hero-utility">También puedes escribirle a Juan Pablo en <a href="mailto:juanmatiz@atiemppo.co">juanmatiz@atiemppo.co</a>.</p>
+  </div>
+</section>
+
+<section class="h27-section" id="preguntas-frecuentes" aria-labelledby="faq-directivos">
+  <div class="container">
+    <header class="h27-section-head">
+      <h2 id="faq-directivos">Preguntas frecuentes sobre el entrenamiento</h2>
+    </header>
+    <div class="h27-faq-list">
+      {% for faq in detail.faq %}
+      <details class="h27-faq-item"><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

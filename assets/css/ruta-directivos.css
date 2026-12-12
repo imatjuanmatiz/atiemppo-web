@@ -1,0 +1,28 @@
+/* Complementos de la plantilla Cobalto, exclusivos de la ruta en español. */
+.ruta-directivos .eyebrow a { color: inherit; text-underline-offset: 3px; }
+.ruta-directivos .rd-entrega { max-width: 75ch; margin: 0 0 12px; }
+.ruta-directivos .rd-casos { scroll-margin-top: 88px; }
+.ruta-directivos .rd-casos header { background: var(--navy); padding: 22px; }
+.ruta-directivos .rd-casos .eyebrow { color: #93c5fd; margin-bottom: 6px; }
+.ruta-directivos .rd-casos h2 { color: #fff; margin: 0; font-size: clamp(1.3rem, 2vw, 1.65rem); }
+.ruta-directivos .rd-casos details { border: none; border-bottom: 1px solid var(--line); border-radius: 0; }
+.ruta-directivos .rd-casos details:last-child { border-bottom: none; }
+.ruta-directivos .rd-casos details[open] summary { color: var(--cobalt); padding-bottom: 12px; }
+.ruta-directivos .rd-casos .rd-resultado { background: var(--cobalt-soft); padding: 14px 22px; color: var(--navy); }
+.ruta-directivos .rd-resultado strong { color: var(--cobalt); }
+.ruta-directivos summary { line-height: 1.4; }
+.ruta-directivos summary:focus-visible { outline: 3px solid var(--cobalt); outline-offset: -4px; }
+.ruta-directivos a:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+.ruta-directivos .h27-section--dark a:focus-visible { outline-color: #fff; }
+.ruta-directivos .rd-pasos { padding: 0; list-style: none; }
+.ruta-directivos .h27-step-meta, .ruta-directivos .h27-member-role { color: var(--cobalt); }
+.ruta-directivos .h27-pillar-num { font-size: 1.75rem; }
+.ruta-directivos .rd-demanda { background: var(--cobalt-soft); border-color: var(--cobalt-border); }
+.ruta-directivos .h27-box p { margin-bottom: 12px; }
+.ruta-directivos .h27-hero-utility, .ruta-directivos .h27-link { overflow-wrap: anywhere; }
+.ruta-directivos .h27-btn { text-align: center; text-wrap: balance; }
+@media (min-width: 1025px) {
+  .ruta-directivos .rd-pasos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ruta-directivos .h27-member--featured { grid-template-columns: 210px minmax(0, 1fr); }
+  .ruta-directivos .h27-member-photo { width: 210px; height: auto; }
+}

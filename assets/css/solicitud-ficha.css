@@ -1,0 +1,29 @@
+.pf-solicitud{scroll-margin-top:88px;background:#eef4ff;color:#0b172a;padding:clamp(40px,6vw,82px) 0;border-block:1px solid #d6e3fa;font-family:var(--atiemppo-sans)}
+.pf-solicitud .pf-grid{display:grid;grid-template-columns:.93fr 1.07fr;align-items:start;gap:clamp(32px,5.2vw,86px)}
+.pf-solicitud .pf-info{padding-top:clamp(4px,2vw,28px)}
+.pf-solicitud .pf-info h2{font-size:clamp(2.05rem,3.4vw,3.4rem);font-weight:600;letter-spacing:-.042em;line-height:1.08;text-wrap:balance;margin:0 0 20px;color:#0b172a}
+.pf-solicitud .pf-info p{margin:0 0 19px;line-height:1.6;font-size:1.09rem;max-width:48ch;color:#334155}
+.pf-solicitud .pf-info .pf-kicker{font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#1d4ed8;margin-bottom:14px}
+.pf-solicitud a{color:#1d4ed8;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.pf-solicitud .pf-link{font-weight:600;text-decoration:none}
+.pf-solicitud .pf-link:hover{text-decoration:underline}
+.pf-solicitud .pf-panel{background:#fff;min-width:0;padding:clamp(23px,3.2vw,40px);border-radius:18px;box-shadow:0 6px 24px #0b172a09;border:1px solid #d5e1f1}
+.pf-solicitud [hidden]{display:none!important}
+#pf-form{display:block;margin:0}
+#pf-form label{display:block;font-size:.94rem;font-weight:600;color:#0b172a;margin-bottom:7px;line-height:1.35}
+.pf-solicitud .pf-campos{display:grid;grid-template-columns:.84fr 1.16fr;gap:15px;margin:19px 0 22px}
+.pf-solicitud .pf-campos>div{min-width:0}
+#pf-form select,#pf-form .pf-campos input{display:block;box-sizing:border-box;width:100%;font:inherit;font-size:1rem;color:#0b172a;border-radius:8px;min-height:48px;border:1px solid #94a3b8;padding:11px;background:#fff}
+.pf-solicitud .pf-terminos{display:flex;align-items:flex-start;gap:11px;margin:13px 0}
+.pf-solicitud .pf-terminos input{width:19px;flex:none;height:19px;margin:2px 0 0;accent-color:#1d4ed8;cursor:pointer}
+#pf-form .pf-terminos label{font-size:.92rem;font-weight:400;line-height:1.47;margin:0;cursor:pointer;color:#334155}
+.pf-solicitud .pf-boton{border:0;cursor:pointer;font:600 1.02rem/1.3 var(--atiemppo-sans);background:#1d4ed8;color:#fff;min-height:50px;border-radius:9px;display:block;margin-top:24px;padding:13px 16px;width:100%}
+.pf-solicitud .pf-boton:hover{background:#1e40af}
+.pf-solicitud .pf-boton:disabled{background:#475569;cursor:progress}
+.pf-solicitud :focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+#pf-mensaje:empty{display:none}
+#pf-alternativa,#pf-mensaje{font-size:1rem;line-height:1.55;color:#334155;margin:14px 0 0;overflow-wrap:anywhere}
+#pf-mensaje[data-kind=ok]{font-size:1.23rem;margin:0;color:#0f6257;font-weight:600}
+#pf-mensaje[data-kind=error]{color:#9a3412}
+@media(max-width:840px){.pf-solicitud .pf-grid{grid-template-columns:minmax(0,1fr);gap:24px}.pf-solicitud .pf-info{padding:0}.pf-solicitud .pf-info p{max-width:62ch;font-size:1rem;margin-bottom:12px}}
+@media(max-width:550px){.pf-solicitud .pf-panel{padding:20px 17px}.pf-solicitud .pf-campos{grid-template-columns:minmax(0,1fr);gap:13px;margin:14px 0 18px}.pf-solicitud .pf-info h2{font-size:1.95rem;margin-bottom:13px}.pf-solicitud{padding-block:32px}.pf-solicitud .pf-grid{gap:17px}.pf-solicitud .pf-info .pf-kicker{margin-bottom:8px}#pf-form select{padding-inline:7px}}
