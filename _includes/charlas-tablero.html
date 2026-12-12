@@ -7,7 +7,7 @@
 </header>
 {% include charlas-cifra.html lang=lang %}
 {% include charlas-barras.html lang=lang %}
-<h3 class="charlas-sub">{% if lang == 'en' %}The {{ charlas.recientes.size }}, one by one{% else %}Las {{ charlas.recientes.size }}, una por una{% endif %}</h3>
+<h3 class="charlas-sub">{% if lang == 'en' %}The {{ charlas.recientes.size }} most recent sessions{% else %}Los {{ charlas.recientes.size }} encuentros más recientes{% endif %}</h3>
 {% include charlas-lista.html lang=lang %}
 <h3 class="charlas-sub">{% if lang == 'en' %}Photos{% else %}Fotos{% endif %}</h3>
 <p class="charlas-note">{% if lang == 'en' %}{{ charlas.fotos.size }} photos from {{ charlas.fotos.first.anio }} to {{ charlas.fotos.last.anio }}.{% else %}{{ charlas.fotos.size }} fotos de {{ charlas.fotos.first.anio }} a {{ charlas.fotos.last.anio }}, de la más reciente a la más antigua.{% endif %}</p>
