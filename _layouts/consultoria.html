@@ -1,0 +1,144 @@
+{%- assign copy = site.data.consultoria[page.lang] -%}
+{%- assign canonical = page.url | absolute_url -%}
+{%- assign nav = site.data.navigation[page.lang] -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% include analytics.html %}
+  <title>{{ page.title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ canonical }}">
+  {% include hreflang.html %}
+  <link rel="alternate" href="{{ nav.prefix }}/llms.txt" type="text/plain" title="LLMs.txt">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:locale" content="{{ page.locale }}">
+  <meta property="og:site_name" content="ATIEMPPO">
+  <meta property="og:image" content="https://atiemppo.com/assets/images/generated/atiemppo-lectura-mercado-1200.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@atiemppo">
+  <meta name="twitter:title" content="{{ page.title | escape }}">
+  <meta name="twitter:description" content="{{ page.description | escape }}">
+  <meta name="twitter:image" content="https://atiemppo.com/assets/images/generated/atiemppo-lectura-mercado-1200.webp">
+  <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site-foundation.css?v=20261021">
+  <link rel="stylesheet" href="/assets/css/home-2026.css">
+  <link rel="stylesheet" href="/assets/css/home-2027.css?v=20261209">
+  <link rel="stylesheet" href="/assets/css/consultoria.css?v=20261212">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "name": {{ page.title | jsonify }},
+        "description": {{ page.description | jsonify }},
+        "inLanguage": "{{ page.lang }}",
+        "isPartOf": {"@id": "https://atiemppo.com/#website"},
+        "about": {"@id": "{{ canonical }}#service"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type":"ListItem","position":1,"name":"{% if page.lang == 'en' %}Home{% else %}Inicio{% endif %}","item":"{{ nav.home | absolute_url }}"},
+          {"@type":"ListItem","position":2,"name":{{ page.service | jsonify }},"item":"{{ canonical }}"}
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "{{ canonical }}#service",
+        "name": {{ page.service | jsonify }},
+        "description": {{ page.description | jsonify }},
+        "url": "{{ canonical }}",
+        "areaServed": ["Colombia","{% if page.lang == 'en' %}Latin America{% else %}América Latina{% endif %}"],
+        "provider": {"@id":"https://atiemppo.com/#organization","name":"ATIEMPPO S.A.S.","url":"https://atiemppo.com/"}
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "{{ canonical }}#faq",
+        "mainEntity": [
+        {% for item in copy.faq %}
+          {"@type":"Question","name":{{ item.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ item.a | jsonify }}}}{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  {% include header.html lang=page.lang %}
+  <main class="home-2027 consult" id="main-content">
+    <section class="container consult-hero" aria-labelledby="consult-hero-title">
+      <div>
+        <h1 id="consult-hero-title"><span class="consult-label">{{ page.service }} {{ page.specialty }}</span> {{ page.question }}</h1>
+        <p class="consult-intro">{{ page.intro }}</p>
+        <div class="consult-actions">
+          <a class="h27-btn h27-btn--primary" href="#preguntas">{{ page.explore }} ↓</a>
+          <a class="h27-link" href="#contacto" data-select-service="consultoria" data-track-cta="consultoria_hero_cta">{{ page.contact }} ↗</a>
+        </div>
+      </div>
+      {% include consultoria-simulador.html lang=page.lang %}
+    </section>
+
+    <section class="consult-cases" id="lineas" aria-labelledby="lines-title">
+      <div class="container" id="preguntas">
+        <p class="consult-label">{{ page.cases_label }}</p>
+        <h2 id="lines-title">{{ page.cases_title }}</h2>
+        {% for item in copy.cases %}
+        <details id="caso-{{ item.id }}"{% if forloop.first %} open{% endif %}>
+          <summary><span>{{ item.topic | escape }}</span><b>{{ item.question | escape }}</b></summary>
+          <div class="consult-answer">
+            <p>{{ item.analysis | escape }}</p>
+            <p>{{ item.result | escape }}</p>
+            <a class="h27-link" href="#contacto" data-select-service="consultoria" data-consult-case="{{ item.id }}" data-track-cta="consultoria_caso_{{ item.id }}">{{ page.case_cta }} ↗</a>
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="container consult-method" id="paradigma" aria-labelledby="paradigm-title">
+      <div>
+        <p class="consult-label">{{ page.method }}</p>
+        <h2 id="paradigm-title">{{ page.method_title }}</h2>
+        <p class="consult-byline">{% if page.lang == 'en' %}Juan Pablo Matiz brings over 25 years of logistics and transport experience to the work we do with your team.{% else %}Juan Pablo Matiz aporta más de 25 años de experiencia en logística y transporte al trabajo con tu equipo.{% endif %}</p>
+        <a class="h27-link" href="https://juanmatiz.com/cv/" target="_blank" rel="noopener noreferrer">{{ page.profile }} ↗</a>
+      </div>
+      <div id="entregables">
+        {{ content }}
+        <div class="consult-actions">
+          <a class="h27-btn h27-btn--primary" href="#contacto" data-select-service="consultoria" data-track-cta="consultoria_entregables">{{ page.method_cta }} ↗</a>
+          <a class="h27-link" href="{{ nav.prefix }}/reportes/">{{ page.reports }} →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="consult-faq" id="faq-consultoria" aria-labelledby="faq-consult-title">
+      <div class="container" id="faq">
+        <p class="consult-label">{{ page.faq_label }}</p>
+        <h2 id="faq-consult-title">{{ page.faq_title }}</h2>
+        <div class="h27-faq-list">
+          {% for item in copy.faq %}
+          <details class="h27-faq-item"{% if forloop.first %} open{% endif %}>
+            <summary>{{ item.q | escape }}</summary>
+            <p>{{ item.a | escape }}</p>
+          </details>
+          {% endfor %}
+        </div>
+        <a class="h27-link" href="{{ nav.prefix }}/workshop/">{{ page.workshop }} →</a>
+      </div>
+    </section>
+    {% include contact.html lang=page.lang spotlight=true default_service="consultoria" %}
+  </main>
+  {% include footer.html lang=page.lang %}
+  <script src="/assets/js/contact.js?v=20261211-servicios" defer></script>
+  <script src="/assets/js/consultoria.js?v=20261212" defer></script>
+</body>
+</html>

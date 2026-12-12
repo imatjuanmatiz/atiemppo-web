@@ -1,0 +1,53 @@
+{% assign sim_lang = include.lang | default: 'es' %}
+<figure class="consult-sim" lang="{{ sim_lang }}" aria-labelledby="example">
+  {% if sim_lang == 'en' %}
+    <div class="between"><span class="label">Simulated transport network</span></div>
+    <h2 id="example">How long would trucks have to wait to wipe out the cost savings?</h2>
+    <p>With the same 12,203 trips and four hours per trip for loading and unloading, the benchmark cost drops by COP 1,206 million from October to December. What if unloading takes longer?</p>
+  {% else %}
+    <div class="between"><span class="label">Ejemplo con una red simulada</span></div>
+    <h2 id="example">¿Cuántos minutos de espera anulan la reducción de costos?</h2>
+    <p>Con 12.203 viajes y cuatro horas logísticas por viaje, el costo de referencia baja $1.206 millones de octubre a diciembre. ¿Qué pasa si el descargue tarda más?</p>
+  {% endif %}
+  <div class="inputs" hidden>
+    <div class="between">
+      <label for="time">{% if sim_lang == 'en' %}Extra wait per trip{% else %}Espera adicional por viaje{% endif %}</label>
+      <b id="minutes" aria-hidden="true">120 min</b>
+    </div>
+    <input type="range" min="0" max="180" step="1" value="120" id="time" aria-describedby="tip">
+    <div class="ticks" aria-hidden="true"><span>0 min</span><span>90 min</span><span>180 min</span></div>
+  </div>
+  <div>
+    {% if sim_lang == 'en' %}
+      <p id="versus"><span data-sim-static>With 120 extra minutes per trip, </span>December’s network benchmark compared with October is</p>
+      <output id="money" for="time" aria-labelledby="versus" aria-live="polite" aria-atomic="true">COP 988 million higher</output>
+    {% else %}
+      <p id="versus"><span data-sim-static>Con 120 minutos adicionales por viaje, la</span><span data-sim-active hidden>La</span> referencia de diciembre frente a octubre queda</p>
+      <output id="money" for="time" aria-labelledby="versus" aria-live="polite" aria-atomic="true">$988 millones por encima</output>
+    {% endif %}
+  </div>
+  {% if sim_lang == 'en' %}
+    <p id="tip">About <strong>66 extra minutes</strong> per trip erase the savings. Before negotiating freight rates, check which delivery points are keeping trucks waiting longer.</p>
+  {% else %}
+    <p id="tip">Con unos <strong>66 minutos adicionales</strong> por viaje se pierde toda la reducción. Antes de negociar el flete, conviene revisar en qué puntos se están alargando las esperas.</p>
+  {% endif %}
+  <div class="foot" hidden>
+    <button class="reset" type="button" id="break">{% if sim_lang == 'en' %}Try 66 minutes{% else %}Probar con 66 minutos{% endif %}</button>
+    <button class="reset" type="button" id="reset">{% if sim_lang == 'en' %}Reset to 0 minutes{% else %}Volver a 0 minutos{% endif %}</button>
+  </div>
+  <details>
+    {% if sim_lang == 'en' %}
+      <summary>View sources, assumptions and calculations</summary>
+      <p>We held the simulated October 2026 trip volumes constant across all 243 combinations of route, vehicle configuration and body type in ATIEMPPO’s demo network. We used SICE-TAC benchmarks from October 1 and December 1, 2026.</p>
+      <p>At four hours per trip, the October total is COP 58,964,669,227 and the December total is COP 57,758,534,477. Every extra hour across all December trips adds COP 1,097,313,795. The break-even point is 65.95 minutes. All figures are in Colombian pesos.</p>
+      <p id="exact">With 120 extra minutes, December totals COP 59,953,162,067, which is COP 988,492,840 more than October.</p>
+      <p>This example shows how waiting time affects the benchmark. To assess the impact on your business, we would review recorded waiting times, payment terms and contracts with your team.</p>
+    {% else %}
+      <summary>Ver fuentes, supuestos y cálculo</summary>
+      <p>Red de demostración de ATIEMPPO. Fijamos los volúmenes simulados de octubre de 2026 para las 243 combinaciones de ruta, configuración y carrocería. Usamos las referencias SICE-TAC del 1 de octubre y del 1 de diciembre de 2026.</p>
+      <p>Con cuatro horas por viaje, octubre suma $58.964.669.227 y diciembre $57.758.534.477. Una hora adicional en todos los viajes de diciembre suma $1.097.313.795. El punto de equilibrio es 65,95 minutos. Los valores están en pesos colombianos.</p>
+      <p id="exact">Con 120 minutos adicionales, diciembre suma $59.953.162.067. La diferencia frente a octubre es de $988.492.840 más.</p>
+      <p>La simulación muestra la sensibilidad de la referencia. Para calcular el efecto en tu empresa necesitamos contrastar las esperas registradas, las condiciones de pago y los contratos.</p>
+    {% endif %}
+  </details>
+</figure>

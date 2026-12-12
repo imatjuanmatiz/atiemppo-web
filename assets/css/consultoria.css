@@ -1,0 +1,175 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/assets/fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.home-2027.consult {
+  --ink: #0b1526;
+  --muted: #42536b;
+  --cobalt: #204ee2;
+  --surface-alt: #f4f8ff;
+}
+.consult :is(.consult-hero, .consult-cases, .consult-method, .consult-faq) {
+  font-size: 17px;
+  line-height: 1.5;
+}
+.consult :is(.consult-hero, .consult-cases, .consult-method) p {
+  margin: 0;
+  line-height: 1.5;
+}
+.consult :is(.consult-hero, .consult-cases, .consult-method, .consult-faq) :is(h1,h2) {
+  letter-spacing: -.045em;
+  line-height: 1.06;
+  font-size: clamp(33px,3vw,48px);
+  font-weight: 600;
+  margin: 12px 0 27px;
+}
+.consult :is(.consult-label, p.consult-label) {
+  display: block;
+  color: var(--cobalt);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: .01em;
+  margin: 0;
+}
+.consult .consult-hero {
+  display: grid;
+  grid-template-columns: minmax(0,1.07fr) minmax(0,1fr);
+  gap: 6%;
+  align-items: center;
+  padding-block: clamp(38px,5vw,78px);
+}
+.consult .consult-hero h1 {
+  font-size: clamp(42px,4.45vw,69px);
+  line-height: 1.035;
+  letter-spacing: -.053em;
+  margin: 0 0 23px;
+}
+.consult h1 .consult-label { margin-bottom: 16px; }
+.consult .consult-intro { font-size: clamp(17px,1.36vw,20px); max-width: 54ch; }
+.consult .consult-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-top: 28px;
+}
+.consult .consult-actions .h27-btn { box-shadow: none; font-weight: 600; font-size: 16px; }
+.consult .h27-link { font-size: 16px; font-weight: 600; }
+.consult :is(a, summary, button, input[type=range]):focus-visible {
+  outline: 3px solid #598dff;
+  outline-offset: 4px;
+}
+
+/* The initial markup includes the same worked example without JavaScript. */
+.consult-sim {
+  margin: 0;
+  border-radius: 22px;
+  color: #fff;
+  background: #101f36;
+  padding: clamp(22px,2.6vw,39px);
+  font-variant-numeric: tabular-nums;
+}
+.consult-sim [hidden] { display: none !important; }
+.consult .consult-sim h2 {
+  font-size: clamp(25px,2.1vw,33px);
+  line-height: 1.14;
+  margin: 14px 0;
+  color: white;
+}
+.consult .consult-sim p { color: #c6d6ee; font-size: 15px; line-height: 1.45; }
+.consult-sim strong { color: white; }
+.consult-sim .label { color: #acc9ff; font-size: 14px; font-weight: 600; }
+.consult-sim :is(.between,.ticks,.foot) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.consult-sim .inputs { margin: 22px 0 17px; border-bottom: 1px solid #425573; padding-bottom: 16px; }
+.consult-sim label { font-size: 15px; font-weight: 600; color: white; margin: 0; }
+.consult-sim b { font-size: 19px; font-weight: 600; white-space: nowrap; }
+.consult-sim input[type=range] { display: block; width: 100%; margin: 6px 0 0; height: 28px; cursor: ew-resize; accent-color: #97bcff; }
+.consult-sim .ticks { font-size: 12px; color: #b7cce9; }
+.consult-sim output {
+  display: block;
+  font-size: clamp(26px,2.5vw,39px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: white;
+  margin: 5px 0 9px;
+  letter-spacing: -.035em;
+}
+.consult-sim .foot { margin-top: 14px; flex-wrap: wrap; gap: 0 12px; }
+.consult-sim :is(.reset,summary) {
+  padding: 5px 0;
+  color: #d3e2ff;
+  border: 0;
+  background: none;
+  font: 500 14px/1.4 "Instrument Sans", sans-serif;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-align: left;
+}
+.consult-sim details { margin-top: 5px; }
+.consult .consult-sim details p { font-size: 14px; margin-top: 10px; }
+
+/* Native disclosure controls keep all six questions readable without scripts. */
+.consult-cases, .consult-faq { background: var(--surface-alt); padding: 56px 0 62px; }
+.consult :is(details[id],#entregables,#preguntas,#faq) { scroll-margin-top: 100px; }
+.consult-cases details { border-top: 1px solid #bfccdf; }
+.consult-cases details:last-child { border-bottom: 1px solid #bfccdf; }
+.consult-cases summary {
+  display: grid;
+  grid-template-columns: 18% 1fr 32px;
+  align-items: center;
+  list-style: none;
+  gap: 20px;
+  padding: 22px 0;
+  cursor: pointer;
+}
+.consult-cases summary::-webkit-details-marker { display: none; }
+.consult-cases summary span { font-weight: 600; color: var(--cobalt); font-size: 15px; }
+.consult-cases summary b { font-size: clamp(19px,1.6vw,24px); font-weight: 600; line-height: 1.28; letter-spacing: -.025em; }
+.consult-cases summary::after { content: "+"; font-size: 30px; line-height: 28px; text-align: center; color: var(--cobalt); }
+.consult-cases details[open] summary::after { content: "−"; }
+.consult-answer { margin-left: calc(18% + 20px); max-width: 72ch; padding: 0 0 26px; }
+.consult .consult-answer p + p { margin-top: 9px; color: var(--ink); }
+.consult .consult-answer .h27-link { margin-top: 14px; }
+.consult-method {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 7%;
+  padding-block: 60px;
+}
+.consult .consult-method p + p { margin-top: 16px; }
+.consult .consult-byline { margin: 0 0 10px; }
+.consult-faq .h27-faq-list { margin-bottom: 22px; }
+@media (max-width: 930px) {
+  .consult .consult-hero, .consult .consult-method { grid-template-columns: minmax(0,1fr); gap: 30px; }
+  .consult .consult-hero h1 { font-size: clamp(40px,7vw,58px); }
+  .consult .consult-method, .consult .consult-hero, .consult-cases .container, .consult-faq .container { width: min(90%,690px); }
+  .consult-cases summary { grid-template-columns: 128px 1fr 32px; }
+  .consult-answer { margin-left: 148px; }
+}
+@media (max-width: 600px) {
+  .consult .consult-hero, .consult-cases, .consult-method, .consult-faq { padding-block: 34px; }
+  .consult .consult-hero h1 { font-size: clamp(33px,9vw,43px); margin: 0 0 16px; }
+  .consult h1 .consult-label { margin-bottom: 12px; font-size: 14px; }
+  .consult .consult-actions { margin-top: 20px; gap: 16px; }
+  .consult .consult-actions :is(.h27-link,.h27-btn) { font-size: 15px; }
+  .consult-cases summary { grid-template-columns: 1fr 26px; gap: 8px; padding: 19px 0; }
+  .consult-cases summary::after { grid-row: 1/3; grid-column: 2; }
+  .consult-cases summary span { font-size: 14px; }
+  .consult-cases summary b { grid-column: 1; }
+  .consult-answer { margin: 0; padding-right: 8px; font-size: 16px; }
+  .consult-sim { padding: 22px 19px; }
+  .consult-sim .between { gap: 6px; }
+  .consult-sim label { font-size: 14px; }
+  .consult-sim b { font-size: 16px; }
+  .consult-sim .foot { margin-top: 10px; }
+}
