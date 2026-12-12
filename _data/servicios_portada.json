@@ -53,49 +53,50 @@
     "moreCourses": "Ver cursos de IA",
     "demo": {
       "title": "Bruno, nuestro agente de IA",
-      "subtitle": "Ver cómo trabaja con tu equipo",
+      "subtitle": "Ver ejemplos de conversación",
       "badge": "Ejemplos ilustrativos",
-      "prompt_label": "¿Qué te gustaría revisar con Bruno?",
-      "note": "Ejemplos de uso. No son consultas en vivo.",
-      "cta": "Cotizar el workshop →",
+      "prompt_label": "¿Qué le preguntarías a Bruno?",
+      "note": "Son ejemplos, sin conexión en vivo.",
+      "cta": "Quiero revisar mi caso →",
       "scenarios": [
+        {
+          "id": "estadisticas",
+          "label": "RNDC",
+          "question": "Bruno, ¿en Buenaventura hay más cargues o descargues de tractomulas 3S3?",
+          "consult": "Para armarte el reporte, le pido a Argos, nuestro especialista en datos del RNDC, que compare los dos movimientos.",
+          "answer": "Hubo más cargues. En septiembre de 2026 se registraron 37.399 cargues y 14.417 descargues en viajes intermunicipales. Una misma tractomula puede aparecer varias veces.",
+          "source": "Ver el reporte de ATIEMPPO",
+          "href": "/reportes/indice-cargue-descargue-rndc/"
+        },
+        {
+          "id": "documentos",
+          "label": "Documentos",
+          "question": "Bruno, mañana tengo comité. ¿De dónde salió que el transporte se lleva casi la mitad del costo logístico?",
+          "consult": "Le pido a Logos, nuestro especialista documental, que ubique la cifra en la encuesta del DNP.",
+          "answer": "Sale de la Encuesta Nacional Logística 2024. El transporte representó el 44,5 % del costo logístico nacional. Para el comité te dejo el cuadro original con el desglose.",
+          "source": "Ver los resultados del DNP",
+          "href": "https://www.dnp.gov.co/Prensa_/Noticias/Paginas/La-logistica-del-pais-avanza-impulsada-por-regiones-menores-costos-encuesta-nacional-logistica.aspx"
+        },
         {
           "id": "sicetac",
           "label": "Costos",
-          "tool": "ATICA-SICE",
-          "question": "¿Qué tanto nos cuesta esperar dos horas más en el descargue?",
-          "answer": "Podemos comparar el mismo viaje con dos tiempos de espera. ¿Cuál es la ruta y qué vehículo y carrocería van a usar?",
-          "source": "Referencia de costos de SICETAC",
-          "guardrail": "Tu equipo revisa las condiciones del viaje antes de fijar el flete."
+          "question": "Bruno, de Bogotá a Buenaventura, ¿cuánto nos cuestan dos horas más de espera en el descargue?",
+          "consult": "Lo estoy revisando con nuestro especialista en costos de transporte. En SICETAC vamos a comparar el mismo viaje con y sin esas dos horas de espera.",
+          "answer": "¿Qué carrocería lleva la tractomula y cuántas horas logísticas tenían previstas? Con eso te muestro los dos costos de referencia y la diferencia en pesos por viaje.",
+          "source": "Consultar SICETAC al Instante",
+          "href": "/sicetac-al-instante/"
         },
         {
           "id": "vias",
           "label": "Vías",
-          "tool": "Vial Core",
-          "question": "¿Qué novedades hay en la vía por donde vamos a despachar?",
-          "answer": "¿Por dónde va a pasar el vehículo y a qué hora sale? Así revisamos si hay reportes para ese tramo y cuándo se actualizaron.",
-          "source": "Reportes viales de INVIAS y concesiones",
-          "guardrail": "Antes de salir conviene confirmar el estado de la vía."
-        },
-        {
-          "id": "normas",
-          "label": "Normas",
-          "tool": "Banco de Normas",
-          "question": "¿Dónde revisamos qué dice la norma sobre los tiempos de espera?",
-          "answer": "¿Tienes a la mano el documento que están usando? Podemos ubicar el artículo y revisar juntos la fecha y el texto completo.",
-          "source": "Banco de Normas de Transporte de ATIEMPPO",
-          "guardrail": "El equipo contrasta la respuesta con el documento original."
-        },
-        {
-          "id": "estadisticas",
-          "label": "Viajes",
-          "tool": "Reportes Vivos",
-          "question": "¿A Buenaventura llegan más vehículos de los que salen con carga?",
-          "answer": "Podemos comparar los viajes con origen y destino en Buenaventura. ¿De qué mes y de qué tipo de vehículo estamos hablando?",
-          "source": "Viajes registrados en el RNDC",
-          "guardrail": "Un mismo vehículo puede hacer varios viajes."
+          "question": "Bruno, mañana despachamos de Bogotá a Buenaventura. ¿Qué novedades hay en la vía?",
+          "consult": "Estoy consultando con Vial Core, nuestro especialista en vías. ¿A qué hora salen y por dónde van a pasar?",
+          "answer": "Con el recorrido te preparo un reporte por tramo, con la fuente y la hora de cada novedad. Si en algún punto falta información reciente, te lo dejo señalado para que lo verifiquen antes de salir.",
+          "source": "Ver el estado vial de Colombia",
+          "href": "/estado-vial/"
         }
-      ]
+      ],
+      "photoAlt": "Consultoría acelerada con IA. «A la primera reunión ya no llego solo». Dos personas revisan una ruta en un computador. En la mesa hay un puesto para Bruno, agente de IA de ATIEMPPO."
     },
     "workshop": {
       "eyebrow": "Workshop de IA y datos",
@@ -302,49 +303,50 @@
     ],
     "demo": {
       "title": "Bruno, our AI agent",
-      "subtitle": "See how he works with your team",
+      "subtitle": "See sample conversations",
       "badge": "Illustrative examples",
-      "prompt_label": "What would you like to review with Bruno?",
-      "note": "Examples only. These are not live queries.",
-      "cta": "Get a workshop quote →",
+      "prompt_label": "What would you ask Bruno?",
+      "note": "Illustrative examples. No live queries.",
+      "cta": "Discuss my case →",
       "scenarios": [
+        {
+          "id": "estadisticas",
+          "label": "RNDC",
+          "question": "Bruno, are there more loads or unloads for 3S3 trucks in Buenaventura?",
+          "consult": "I’d ask Argos, our Colombian freight registry specialist, to compare the two counts for your report.",
+          "answer": "There were more loads. In September 2026, intercity trips accounted for 37,399 loads and 14,417 unloads. The same truck can appear several times.",
+          "source": "View the ATIEMPPO report",
+          "href": "/reportes/indice-cargue-descargue-rndc/"
+        },
+        {
+          "id": "documentos",
+          "label": "Documents",
+          "question": "Bruno, I have a meeting tomorrow. Where did we get the figure that transport accounts for nearly half of logistics costs?",
+          "consult": "I’d ask Logos, our document specialist, to find the original figure in the national survey.",
+          "answer": "Colombia’s 2024 National Logistics Survey puts transportation at 44.5% of national logistics costs. Here’s the original breakdown from the National Planning Department for your meeting.",
+          "source": "See the DNP results",
+          "href": "https://www.dnp.gov.co/Prensa_/Noticias/Paginas/La-logistica-del-pais-avanza-impulsada-por-regiones-menores-costos-encuesta-nacional-logistica.aspx"
+        },
         {
           "id": "sicetac",
           "label": "Costs",
-          "tool": "ATICA-SICE",
-          "question": "How much would another two hours of unloading time cost us?",
-          "answer": "We can compare the same trip using two waiting times. What route, vehicle and body type should we use?",
-          "source": "SICETAC cost reference",
-          "guardrail": "Your team reviews the shipment terms before setting a rate."
+          "question": "Bruno, what would two extra hours waiting to unload cost us on a trip from Bogotá to Buenaventura?",
+          "consult": "I’m checking with our transport cost specialist. We’ll run the same trip through SICETAC twice and change only the waiting time.",
+          "answer": "What trailer type are you using, and how many logistics hours did you plan for? I’ll give you both reference costs and the difference in Colombian pesos per trip.",
+          "source": "Check SICETAC al Instante",
+          "href": "/sicetac-al-instante/"
         },
         {
           "id": "vias",
           "label": "Roads",
-          "tool": "Vial Core",
-          "question": "Are there any reports for our route?",
-          "answer": "Which roads will the truck take and when will it leave? We can check reports and update times for those stretches.",
-          "source": "Road reports from INVIAS and road operators",
-          "guardrail": "Confirm road conditions before departure."
-        },
-        {
-          "id": "normas",
-          "label": "Rules",
-          "tool": "Transport regulations",
-          "question": "Where can we find the rules about waiting times?",
-          "answer": "Do you have the document handy? We can locate the relevant article and check the date and full text together.",
-          "source": "ATIEMPPO transport regulations library",
-          "guardrail": "Your team can check the response against the original document."
-        },
-        {
-          "id": "estadisticas",
-          "label": "Trips",
-          "tool": "Living Reports",
-          "question": "Do more trucks arrive in Buenaventura than leave with cargo?",
-          "answer": "We can compare journeys to and from Buenaventura. Which month and vehicle type should we check?",
-          "source": "Trips recorded in the RNDC",
-          "guardrail": "One truck can make multiple trips."
+          "question": "Bruno, we’re dispatching from Bogotá to Buenaventura tomorrow. Any road issues?",
+          "consult": "I’m checking with Vial Core, our road information specialist. What time are you leaving and which route will you take?",
+          "answer": "I’ll put together a report by road segment, including each source and update time. I’ll flag any gaps in recent coverage so you can check before dispatch.",
+          "source": "View Colombia’s road updates",
+          "href": "/estado-vial/"
         }
-      ]
+      ],
+      "photoAlt": "AI-accelerated consulting. “I no longer come to the first meeting alone.” Two people review a route on a laptop. A place card reserves a seat for Bruno, ATIEMPPO’s AI agent."
     },
     "workshop": {
       "eyebrow": "AI and data workshop",

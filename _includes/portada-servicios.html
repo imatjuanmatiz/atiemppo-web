@@ -46,19 +46,21 @@
           data-bruno-panel="{{ sc.id }}"
           {% unless forloop.first %}hidden{% endunless %}
         >
-          <div class="h27-msg h27-msg--user">{{ sc.question }}</div>
-          <div class="h27-msg h27-msg--bruno" style="margin-top:12px;">
-            <span class="h27-msg-tool">{{ sc.tool }}</span>
-            <p class="h27-msg-body">{{ sc.answer }}</p>
-            <p class="h27-msg-source">{{ sc.source }}</p>
-            <p class="h27-msg-guard">{{ sc.guardrail }}</p>
+          <div class="h27-msg h27-msg--user">{{ sc.question | escape }}</div>
+          <div class="h27-msg h27-msg--bruno">
+            <span class="h27-msg-tool">Bruno</span>
+            <p class="h27-msg-body">{{ sc.consult | escape }}</p>
+            <div class="bruno-result">
+              <p class="h27-msg-body">{{ sc.answer | escape }}</p>
+              <a href="{{ sc.href | escape }}" class="bruno-source" target="_blank" rel="noopener noreferrer">{{ sc.source | escape }} <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
         {%- endfor -%}
       </div>
       <div class="h27-demo-foot">
         <span>{{ p.demo.note }}</span>
-        <a href="#contacto" data-select-service="taller-equipo" data-track-cta="demo_workshop">{{ p.demo.cta }}</a>
+        <a href="#contacto" data-select-service="consultoria" data-track-cta="demo_consultoria">{{ p.demo.cta }}</a>
       </div>
     </aside>
     </div>
