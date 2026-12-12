@@ -1,0 +1,30 @@
+<section class="h27-section" id="prioridades" aria-labelledby="paths-title">
+  <div class="container">
+    <header class="h27-section-head">
+      <p class="eyebrow">{{ p.servicesLabel }}</p>
+      <h2 id="paths-title">{{ p.servicesTitle }}</h2>
+    </header>
+    <div class="at-services">
+      {% for entry in p.services %}
+      <article class="at-service"{% unless forloop.first %} id="{{ entry.section }}"{% endunless %}>
+        {% if entry.id == 'consultoria' %}<span id="resolver" aria-hidden="true"></span>{% endif %}
+        <p class="eyebrow">{{ entry.label }}</p>
+        <h3>{{ entry.title }}</h3>
+        <p>{{ entry.body }}</p>
+        <div class="at-service-next">
+          <a href="{{ h.prefix }}{{ entry.url }}" class="h27-link">{{ entry.more }} →</a>
+          <a class="h27-btn h27-btn--primary" href="#contacto" data-select-service="{{ entry.id }}" data-track-cta="path_{{ entry.id }}">{{ entry.cta }}</a>
+          {% if entry.id == 'capacitacion-directivos' %}
+          <a class="h27-link" href="#contacto" data-select-service="sesion-individual" data-track-cta="single_session">{{ p.quickSession }} →</a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="h27-also-strip" aria-label="{{ h.paths.also_label }}">
+      {% for item in h.paths.also %}
+        <a class="h27-also-item" href="{{ item.url }}"><strong>{{ item.title }} →</strong><span>{{ item.text }}</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

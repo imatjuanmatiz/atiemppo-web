@@ -12,14 +12,14 @@ translations:
 {% include analytics.html %}
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
-<title>Workshop de IA y datos para equipos + 1 mes con Bruno | ATIEMPPO</title>
-<meta content="Workshop práctico de inteligencia artificial y datos hecho a la medida de tu equipo (2 horas) más 1 mes probando a Bruno en WhatsApp. Tu conocimiento se queda en casa." name="description"/>
+<title>Workshop de IA y datos para equipos | ATIEMPPO</title>
+<meta content="Workshop de IA y datos para equipos. Dos horas con un caso de tu empresa y práctica en vivo con Bruno. El mes adicional por WhatsApp es opcional." name="description"/>
 <link href="https://atiemppo.com/workshop/" rel="canonical"/>
 <link href="https://atiemppo.com/workshop/" hreflang="es" rel="alternate"/>
 <link href="https://atiemppo.com/en/workshop/" hreflang="en" rel="alternate"/>
 <link href="https://atiemppo.com/workshop/" hreflang="x-default" rel="alternate"/>
-<meta content="Workshop de IA y datos para equipos + 1 mes con Bruno | ATIEMPPO" property="og:title"/>
-<meta content="Workshop a la medida: conversamos con tus líderes, trabajamos 2 horas prácticas sobre casos reales y tu equipo prueba a Bruno un mes en WhatsApp." property="og:description"/>
+<meta content="Workshop de IA y datos para equipos | ATIEMPPO" property="og:title"/>
+<meta content="Workshop de IA y datos para equipos. Dos horas con un caso de tu empresa y práctica en vivo con Bruno. El mes adicional por WhatsApp es opcional." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://atiemppo.com/workshop/" property="og:url"/>
 <meta content="es_CO" property="og:locale"/>
@@ -27,8 +27,8 @@ translations:
 <meta content="https://atiemppo.com/assets/images/home/cursos-taller-1152.webp" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@atiemppo" name="twitter:site"/>
-<meta content="Workshop de IA y datos para equipos + 1 mes con Bruno | ATIEMPPO" name="twitter:title"/>
-<meta content="Aprende de IA, descubre sus posibilidades reales y experiméntala con Bruno durante un mes. Tu conocimiento se queda en casa." name="twitter:description"/>
+<meta content="Workshop de IA y datos para equipos | ATIEMPPO" name="twitter:title"/>
+<meta content="Workshop de IA y datos para equipos. Dos horas con un caso de tu empresa y práctica en vivo con Bruno. El mes adicional por WhatsApp es opcional." name="twitter:description"/>
 <meta content="https://atiemppo.com/assets/images/home/cursos-taller-1152.webp" name="twitter:image"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -43,7 +43,7 @@ translations:
       "@type": "WebPage",
       "@id": "https://atiemppo.com/workshop/#webpage",
       "url": "https://atiemppo.com/workshop/",
-      "name": "Workshop de IA y datos para equipos + 1 mes con Bruno | ATIEMPPO",
+      "name": "Workshop de IA y datos para equipos | ATIEMPPO",
       "inLanguage": "es",
       "isPartOf": { "@id": "https://atiemppo.com/#website" },
       "about": { "@id": "https://atiemppo.com/#organization" }
@@ -58,8 +58,8 @@ translations:
     {
       "@type": "Service",
       "@id": "https://atiemppo.com/workshop/#service",
-      "name": "Workshop de IA y datos + 1 mes con Bruno",
-      "description": "Workshop práctico a la medida de 2 horas para equipos empresariales, con alineación previa con líderes y un mes de práctica con Bruno, el agente de IA de ATIEMPPO en WhatsApp.",
+      "name": "Workshop de IA y datos",
+      "description": {{ site.data.servicios_portada.es.services[0].summary | jsonify }},
       "url": "https://atiemppo.com/workshop/",
       "areaServed": ["Colombia", "América Latina"],
       "provider": {
@@ -85,15 +85,15 @@ translations:
           "name": "¿Qué perfiles pueden participar y cómo se protege nuestra información?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El workshop está diseñado para líderes y equipos operativos, comerciales y administrativos de cualquier perfil. Durante el mes de práctica con Bruno en WhatsApp se trabaja en un entorno seguro e independiente de los sistemas internos de tu empresa."
+            "text": "Pueden participar líderes y equipos operativos, comerciales y administrativos. Antes del taller acordamos con ustedes qué información se puede usar. La práctica con Bruno se hace en un entorno independiente de los sistemas internos."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Qué opciones tiene el equipo al terminar el mes de práctica con Bruno?",
+          "name": {{ site.data.servicios_portada.es.faq.items[1].q | jsonify }},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Al cierre, tu equipo cuenta con criterio propio e ideas concretas de qué tareas agilizar, y decide con total flexibilidad si continúa usando a Bruno mes a mes o si avanza hacia un proyecto propio."
+            "text": {{ site.data.servicios_portada.es.faq.items[1].a | jsonify }}
           }
         },
         {
@@ -116,9 +116,9 @@ translations:
     <section class="h27-hero" aria-labelledby="ws-hero-title">
       <div class="container h27-hero-grid">
         <div>
-          <p class="eyebrow">Workshop a la medida · 2 horas + 1 mes con Bruno</p>
+          <p class="eyebrow">Workshop a la medida · 2 horas</p>
           <h1 id="ws-hero-title">Aprende de IA, descubre sus posibilidades y experiméntala con tu equipo.</h1>
-          <p class="h27-hero-lead">ATIEMPPO te ofrece un workshop práctico diseñado a la medida de tu empresa: primero conversamos con tus líderes para elegir los temas que importan, trabajamos dos horas sobre casos reales y ponemos a Bruno en manos de tu equipo durante un mes.</p>
+          <p class="h27-hero-lead">{{ site.data.servicios_portada.es.services[0].body }}</p>
           <div class="h27-hero-actions">
             <a class="h27-btn h27-btn--primary" href="#contacto" data-select-service="taller-equipo" data-track-cta="ws_hero_primary">Solicitar propuesta para mi equipo</a>
             <a class="h27-btn h27-btn--outline" href="#ruta">Ver la ruta en 3 pasos</a>
@@ -134,8 +134,8 @@ translations:
               <span>workshop práctico en vivo</span>
             </div>
             <div class="h27-proof-item">
-              <strong>1 mes</strong>
-              <span>de práctica con Bruno en WhatsApp</span>
+              <strong>Opcional</strong>
+              <span>Un mes de práctica con Bruno por WhatsApp</span>
             </div>
             <div class="h27-proof-item">
               <strong>Entorno seguro</strong>
@@ -204,7 +204,7 @@ translations:
           <header class="h27-section-head" style="margin-bottom:0;">
             <p class="eyebrow">El workshop te ofrece una ruta en tres pasos</p>
             <h2 id="ws-ruta-title">Un entrenamiento a tu medida, construido sobre tus retos reales.</h2>
-            <p>Partimos de una conversación con tus líderes para enfocar el taller en lo que hoy necesita tu equipo, llevamos la práctica a decisiones del día a día y dejamos un mes completo para experimentar con Bruno.</p>
+            <p>{{ site.data.servicios_portada.es.workshop.lead }}</p>
           </header>
           <figure class="h27-workshop-media">
             {% include responsive-image.html src="/assets/images/home/cursos-taller.jpg" alt=h.workshop.image_alt loading="lazy" sizes="(max-width: 1024px) calc(100vw - 32px), 480px" %}
@@ -212,7 +212,7 @@ translations:
         </div>
 
         <div class="h27-steps-grid">
-          {%- for step in h.workshop.steps -%}
+          {%- for step in site.data.servicios_portada.es.workshop.steps -%}
           <article class="h27-step-card">
             <span class="h27-step-num">{{ step.num }}</span>
             <h3>{{ step.title }}</h3>
@@ -233,9 +233,9 @@ translations:
     <section class="h27-section" id="bruno" aria-labelledby="ws-bruno-title">
       <div class="container">
         <header class="h27-section-head">
-          <p class="eyebrow">Paso 03 · Experimenta en tu operación</p>
-          <h2 id="ws-bruno-title">Cómo trabaja Bruno durante el mes de práctica</h2>
-          <p>Tu equipo interactúa con Bruno en un grupo de WhatsApp acordado con la empresa. Recibe respuestas con fuente y fecha de corte en un entorno seguro e independiente de tus sistemas internos.</p>
+          <p class="eyebrow">{{ site.data.servicios_portada.es.workshop.focus_eyebrow }}</p>
+          <h2 id="ws-bruno-title">{{ site.data.servicios_portada.es.workshop.focus_title }}</h2>
+          <p>{{ site.data.servicios_portada.es.workshop.focus_text }}</p>
         </header>
 
         <div class="h27-workshop-details">
@@ -268,8 +268,8 @@ translations:
       <div class="container">
         <header class="h27-section-head">
           <p class="eyebrow">Lo que gana tu equipo · Total flexibilidad</p>
-          <h2 id="ws-after-title">Criterio propio para decidir qué hacer después del primer mes.</h2>
-          <p>Construimos autonomía real en tu equipo. Al finalizar el mes, cuentas con claridad sobre qué tareas agilizar, qué conocimiento interno conviene documentar y cuál es el siguiente paso más rentable.</p>
+          <h2 id="ws-after-title">¿Qué se lleva tu equipo del workshop?</h2>
+          <p>{{ site.data.servicios_portada.es.workshop.steps[2].text }}</p>
         </header>
         <div class="h27-pillars-grid">
           <article class="h27-pillar">
@@ -337,11 +337,11 @@ translations:
           </details>
           <details class="h27-faq-item" open>
             <summary>¿Qué perfiles pueden participar y cómo se protege nuestra información?</summary>
-            <p>El workshop está diseñado para líderes y equipos operativos, comerciales y administrativos de cualquier perfil. Durante el mes de práctica con Bruno en WhatsApp se trabaja en un entorno seguro e independiente de los sistemas internos.</p>
+            <p>Pueden participar líderes y equipos operativos, comerciales y administrativos. Antes del taller acordamos con ustedes qué información se puede usar. La práctica con Bruno se hace en un entorno independiente de los sistemas internos.</p>
           </details>
           <details class="h27-faq-item">
-            <summary>¿Qué opciones tiene el equipo al terminar el mes de práctica con Bruno?</summary>
-            <p>Al cierre, tu equipo sale con criterio propio e ideas claras de qué tareas agilizar, y decide con total flexibilidad si continúa con Bruno mes a mes o si avanza hacia un proyecto propio.</p>
+            <summary>{{ site.data.servicios_portada.es.faq.items[1].q }}</summary>
+            <p>{{ site.data.servicios_portada.es.faq.items[1].a }}</p>
           </details>
           <details class="h27-faq-item">
             <summary>¿El workshop aplica a empresas fuera de transporte y logística?</summary>
@@ -356,6 +356,6 @@ translations:
 
   {% include footer.html %}
   <script src="/assets/js/home-2027.js?v=20261209" defer></script>
-  <script src="/assets/js/contact.js?v=20261209" defer></script>
+  <script src="/assets/js/contact.js?v=20261211-servicios" defer></script>
 </body>
 </html>

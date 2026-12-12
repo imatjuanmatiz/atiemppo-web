@@ -8,34 +8,36 @@ translations:
 <!DOCTYPE html>
 <html lang="en">
 <head>
+{% assign oferta = site.data.servicios_portada.en %}
 {% include analytics.html %}
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
-<title>AI-Accelerated Consulting, Workshops &amp; Transport Data | ATIEMPPO</title>
-<meta content="Practical 2-hour AI workshops with 1 month of Bruno plus transparent AI-Accelerated Consulting. 25+ years in logistics, transport and SICETAC data." name="description"/>
+<title>{{ oferta.seo.title | escape }}</title>
+<meta content="{{ oferta.seo.description | escape }}" name="description"/>
 <meta content="https://atiemppo.com/en/llms.txt" name="llms-txt"/>
 <link href="/en/llms.txt" rel="alternate" title="LLMs.txt" type="text/plain"/>
 <link href="/llms-full.txt" rel="alternate" title="LLMs full" type="text/plain"/>
-<meta content="AI-Accelerated Consulting, Workshops &amp; Transport Data | ATIEMPPO" property="og:title"/>
-<meta content="Practical 2-hour AI workshops with 1 month of Bruno plus transparent AI-Accelerated Consulting. 25+ years in logistics, transport and SICETAC data." property="og:description"/>
+<meta content="{{ oferta.seo.title | escape }}" property="og:title"/>
+<meta content="{{ oferta.seo.description | escape }}" property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://atiemppo.com/en/" property="og:url"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="ATIEMPPO" property="og:site_name"/>
-<meta property="og:image" content="https://atiemppo.com/assets/images/home/cursos-taller-1152.webp"/>
-<meta property="og:image:alt" content="ATIEMPPO · AI Workshops and AI-Accelerated Consulting"/>
+<meta property="og:image" content="https://atiemppo.com/assets/images/bruno-andes.webp"/>
+<meta property="og:image:alt" content="{{ oferta.seo.imageAlt | escape }}"/>
+<meta property="og:image:type" content="image/webp"/>
+<meta property="og:image:width" content="1448"/>
+<meta property="og:image:height" content="1086"/>
+<meta name="twitter:image:alt" content="{{ oferta.seo.imageAlt | escape }}"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@atiemppo" name="twitter:site"/>
-<meta content="AI-Accelerated Consulting, Workshops &amp; Transport Data | ATIEMPPO" name="twitter:title"/>
-<meta content="Practical 2-hour AI workshops with 1 month of Bruno plus transparent AI-Accelerated Consulting." name="twitter:description"/>
-<meta name="twitter:image" content="https://atiemppo.com/assets/images/home/cursos-taller-1152.webp"/>
+<meta content="{{ oferta.seo.title | escape }}" name="twitter:title"/>
+<meta content="{{ oferta.seo.description | escape }}" name="twitter:description"/>
+<meta name="twitter:image" content="https://atiemppo.com/assets/images/bruno-andes.webp"/>
 <link href="https://atiemppo.com/en/" rel="canonical"/>
 <link href="https://atiemppo.com/" hreflang="es" rel="alternate"/>
 <link href="https://atiemppo.com/en/" hreflang="en" rel="alternate"/>
 <link href="https://atiemppo.com/" hreflang="x-default" rel="alternate"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/site-foundation.css?v=20261021"/>
 <link rel="stylesheet" href="/assets/css/home-2026.css"/>
 <link rel="stylesheet" href="/assets/css/home-2027.css?v=20261209"/>
@@ -93,36 +95,33 @@ translations:
       "@type": "WebPage",
       "@id": "https://atiemppo.com/en/#webpage",
       "url": "https://atiemppo.com/en/",
-      "name": "AI-Accelerated Consulting, Workshops & Transport Data | ATIEMPPO",
+      "name": {{ oferta.seo.title | jsonify }},
+      "description": {{ oferta.seo.description | jsonify }},
+      "image": "https://atiemppo.com/assets/images/bruno-andes.webp",
+      "mentions": [
+        {% for card in oferta.services %}{ "@id": "https://atiemppo.com/en{{ card.url }}#service" }{% unless forloop.last %},{% endunless %}{% endfor %}
+      ],
       "isPartOf": { "@id": "https://atiemppo.com/#website" },
       "inLanguage": "en",
       "about": { "@id": "https://atiemppo.com/#organization" }
     },
+    {% for card in oferta.services %}
     {
       "@type": "Service",
-      "@id": "https://atiemppo.com/en/#workshop-service",
-      "name": "AI & Data Workshop + 1 Month with Bruno",
+      "@id": "https://atiemppo.com/en{{ card.url }}#service",
+      "name": {{ card.title | jsonify }},
       "provider": { "@id": "https://atiemppo.com/#organization" },
       "areaServed": ["Colombia", "Latin America"],
-      "url": "https://atiemppo.com/en/workshop/",
-      "serviceType": "Hands-on AI & data workshop for teams",
-      "description": "Two-hour applied workshop on real operational questions plus one month practicing with Bruno on WhatsApp."
+      "url": "https://atiemppo.com/en{{ card.url }}",
+      "serviceType": {{ card.title | jsonify }},
+      "description": {{ card.summary | jsonify }}
     },
-    {
-      "@type": "Service",
-      "@id": "https://atiemppo.com/en/#consulting-service",
-      "name": "AI-Accelerated Consulting",
-      "provider": { "@id": "https://atiemppo.com/#organization" },
-      "areaServed": ["Colombia", "Latin America"],
-      "url": "https://atiemppo.com/en/consultoria/",
-      "serviceType": "Logistics, transport and AI-accelerated consulting",
-      "description": "Glass-box consulting combining AI agents, verifiable data and 25+ years of sector judgment to move from questions to executable action."
-    },
+    {% endfor %}
     {
       "@type": "FAQPage",
       "@id": "https://atiemppo.com/en/#faq",
       "mainEntity": [
-        {%- for item in site.data.home_2027.en.faq.items -%}
+        {%- for item in oferta.faq.items -%}
         {
           "@type": "Question",
           "name": {{ item.q | jsonify }},
@@ -136,17 +135,21 @@ translations:
     }
   ]
 }</script>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/images/bruno-andes-784.webp 784w, /assets/images/bruno-andes.webp 1448w" imagesizes="(max-width: 880px) 100vw, (max-width: 1350px) 50vw, 680px" fetchpriority="high">
+<link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body>
+<body class="at-contrast">
   {% include header.html lang="en" translation="/" %}
 
+  <link rel="stylesheet" href="/assets/css/portada-contraste.css">
   <main class="home-2027" id="main-content">
-    {% include home-2027.html lang="en" %}
+    {% include portada-servicios.html lang="en" %}
   </main>
 
-  {% include footer.html lang="en" %}
+  {% include footer.html portada_servicios=true lang="en" %}
 
-  <script src="/assets/js/contact.js?v=20261209-redesign" defer></script>
+  <script src="/assets/js/contacto-portada.js" defer></script>
   <script src="/assets/js/home-2027.js?v=20261209" defer></script>
+  <script defer src="/assets/js/portada-contraste.js"></script>
 </body>
 </html>

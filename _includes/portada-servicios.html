@@ -1,0 +1,256 @@
+{%- assign h_lang = include.lang | default: 'es' -%}
+{%- assign h = site.data.home_2027[h_lang] -%}
+
+{% assign p = site.data.servicios_portada[h_lang] %}
+<section class="h27-hero" aria-labelledby="home-hero-title">
+  <div class="container h27-hero-grid">
+    {% include entradas-atiemppo.html %}
+    <div class="bruno-stage">
+    {% include bruno-portada.html %}
+    <aside id="bruno-preview" class="h27-demo" data-bruno-demo aria-label="{{ p.demo.title }}">
+      <div class="h27-demo-head">
+        <div class="h27-demo-id">
+          <span class="h27-demo-avatar" aria-hidden="true">B</span>
+          <div>
+            <strong>{{ p.demo.title }}</strong>
+            <span>{{ p.demo.subtitle }}</span>
+          </div>
+        </div>
+        <span class="h27-demo-badge">{{ p.demo.badge }}</span>
+        <button hidden class="bruno-close" type="button" aria-label="{% if h_lang == 'en' %}Close demo{% else %}Cerrar demostración{% endif %}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="h27-demo-prompts">
+        <p class="h27-demo-prompt-label">{{ p.demo.prompt_label }}</p>
+        <div class="h27-demo-tabs" role="tablist" aria-label="{{ p.demo.prompt_label }}">
+          {%- for sc in p.demo.scenarios -%}
+          <button
+            class="h27-demo-tab"
+            type="button"
+            role="tab"
+            id="bruno-tab-{{ sc.id }}"
+            aria-controls="bruno-panel-{{ sc.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-bruno-prompt="{{ sc.id }}"
+          >{{ sc.label }}</button>
+          {%- endfor -%}
+        </div>
+      </div>
+      <div class="h27-demo-chat" aria-live="polite">
+        {%- for sc in p.demo.scenarios -%}
+        <div
+          id="bruno-panel-{{ sc.id }}"
+          role="tabpanel"
+          aria-labelledby="bruno-tab-{{ sc.id }}"
+          data-bruno-panel="{{ sc.id }}"
+          {% unless forloop.first %}hidden{% endunless %}
+        >
+          <div class="h27-msg h27-msg--user">{{ sc.question }}</div>
+          <div class="h27-msg h27-msg--bruno" style="margin-top:12px;">
+            <span class="h27-msg-tool">{{ sc.tool }}</span>
+            <p class="h27-msg-body">{{ sc.answer }}</p>
+            <p class="h27-msg-source">{{ sc.source }}</p>
+            <p class="h27-msg-guard">{{ sc.guardrail }}</p>
+          </div>
+        </div>
+        {%- endfor -%}
+      </div>
+      <div class="h27-demo-foot">
+        <span>{{ p.demo.note }}</span>
+        <a href="#contacto" data-select-service="taller-equipo" data-track-cta="demo_workshop">{{ p.demo.cta }}</a>
+      </div>
+    </aside>
+    </div>
+  </div>
+  <div class="at-proof">
+      <div class="container h27-proof-strip" aria-label="{% if h_lang == 'en' %}Our experience{% else %}Indicadores de trayectoria{% endif %}">
+        {%- for stat in h.hero.proof -%}
+        <div class="h27-proof-item">
+          <strong>{{ stat.value }}</strong>
+          <span>{{ stat.label }}</span>
+        </div>
+        {%- endfor -%}
+      </div>
+  </div>
+</section>
+
+{% include detalle-servicios.html %}
+
+<section class="h27-section h27-section--alt" id="workshop" aria-labelledby="workshop-title">
+  <span id="aprender" aria-hidden="true"></span>
+  <div class="container">
+    <div class="h27-workshop-top">
+      <header class="h27-section-head" style="margin-bottom:0;">
+        <p class="eyebrow">{{ p.workshop.eyebrow }}</p>
+        <h2 id="workshop-title">{{ p.workshop.title }}</h2>
+        <p>{{ p.workshop.lead }}</p>
+      </header>
+      <figure class="h27-workshop-media">
+        {% include responsive-image.html src="/assets/images/home/cursos-taller.jpg" alt=h.workshop.image_alt loading="lazy" sizes="(max-width: 1024px) calc(100vw - 32px), 480px" %}
+      </figure>
+    </div>
+
+    <div class="h27-steps-grid">
+      {%- for step in p.workshop.steps -%}
+      <article class="h27-step-card">
+        <span class="h27-step-num">{{ step.num }}</span>
+        <h3>{{ step.title }}</h3>
+        <p class="h27-step-meta">{{ step.meta }}</p>
+        <p>{{ step.text }}</p>
+      </article>
+      {%- endfor -%}
+    </div>
+
+    {%- if p.workshop.focus_title -%}
+    <div class="h27-workshop-focus">
+      <p class="eyebrow">{{ p.workshop.focus_eyebrow }}</p>
+      <h3>{{ p.workshop.focus_title }}</h3>
+      <p>{{ p.workshop.focus_text }}</p>
+    </div>
+    {%- endif -%}
+
+    <div class="h27-section-cta">
+      <a class="h27-btn h27-btn--primary" href="#contacto" data-select-service="taller-equipo" data-track-cta="workshop_section">{{ p.workshop.cta }}</a>
+      <a class="h27-link" href="{{ h.workshop.secondary_url }}">{{ p.workshop.secondary }} →</a>
+      <a class="h27-link" href="{{ h.prefix }}/cursos/">{{ p.moreCourses }} →</a>
+    </div>
+  </div>
+</section>
+
+<section class="h27-section" id="herramientas" aria-labelledby="ecosystem-title">
+  <span id="reportes-vivos" aria-hidden="true"></span>
+  <div class="container">
+    <header class="h27-section-head">
+      <p class="eyebrow">{% if h_lang == 'en' %}ATIEMPPO projects{% else %}Proyectos de ATIEMPPO{% endif %}</p>
+      <h2 id="ecosystem-title">{{ p.toolsTitle }}</h2>
+      <p>{{ p.toolsLead }}</p>
+    </header>
+
+    <div class="h27-eco-feature">
+      <div>
+        <p class="eyebrow">{{ h.ecosystem.featured_eyebrow }}</p>
+        <h3>{{ h.ecosystem.featured_title }}</h3>
+        <p>{{ h.ecosystem.featured_text }}</p>
+        <div class="h27-eco-feature-actions">
+          <a class="h27-btn h27-btn--light" href="{{ h.ecosystem.featured_url }}">{{ h.ecosystem.featured_cta }} →</a>
+          <a class="h27-link" href="{{ h.ecosystem.featured_secondary_url }}">{{ h.ecosystem.featured_secondary_label }} →</a>
+        </div>
+      </div>
+      <a class="h27-eco-img h27-eco-img--card" href="{{ h.ecosystem.featured_url }}">
+        <img src="{{ h.ecosystem.featured_img }}" width="736" height="531" loading="lazy" decoding="async" alt="{{ h.ecosystem.featured_img_alt }}"/>
+      </a>
+    </div>
+
+    <div class="h27-eco-grid">
+      {%- for item in h.ecosystem.items -%}
+      <article class="h27-eco-card">
+        <span class="h27-eco-tag">{{ item.tag }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+        <a class="h27-link" href="{{ item.url }}"{% if item.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.link }}{% unless item.external %} →{% endunless %}</a>
+      </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="h27-section h27-section--alt" id="equipo" aria-labelledby="team-title">
+  <span id="conferencias" aria-hidden="true"></span>
+  <div class="container">
+    <header class="h27-section-head">
+      <p class="eyebrow">{{ h.team.eyebrow }}</p>
+      <h2 id="team-title">{{ p.teamTitle }}</h2>
+      <p>{{ p.teamLead }}</p>
+    </header>
+    <div class="h27-team-grid{% if h.team.members.size == 1 %} h27-team-grid--single{% endif %}">
+      {%- for m in h.team.members -%}
+      <article class="h27-member{% if h.team.members.size == 1 %} h27-member--featured{% endif %}">
+        {%- if m.photo -%}
+        <img class="h27-member-photo" src="{{ m.photo }}" alt="{{ m.photo_alt }}" width="160" height="196" loading="lazy" decoding="async"/>
+        {%- else -%}
+        <div class="h27-member-initials" aria-hidden="true">{{ m.initials }}</div>
+        {%- endif -%}
+        <div>
+          <h3>{{ m.name }}</h3>
+          <p class="h27-member-role">{{ m.role }}</p>
+          <p>{{ m.bio }}</p>
+          <div class="h27-member-links">
+            <a class="h27-link" href="{{ m.link_url }}" target="_blank" rel="noopener noreferrer">{{ m.link_label }}</a>
+            {%- if m.secondary_url -%}
+            <a class="h27-link" href="{{ m.secondary_url }}">{{ m.secondary_label }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      </article>
+      {%- endfor -%}
+    </div>
+    <div class="h27-events-bar" aria-label="{{ h.team.events_title }}">
+      {%- for ev in h.team.events -%}
+      <a class="h27-event-card" href="{{ ev.url }}"{% if ev.external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+        <div>
+          <strong>{{ ev.label }}</strong>
+          <span>{{ ev.desc }}</span>
+        </div>
+        <span class="h27-event-arrow" aria-hidden="true">→</span>
+      </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="h27-section" id="preguntas-frecuentes" aria-labelledby="faq-title">
+  <div class="container">
+    <header class="h27-section-head">
+      <p class="eyebrow">{{ p.faq.eyebrow }}</p>
+      <h2 id="faq-title">{{ p.faq.title }}</h2>
+    </header>
+    <div class="h27-faq-list">
+      {%- for item in p.faq.items -%}
+      <details class="h27-faq-item"{% if forloop.index <= 2 %} open{% endif %}>
+        <summary>{{ item.q }}</summary>
+        <p>{{ item.a }}</p>
+      </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="h27-section h27-section--alt" id="contenido-propio" aria-labelledby="blog-title">
+  <div class="container">
+    <div class="h27-blog-head">
+      <div>
+        <p class="eyebrow">{{ h.blog.eyebrow }}</p>
+        <h2 id="blog-title">{{ h.blog.title }}</h2>
+      </div>
+      <a class="h27-link" href="{{ h.prefix }}/blog/">{{ h.blog.all_link }}</a>
+    </div>
+    {%- if h_lang == 'en' -%}
+      {%- assign home_posts = site.posts | where: "lang", "en" -%}
+    {%- else -%}
+      {%- assign home_posts = site.posts | where_exp: "post", "post.lang != 'en'" -%}
+    {%- endif -%}
+    <div class="h27-blog-grid">
+      {%- for post in home_posts limit: 3 -%}
+        {%- if post.image -%}
+          {%- assign card_src = post.image -%}
+        {%- else -%}
+          {%- assign card_src = '/assets/images/atiemppo/cover-blog.png' -%}
+        {%- endif -%}
+        <article class="h27-post-card">
+          <a href="{{ post.url }}">
+            {% include responsive-image.html src=card_src alt="" loading="lazy" sizes="(max-width: 767px) calc(100vw - 32px), 380px" %}
+            <div class="h27-post-body">
+              <p class="h27-post-meta">{{ post.lab | default: "Blog" }} · <time datetime="{{ post.date | date_to_xmlschema }}">{% include post-date.html date=post.date lang=h_lang %}</time></p>
+              <h3>{{ post.title }}</h3>
+              <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 20 }}</p>
+              <span class="h27-post-read">{{ h.blog.read_more }}</span>
+            </div>
+          </a>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% include contacto-portada.html %}

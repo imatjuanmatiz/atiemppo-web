@@ -40,7 +40,7 @@ Cada formato puede contratarse por separado. La propuesta define el alcance; est
 {{ ec.dato_formats.activity_label }}: {{ dato_format.activity }}
 {{ ec.dato_formats.outcome_label }}: {{ dato_format.outcome }}
 {% if include.lang == 'en' %}Information{% else %}Información{% endif %}: https://atiemppo.com{{ ec.prefix }}{{ offer.path }}
-{% if include.lang == 'en' %}Request a proposal{% else %}Solicitar una propuesta{% endif %}: https://atiemppo.com{{ ec.prefix }}/contacto/?servicio={{ offer.service }}
+{% if include.lang == 'en' %}Request a proposal{% else %}Solicitar una propuesta{% endif %}: https://atiemppo.com{{ ec.prefix }}/?servicio={{ offer.service | replace: 'profe-bruno','sesion-individual' }}#contacto
 {% if include.detail %}
 {% if offer.example %}
 #### {{ ec.commercial.example_label }}: {{ offer.example.title }}

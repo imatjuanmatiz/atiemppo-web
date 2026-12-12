@@ -1,0 +1,27 @@
+<div class="at-intro">
+  <p class="eyebrow">{{ p.eyebrow }}</p>
+  <h1 id="home-hero-title">{{ p.heading }} <span>{{ p.accent }}</span></h1>
+  <p class="h27-hero-lead">{{ p.intro }}</p>
+  <div class="at-options">
+    {% for entry in p.services %}
+      <a class="at-choice" href="#contacto" data-select-service="{{ entry.id }}" data-track-cta="hero_{{ entry.id }}">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        {% case entry.icon %}
+        {% when "team" %}
+          <circle cx="9" cy="7.5" r="3.5"/><path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4.3a3.5 3.5 0 0 1 0 6.6M17.5 13.5A6 6 0 0 1 22 19v1"/>
+        {% when "person" %}
+          <circle cx="10" cy="7" r="4"/><path d="M3 21v-1a7 7 0 0 1 14 0v1m0-11 1.6 1.6L22 8"/>
+        {% when "case" %}
+          <rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 11a22 22 0 0 0 20 0m-10 1v3"/>
+        {% endcase %}
+        </svg>
+        <span><strong>{{ entry.cta }}</strong><small>{{ entry.sub }}</small></span>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    {% endfor %}
+  </div>
+  <div class="at-shortcuts">
+    <a href="#prioridades">{{ p.details }} <span aria-hidden="true">↓</span></a>
+    <a href="{{ h.hero.utility_url }}">{{ p.quick }} <span aria-hidden="true">↗</span></a>
+  </div>
+</div>

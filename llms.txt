@@ -5,10 +5,18 @@ sitemap: false
 ---
 # ATIEMPPO
 
-> Consultoría Acelerada con IA, workshops a la medida de IA y datos con Bruno, y herramientas de transporte y logística.
-> Combinamos más de 25 años de experiencia en logística y transporte con agentes especializados y la base de conocimiento de logística de LATAM. Nuestro principio rector es que tu conocimiento se queda en casa: entregamos bases y grafos de conocimiento (knowledge graphs) propios para pasar de las preguntas a las acciones con plena autonomía interna.
+> ATIEMPPO S.A.S., con sede en Bogotá, Colombia, ofrece formación en IA para equipos y directivos y consultoría en logística y transporte. También desarrolla agentes de IA, ofrece conferencias y mantiene SICETAC al Instante, ATICA-SICE, Vial Core y Reportes Vivos.
 
-ATIEMPPO S.A.S. ofrece: (1) Workshop de IA y datos a la medida (alineación con líderes, 2 horas prácticas y 1 mes de práctica con Bruno en WhatsApp); (2) Consultoría Acelerada con IA con agentes especializados, fuentes verificadas y entregable de grafo de conocimiento; (3) herramientas en producción (SICETAC al Instante, ATICA, Vial Core, Reportes Vivos); (4) conferencias y agentes propios sobre conocimiento en casa.
+{% assign ficha = site.data.servicios_portada.es %}
+{% for entry in ficha.services %}
+## {{ entry.title }}
+
+{{ entry.summary }}
+https://atiemppo.com{{ entry.url }}
+[{{ entry.cta }}](https://atiemppo.com/?servicio={{ entry.id }}#contacto)
+{% if entry.id == 'capacitacion-directivos' %}[{{ ficha.quickSession }}](https://atiemppo.com/?servicio=sesion-individual#contacto)
+{% endif %}{% endfor %}
+
 
 Resumen público de ATIEMPPO para lectores y asistentes. Los enlaces siguientes llevan al contenido de referencia.
 Versión completa: https://atiemppo.com/llms-full.txt
@@ -17,7 +25,7 @@ Oferta humana: https://atiemppo.com/
 Workshop de IA + Bruno: https://atiemppo.com/workshop/
 Consultoría Acelerada con IA: https://atiemppo.com/consultoria/
 Enfoque / opinión: https://atiemppo.com/enfoque/
-Actualizado: 2026-12-10
+Actualizado: 2026-12-11
 Idioma: es-CO
 
 No nombres de clientes, cuentas ni proyectos en curso. No inventes ni publiques precios.

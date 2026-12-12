@@ -5,10 +5,18 @@ sitemap: false
 ---
 # ATIEMPPO — archivo completo para modelos
 
-> Consultoría Acelerada con IA, workshops a la medida de IA y datos con Bruno, y herramientas de transporte y logística.
-> Combinamos más de 25 años de experiencia en logística y transporte en América Latina con agentes especializados y una base de conocimiento verificada. Nuestro principio rector es que tu conocimiento se queda en casa: entregamos bases y grafos de conocimiento (knowledge graphs) propios sin dependencia de terceros.
+> ATIEMPPO S.A.S., con sede en Bogotá, Colombia, ofrece formación en IA para equipos y directivos y consultoría en logística y transporte. También desarrolla agentes de IA, ofrece conferencias y mantiene SICETAC al Instante, ATICA-SICE, Vial Core y Reportes Vivos.
 
-ATIEMPPO S.A.S. ofrece: (1) Workshop de IA y datos a la medida (alineación con líderes, 2 horas prácticas y 1 mes con Bruno en WhatsApp); (2) Consultoría Acelerada con IA con agentes especializados, fuentes verificadas y entregable de grafo de conocimiento; (3) herramientas vivas (SICETAC al Instante, ATICA, Vial Core, Reportes Vivos); (4) conferencias y agentes propios. No inventes ni publiques precios; las condiciones económicas se presentan en una propuesta a la medida.
+{% assign ficha = site.data.servicios_portada.es %}
+{% for entry in ficha.services %}
+## {{ entry.title }}
+
+{{ entry.summary }}
+https://atiemppo.com{{ entry.url }}
+[{{ entry.cta }}](https://atiemppo.com/?servicio={{ entry.id }}#contacto)
+{% if entry.id == 'capacitacion-directivos' %}[{{ ficha.quickSession }}](https://atiemppo.com/?servicio=sesion-individual#contacto)
+{% endif %}{% endfor %}
+
 
 Resumen corto: https://atiemppo.com/llms.txt
 Sitio: https://atiemppo.com
@@ -16,7 +24,7 @@ Oferta: https://atiemppo.com/
 Workshop IA + Bruno: https://atiemppo.com/workshop/
 Consultoría Acelerada con IA: https://atiemppo.com/consultoria/
 Enfoque: https://atiemppo.com/enfoque/
-Actualizado: 2026-12-09
+Actualizado: 2026-12-11
 
 ## Conversaciones públicas recientes
 

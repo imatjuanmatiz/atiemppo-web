@@ -1,0 +1,23 @@
+<button type="button" hidden class="bruno-launch" aria-label="{{ p.demo.title }}. {{ p.demo.subtitle }}" aria-expanded="false" aria-controls="bruno-preview">
+  <span class="bruno-landscape">
+    <img src="/assets/images/bruno-andes.webp" srcset="/assets/images/bruno-andes-784.webp 784w, /assets/images/bruno-andes.webp 1448w" sizes="(max-width: 880px) 100vw, (max-width: 1350px) 50vw, 680px" width="1448" height="1086" alt="{% if h_lang == 'en' %}Bruno, a brown and white Border Collie with a digital network, above a truck crossing the Colombian Andes{% else %}Bruno, un border collie café y blanco con una red digital, y una tractomula en los Andes colombianos{% endif %}" fetchpriority="high">
+    <svg class="bruno-routes" aria-hidden="true" viewBox="0 0 1448 1086" fill="none">
+      <circle cx="949" cy="173" r="13"/>
+      <circle cx="893" cy="333" r="13"/>
+      <circle cx="1031" cy="370" r="13"/>
+      <circle cx="1180" cy="332" r="13"/>
+      <circle cx="992" cy="528" r="13"/>
+      <circle cx="714" cy="642" r="13"/>
+      <circle cx="453" cy="721" r="13"/>
+      <circle cx="104" cy="641" r="13"/>
+      <circle cx="345" cy="349" r="13"/>
+      <circle cx="277" cy="240" r="13"/>
+    </svg>
+  </span>
+  <span class="bruno-signature">
+    <span class="bruno-play">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.7c0-1.2 1.2-1.85 2.23-1.23l12.15 7.3a1.43 1.43 0 0 1 0 2.46L8.23 20.53C7.2 21.15 6 20.5 6 19.3Z"/></svg>
+    </span>
+    <span><strong>{{ p.demo.title }}</strong><span>{{ p.demo.subtitle }}</span></span>
+  </span>
+</button>

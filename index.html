@@ -8,35 +8,37 @@ translations:
 <!DOCTYPE html>
 <html lang="es">
 <head>
+{% assign oferta = site.data.servicios_portada.es %}
 {% include analytics.html %}
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
-<title>Consultoría acelerada con IA, workshops y datos | ATIEMPPO</title>
-<meta content="Workshops de IA y datos con 1 mes de práctica en Bruno y Consultoría Acelerada con IA. +25 años en logística, transporte y SICETAC para decisiones reales." name="description"/>
+<title>{{ oferta.seo.title | escape }}</title>
+<meta content="{{ oferta.seo.description | escape }}" name="description"/>
 <meta content="FIuVEbhAdqBsAqTfcgWaUKXcY-ENdfuSwWoqyP4wHYw" name="google-site-verification"/>
 <meta content="https://atiemppo.com/llms.txt" name="llms-txt"/>
 <link href="/llms.txt" rel="alternate" title="LLMs.txt" type="text/plain"/>
 <link href="/llms-full.txt" rel="alternate" title="LLMs full" type="text/plain"/>
-<meta content="Consultoría acelerada con IA, workshops y datos | ATIEMPPO" property="og:title"/>
-<meta content="Workshops de IA y datos con 1 mes de práctica en Bruno y Consultoría Acelerada con IA. +25 años en logística, transporte y SICETAC para decisiones reales." property="og:description"/>
+<meta content="{{ oferta.seo.title | escape }}" property="og:title"/>
+<meta content="{{ oferta.seo.description | escape }}" property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://atiemppo.com/" property="og:url"/>
 <meta content="es_CO" property="og:locale"/>
 <meta content="ATIEMPPO" property="og:site_name"/>
-<meta property="og:image" content="https://atiemppo.com/assets/images/home/cursos-taller-1152.webp"/>
-<meta property="og:image:alt" content="ATIEMPPO · Workshops de IA y Consultoría Acelerada con IA"/>
+<meta property="og:image" content="https://atiemppo.com/assets/images/bruno-andes.webp"/>
+<meta property="og:image:alt" content="{{ oferta.seo.imageAlt | escape }}"/>
+<meta property="og:image:type" content="image/webp"/>
+<meta property="og:image:width" content="1448"/>
+<meta property="og:image:height" content="1086"/>
+<meta name="twitter:image:alt" content="{{ oferta.seo.imageAlt | escape }}"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@atiemppo" name="twitter:site"/>
-<meta content="Consultoría acelerada con IA, workshops y datos | ATIEMPPO" name="twitter:title"/>
-<meta content="Workshops de IA y datos con 1 mes de práctica en Bruno y Consultoría Acelerada con IA. +25 años en logística, transporte y SICETAC." name="twitter:description"/>
-<meta name="twitter:image" content="https://atiemppo.com/assets/images/home/cursos-taller-1152.webp"/>
+<meta content="{{ oferta.seo.title | escape }}" name="twitter:title"/>
+<meta content="{{ oferta.seo.description | escape }}" name="twitter:description"/>
+<meta name="twitter:image" content="https://atiemppo.com/assets/images/bruno-andes.webp"/>
 <link href="https://atiemppo.com/" rel="canonical"/>
 <link href="https://atiemppo.com/" hreflang="es" rel="alternate"/>
 <link href="https://atiemppo.com/en/" hreflang="en" rel="alternate"/>
 <link href="https://atiemppo.com/" hreflang="x-default" rel="alternate"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/site-foundation.css?v=20261021"/>
 <link rel="stylesheet" href="/assets/css/home-2026.css"/>
 <link rel="stylesheet" href="/assets/css/home-2027.css?v=20261209"/>
@@ -100,31 +102,28 @@ translations:
       "@type": "WebPage",
       "@id": "https://atiemppo.com/#webpage",
       "url": "https://atiemppo.com/",
-      "name": "Consultoría acelerada con IA, workshops y datos | ATIEMPPO",
+      "name": {{ oferta.seo.title | jsonify }},
+      "description": {{ oferta.seo.description | jsonify }},
+      "image": "https://atiemppo.com/assets/images/bruno-andes.webp",
+      "mentions": [
+        {% for card in oferta.services %}{ "@id": "https://atiemppo.com{{ card.url }}#service" }{% unless forloop.last %},{% endunless %}{% endfor %}
+      ],
       "isPartOf": { "@id": "https://atiemppo.com/#website" },
       "inLanguage": "es",
       "about": { "@id": "https://atiemppo.com/#organization" }
     },
+    {% for card in oferta.services %}
     {
       "@type": "Service",
-      "@id": "https://atiemppo.com/#workshop-service",
-      "name": "Workshop de IA y datos + 1 mes con Bruno",
+      "@id": "https://atiemppo.com{{ card.url }}#service",
+      "name": {{ card.title | jsonify }},
       "provider": { "@id": "https://atiemppo.com/#organization" },
       "areaServed": ["Colombia", "América Latina"],
-      "url": "https://atiemppo.com/workshop/",
-      "serviceType": "Workshop práctico de inteligencia artificial y datos para empresas",
-      "description": "Taller práctico de dos horas sobre IA y datos aplicados a preguntas reales de operación, más un mes de práctica con Bruno en WhatsApp y acompañamiento de ATIEMPPO."
+      "url": "https://atiemppo.com{{ card.url }}",
+      "serviceType": {{ card.title | jsonify }},
+      "description": {{ card.summary | jsonify }}
     },
-    {
-      "@type": "Service",
-      "@id": "https://atiemppo.com/#consulting-service",
-      "name": "Consultoría Acelerada con IA",
-      "provider": { "@id": "https://atiemppo.com/#organization" },
-      "areaServed": ["Colombia", "América Latina"],
-      "url": "https://atiemppo.com/consultoria/",
-      "serviceType": "Consultoría en logística, transporte, datos e inteligencia artificial",
-      "description": "Consultoría transparente que integra agentes de IA, datos verificables y más de 25 años de criterio sectorial para pasar de las preguntas a acciones ejecutables."
-    },
+    {% endfor %}
     {
       "@type": "Service",
       "@id": "https://atiemppo.com/#agents-service",
@@ -149,7 +148,7 @@ translations:
       "@type": "FAQPage",
       "@id": "https://atiemppo.com/#faq",
       "mainEntity": [
-        {%- for item in site.data.home_2027.es.faq.items -%}
+        {%- for item in oferta.faq.items -%}
         {
           "@type": "Question",
           "name": {{ item.q | jsonify }},
@@ -163,17 +162,21 @@ translations:
     }
   ]
 }</script>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/images/bruno-andes-784.webp 784w, /assets/images/bruno-andes.webp 1448w" imagesizes="(max-width: 880px) 100vw, (max-width: 1350px) 50vw, 680px" fetchpriority="high">
+<link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body>
+<body class="at-contrast">
   {% include header.html translation="/en/" %}
 
+  <link rel="stylesheet" href="/assets/css/portada-contraste.css">
   <main class="home-2027" id="main-content">
-    {% include home-2027.html lang="es" %}
+    {% include portada-servicios.html lang="es" %}
   </main>
 
-  {% include footer.html %}
+  {% include footer.html portada_servicios=true %}
 
-  <script src="/assets/js/contact.js?v=20261209-redesign" defer></script>
+  <script src="/assets/js/contacto-portada.js" defer></script>
   <script src="/assets/js/home-2027.js?v=20261209" defer></script>
+  <script defer src="/assets/js/portada-contraste.js"></script>
 </body>
 </html>

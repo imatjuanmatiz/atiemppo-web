@@ -1,0 +1,17 @@
+<div class="bruno-menu bruno-menu--floating" data-bruno-menu>
+  <button class="bruno-link" id="bruno-trigger-floating" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="bruno-menu-floating" commandfor="bruno-menu-floating" command="toggle-popover" data-bruno-trigger aria-label="{{ p.demo.title }}. {{ p.contact.whatsapp }}">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/><path d="M8.5 11.5h8M8.5 8.5h5"/></svg>
+    <span><strong>{{ p.demo.title }}</strong><small>{{ p.contact.whatsapp }}</small></span>
+    <span class="bruno-caret" aria-hidden="true"></span>
+  </button>
+  <div class="bruno-popover" id="bruno-menu-floating" popover="auto" data-bruno-popover>
+    <div focusgroup="menu nomemory" aria-labelledby="bruno-trigger-floating">
+      {% for op in p.contact.options %}
+        {% if op[0] != '' and op[0] != 'sesion-red' %}
+          <a href="{{ site.data.bruno_contact.whatsapp_url }}?text={{ op[4] | url_encode }}" data-chat-service="{{ op[0] }}" target="_blank" rel="noopener noreferrer">{{ op[1] }}</a>
+        {% endif %}
+      {% endfor %}
+      <a href="{{ h.hero.utility_url }}">{{ p.quick }}</a>
+    </div>
+  </div>
+</div>

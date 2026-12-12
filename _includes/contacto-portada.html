@@ -1,0 +1,55 @@
+{% assign c = p.contact %}
+<section id="contacto" class="contact" aria-labelledby="at-contact-title">
+  <div class="container">
+    <div class="contact-panel">
+      <div class="contact-copy">
+        <h2 id="at-contact-title">{{ c.title }}</h2>
+        <p>{{ c.text }}</p>
+        <div class="contact-links">
+          <a href="mailto:juanmatiz@atiemppo.co">juanmatiz@atiemppo.co</a>
+        </div>
+        <p>{{ c.note }}</p>
+        <a class="at-wa" data-chat-current href="{{ site.data.bruno_contact.whatsapp_url }}?text={{ c.options[0][4] | url_encode }}" target="_blank" rel="noopener noreferrer">{{ c.whatsapp }} ↗</a>
+      </div>
+      <div class="at-form-slot">
+        <div class="at-form-shell">
+          <div class="at-form-head">
+            <h3 id="at-interest">{{ c.title }}</h3>
+            <button hidden type="button" class="at-dismiss" aria-label="{{ c.close }}">
+              <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          {% if h_lang == 'en' %}<form id="contactForm" name="contacto-en" method="POST" action="https://formsubmit.co/juanmatiz@atiemppo.co" data-google-script-url="https://script.google.com/macros/s/AKfycbyNHCVUttnrND5PWHBFA4ag6x4LXI-zKxlnzBLlnGYJZAICFZDZHki1IAxmowqAUqIDaQ/exec">
+        <input type="hidden" name="_subject" value="New contact from atiemppo.com/en"/><input type="hidden" name="_next" value="https://atiemppo.com/en/gracias/"/><input type="hidden" name="success_redirect" value="https://atiemppo.com/en/gracias/"/><input type="hidden" name="_template" value="table"/><input type="hidden" name="origen" value="atiemppo.com{{ page.url }}"/><input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off"/><input type="hidden" name="user_agent" value=""/>
+        {% else %}<form id="contactForm" name="contacto" method="POST" action="https://formsubmit.co/juanmatiz@atiemppo.co" data-google-script-url="https://script.google.com/macros/s/AKfycbyNHCVUttnrND5PWHBFA4ag6x4LXI-zKxlnzBLlnGYJZAICFZDZHki1IAxmowqAUqIDaQ/exec">
+        <input type="hidden" name="_subject" value="Nuevo contacto desde atiemppo.com"/><input type="hidden" name="_next" value="https://atiemppo.com/gracias/"/><input type="hidden" name="success_redirect" value="https://atiemppo.com/gracias/"/><input type="hidden" name="_template" value="table"/><input type="hidden" name="origen" value="atiemppo.com{{ page.url }}"/><input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off"/><input type="hidden" name="user_agent" value=""/>
+        {% endif %}
+            <div class="field service-interest">
+              <label for="contact-service">{{ c.label }}</label>
+              <select id="contact-service" name="servicio">
+                {% for op in c.options %}<option value="{{ op[0] }}" data-question="{{ op[2] | escape }}" data-send="{{ op[3] | escape }}" data-whatsapp="{{ op[4] | escape }}">{{ op[1] }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label for="contact-message">{{ c.options[0][2] }}</label>
+              <textarea id="contact-message" name="mensaje" rows="2" required placeholder="{{ c.hint }}"></textarea>
+            </div>
+            {% if h_lang == 'en' %}<div class="form-row"><div class="field"><label for="contact-name">Full name</label><input id="contact-name" type="text" name="nombre" placeholder="Your name" autocomplete="name" required/></div><div class="field"><label for="contact-email">Work email</label><input id="contact-email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required/></div></div>
+        {% else %}<div class="form-row"><div class="field"><label for="contact-name">Tu nombre</label><input id="contact-name" type="text" name="nombre" placeholder="Nombre y apellido" autocomplete="name" required/></div><div class="field"><label for="contact-email">Correo corporativo</label><input id="contact-email" type="email" name="email" placeholder="tu@empresa.com" autocomplete="email" required/></div></div>
+        {% endif %}
+            <details class="at-optional"><summary>{{ c.optional }}</summary>{% if h_lang == 'en' %}<div class="form-row"><div class="field"><label for="contact-company">Company (optional)</label><input id="contact-company" type="text" name="empresa" placeholder="Your company name" autocomplete="organization"/></div><div class="field"><label for="contact-phone">Phone or WhatsApp (optional)</label><input id="contact-phone" type="tel" name="telefono" placeholder="+57 300 000 0000" autocomplete="tel"/></div></div>
+        {% else %}<div class="form-row"><div class="field"><label for="contact-company">Empresa (opcional)</label><input id="contact-company" type="text" name="empresa" placeholder="Nombre de tu empresa" autocomplete="organization"/></div><div class="field"><label for="contact-phone">Teléfono o WhatsApp (opcional)</label><input id="contact-phone" type="tel" name="telefono" placeholder="+57 300 000 0000" autocomplete="tel"/></div></div>
+        {% endif %}</details>
+            <div class="at-send">
+              <button class="btn btn-primary" type="submit">{{ c.options[0][3] }}</button>
+              <a class="at-wa" data-chat-current href="{{ site.data.bruno_contact.whatsapp_url }}?text={{ c.options[0][4] | url_encode }}" target="_blank" rel="noopener noreferrer">{{ c.whatsapp }} ↗</a>
+            </div>
+            <p class="form-note" role="status" data-preview="{{ c.preview }}">{{ c.text }}</p>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% if h_lang == 'en' %}<details class="special-work" id="trabajos-especiales"><summary>Other projects</summary><p>We also consider event production, field data collection, audits, inventory and payment disbursement projects individually. Tell us what you need so we can discuss how to help.</p></details>{% else %}<details class="special-work" id="trabajos-especiales"><summary>Trabajos especiales</summary><p>La producción de eventos y los encargos de captura en campo, auditorías, inventarios o dispersión de pagos se atienden de forma específica. Cuéntanos el alcance para revisar cómo podemos ayudarte.</p></details>{% endif %}
+    <dialog class="at-contact-box" aria-labelledby="at-interest"></dialog>
+  </div>
+</section>

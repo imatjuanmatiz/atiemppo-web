@@ -1,0 +1,492 @@
+{
+  "es": {
+    "eyebrow": "Logística, transporte y datos",
+    "heading": "¿Qué te gustaría",
+    "accent": "hacer mejor con IA?",
+    "intro": "En ATIEMPPO nos sentamos contigo y con tu equipo a mirar cómo les puede servir la IA en el día a día.",
+    "quick": "Consultar SICETAC al Instante",
+    "details": "Ver servicios",
+    "services": [
+      {
+        "id": "taller-equipo",
+        "icon": "team",
+        "section": "workshop",
+        "url": "/workshop/",
+        "cta": "Cotizar un workshop para mi equipo",
+        "sub": "Dos horas con un caso de tu empresa",
+        "title": "Workshop de IA y datos",
+        "label": "Para equipos",
+        "body": "Antes de vernos, conversamos con ustedes y escogemos una tarea del equipo. Durante el taller la trabajamos con Bruno y otros agentes de IA. Cada persona se lleva una ficha con lo que quiere probar en su puesto de trabajo y cómo saber si le sirvió.",
+        "more": "Conocer el workshop de IA",
+        "summary": "Workshop presencial o virtual de dos horas con práctica en vivo con Bruno y otros agentes de IA. Cada persona se lleva una ficha. El mes posterior por WhatsApp es opcional."
+      },
+      {
+        "id": "capacitacion-directivos",
+        "icon": "person",
+        "section": "directivos",
+        "url": "/sesion-personalizada/",
+        "cta": "Pedir capacitación para mí",
+        "sub": "Sesiones individuales para directivos",
+        "title": "Capacitación en IA para directivos",
+        "label": "Para directivos",
+        "body": "Si el lunes tienes comité, podemos trabajar con los informes y apuntes que ya tienes. En tu computador preparamos un primer resumen y revisamos de dónde salió cada dato. En los dos encuentros virtuales siguientes vemos cómo te fue y qué conviene ajustar.",
+        "more": "Ver la capacitación para directivos",
+        "summary": "Dos horas presenciales en tu computador y dos seguimientos virtuales de una hora. También puedes pedir una sesión individual independiente de alrededor de una hora."
+      },
+      {
+        "id": "consultoria",
+        "icon": "case",
+        "section": "consultoria-acelerada",
+        "url": "/consultoria/",
+        "cta": "Solicitar una consultoría",
+        "sub": "Costos, mercados y redes de transporte",
+        "title": "Consultoría en logística y transporte",
+        "label": "Para empresas",
+        "body": "Cuando sube el costo de una ruta, ¿qué tanto tienen que ver las esperas en el cargue y el descargue? Revisamos los datos con tu equipo y comparamos alternativas. Ustedes conservan las fuentes, los cálculos y los supuestos para volver sobre la decisión.",
+        "more": "Ver las líneas de consultoría",
+        "summary": "Estudiamos costos, mercados y redes de transporte con datos e IA. Tu equipo conserva las fuentes, los cálculos y los supuestos de cada alternativa."
+      }
+    ],
+    "servicesTitle": "Tu conocimiento se queda en casa",
+    "servicesLabel": "Cómo trabajamos contigo",
+    "quickSession": "Pedir una sesión puntual",
+    "moreCourses": "Ver cursos de IA",
+    "demo": {
+      "title": "Bruno, nuestro agente de IA",
+      "subtitle": "Ver cómo trabaja con tu equipo",
+      "badge": "Ejemplos ilustrativos",
+      "prompt_label": "¿Qué te gustaría revisar con Bruno?",
+      "note": "Ejemplos de uso. No son consultas en vivo.",
+      "cta": "Cotizar el workshop →",
+      "scenarios": [
+        {
+          "id": "sicetac",
+          "label": "Costos",
+          "tool": "ATICA-SICE",
+          "question": "¿Qué tanto nos cuesta esperar dos horas más en el descargue?",
+          "answer": "Podemos comparar el mismo viaje con dos tiempos de espera. ¿Cuál es la ruta y qué vehículo y carrocería van a usar?",
+          "source": "Referencia de costos de SICETAC",
+          "guardrail": "Tu equipo revisa las condiciones del viaje antes de fijar el flete."
+        },
+        {
+          "id": "vias",
+          "label": "Vías",
+          "tool": "Vial Core",
+          "question": "¿Qué novedades hay en la vía por donde vamos a despachar?",
+          "answer": "¿Por dónde va a pasar el vehículo y a qué hora sale? Así revisamos si hay reportes para ese tramo y cuándo se actualizaron.",
+          "source": "Reportes viales de INVIAS y concesiones",
+          "guardrail": "Antes de salir conviene confirmar el estado de la vía."
+        },
+        {
+          "id": "normas",
+          "label": "Normas",
+          "tool": "Banco de Normas",
+          "question": "¿Dónde revisamos qué dice la norma sobre los tiempos de espera?",
+          "answer": "¿Tienes a la mano el documento que están usando? Podemos ubicar el artículo y revisar juntos la fecha y el texto completo.",
+          "source": "Banco de Normas de Transporte de ATIEMPPO",
+          "guardrail": "El equipo contrasta la respuesta con el documento original."
+        },
+        {
+          "id": "estadisticas",
+          "label": "Viajes",
+          "tool": "Reportes Vivos",
+          "question": "¿A Buenaventura llegan más vehículos de los que salen con carga?",
+          "answer": "Podemos comparar los viajes con origen y destino en Buenaventura. ¿De qué mes y de qué tipo de vehículo estamos hablando?",
+          "source": "Viajes registrados en el RNDC",
+          "guardrail": "Un mismo vehículo puede hacer varios viajes."
+        }
+      ]
+    },
+    "workshop": {
+      "eyebrow": "Workshop de IA y datos",
+      "title": "¿Cómo son esas dos horas?",
+      "lead": "Hay quienes ya usan la IA todos los días y quienes apenas están empezando. Por eso, antes del taller acordamos con los líderes qué les gustaría que su equipo aprendiera y qué caso vamos a trabajar juntos.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Lo que ha cambiado en la IA",
+          "meta": "Al comenzar el taller",
+          "text": "Conversamos sobre las herramientas que ya conocen y vemos qué se puede hacer hoy con ellas en el trabajo de ustedes."
+        },
+        {
+          "num": "02",
+          "title": "El caso que escogimos con ustedes",
+          "meta": "Práctica en vivo con Bruno y otros agentes",
+          "text": "Al hacer la prueba van saliendo las preguntas. ¿Qué dato nos falta? ¿De dónde salió esa cifra? Volvemos a las fuentes y comparamos la respuesta con la experiencia de quienes hacen la tarea."
+        },
+        {
+          "num": "03",
+          "title": "Lo que cada persona se lleva",
+          "meta": "Una ficha para su puesto de trabajo",
+          "text": "Cada participante deja por escrito en qué tarea va a probar la IA, qué va a hacer primero y cómo va a comprobar si le sirvió."
+        }
+      ],
+      "focus_eyebrow": "Después del taller · Opcional",
+      "focus_title": "Un mes de práctica con Bruno",
+      "focus_text": "La práctica en vivo hace parte de las dos horas del workshop. Si quieren seguir practicando por WhatsApp, pueden contratar un mes adicional con Bruno. Acordamos con ustedes quiénes participan y qué fuentes se pueden consultar.",
+      "cta": "Cotizar el workshop",
+      "secondary": "Ver el programa del workshop"
+    },
+    "teamTitle": "Enseñamos desde lo que hacemos",
+    "teamLead": "Desde Bogotá trabajamos con empresas de Colombia y América Latina. En 2024 empezamos a usar la IA para investigar, analizar datos y preparar nuestras clases. De ese trabajo salen los ejemplos que compartimos con ustedes.",
+    "toolsTitle": "Las herramientas que usamos en el trabajo",
+    "toolsLead": "Cuando tu equipo necesita revisar una ruta, una cifra o una novedad en la vía, puede consultar estas mismas fuentes.",
+    "faq": {
+      "eyebrow": "Preguntas frecuentes",
+      "title": "Antes de empezar",
+      "items": [
+        {
+          "q": "¿Tenemos que saber de IA para participar?",
+          "a": "Pueden participar personas de todos los niveles. Antes de vernos, conversamos con los líderes para ajustar el taller a la experiencia del equipo. Puede ser presencial o virtual."
+        },
+        {
+          "q": "¿El workshop incluye un mes con Bruno?",
+          "a": "En las dos horas del taller hacemos la práctica en vivo con Bruno y otros agentes. Si después quieren seguir practicando por WhatsApp, el mes adicional es opcional y se contrata por separado."
+        },
+        {
+          "q": "¿Cómo es la capacitación para directivos?",
+          "a": "Antes de la sesión le puedes mandar a Bruno una nota de voz, fotos o un mensaje por WhatsApp. Juan Pablo revisa el material y prepara el encuentro. Trabajamos dos horas presenciales en tu computador y luego tenemos dos seguimientos virtuales de una hora cada uno."
+        },
+        {
+          "q": "¿Puedo pedir una sola sesión?",
+          "a": "Sí. Para una pregunta concreta podemos acordar una sesión individual de alrededor de una hora."
+        },
+        {
+          "q": "¿Qué queda en la empresa al terminar la consultoría?",
+          "a": "Además del análisis, tu equipo conserva la relación entre las fuentes, los datos y los supuestos que usamos. Así puede revisar cómo llegamos a una conclusión cuando cambien las condiciones de la operación."
+        },
+        {
+          "q": "¿Podemos trabajar con información de la empresa?",
+          "a": "Sí, siempre que esté autorizada. También podemos usar datos públicos o ejemplos preparados para el taller. Si necesitan desarrollar un agente o conectarlo a sus sistemas, lo acordamos por separado."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Hablemos",
+      "label": "¿Qué te interesa?",
+      "close": "Cerrar el formulario",
+      "other": "Otros datos de contacto",
+      "whatsapp": "Escribir por WhatsApp",
+      "optional": "Agregar empresa o teléfono (opcional)",
+      "text": "Cuéntanos un poco de lo que tienes en mente. Juan Pablo Matiz te responderá directamente.",
+      "note": "También puedes hablar con Bruno, nuestro agente de IA, por WhatsApp.",
+      "hint": "Con una pregunta es suficiente para empezar.",
+      "preview": "Vista previa. No se enviaron datos.",
+      "options": [
+        [
+          "",
+          "Quiero orientación",
+          "¿En qué te podemos ayudar?",
+          "Enviar mi consulta",
+          "Hola, quisiera saber qué servicio de ATIEMPPO me puede servir."
+        ],
+        [
+          "taller-equipo",
+          "Workshop para mi equipo",
+          "¿Qué reto quieren trabajar y quiénes participarían?",
+          "Solicitar cotización del workshop",
+          "Hola, me interesa el workshop de IA y datos para mi equipo."
+        ],
+        [
+          "capacitacion-directivos",
+          "Capacitación para directivos",
+          "¿Qué decisión o tarea quieres trabajar en tu computador?",
+          "Solicitar capacitación",
+          "Hola, me interesa la capacitación personalizada en IA para directivos."
+        ],
+        [
+          "sesion-individual",
+          "Sesión individual a demanda",
+          "¿Qué quisieras resolver en una sesión de alrededor de una hora?",
+          "Pedir sesión puntual",
+          "Hola, me interesa una sesión individual de IA a demanda."
+        ],
+        [
+          "consultoria",
+          "Consultoría",
+          "¿Qué necesita decidir tu empresa y qué información tienen a la mano?",
+          "Solicitar consultoría",
+          "Hola, quiero conversar sobre un reto de consultoría de mi empresa."
+        ],
+        [
+          "agentes",
+          "Agentes de IA a la medida",
+          "¿En qué tarea quisieras que te ayudara el agente?",
+          "Consultar sobre un agente",
+          "Hola, me interesa un agente de IA a la medida de mi empresa."
+        ],
+        [
+          "conferencias",
+          "Conferencias",
+          "¿Para quién es el evento y en qué fecha están pensando?",
+          "Consultar disponibilidad",
+          "Hola, me interesa una conferencia para un evento o una junta."
+        ],
+        [
+          "sesion-red",
+          "SICETAC, ATICA y datos",
+          "¿Qué rutas o costos necesitan revisar?",
+          "Consultar sobre transporte",
+          "Hola, tengo una pregunta sobre SICETAC y datos de transporte."
+        ],
+        [
+          "acompanamiento-ia",
+          "Cursos de IA para equipos",
+          "¿Qué le gustaría aprender a tu equipo?",
+          "Solicitar información del curso",
+          "Hola, quisiera información sobre los cursos de IA para mi equipo."
+        ]
+      ]
+    },
+    "seo": {
+      "title": "Capacitación en IA y consultoría logística | ATIEMPPO",
+      "description": "Workshops de IA para equipos, capacitación para directivos y consultoría en logística y transporte en Colombia y América Latina.",
+      "imageAlt": "Bruno, agente de IA de ATIEMPPO, y una tractomula en los Andes colombianos"
+    }
+  },
+  "en": {
+    "eyebrow": "Logistics, transport and data",
+    "heading": "Where could AI",
+    "accent": "help you at work?",
+    "intro": "You and your team know the business. At ATIEMPPO, we work with you to find out where AI can help with the decisions you make every day.",
+    "quick": "Check a route with SICETAC",
+    "details": "See services",
+    "servicesTitle": "The knowledge stays with your team",
+    "servicesLabel": "How we work together",
+    "quickSession": "Request a one-off session",
+    "moreCourses": "See AI courses",
+    "teamTitle": "We teach what we do",
+    "teamLead": "Based in Bogotá, Colombia, we work with companies across Latin America. Since 2024, we have used AI to research, analyse data and prepare classes. That work shapes what we share with you.",
+    "toolsTitle": "The tools we use at work",
+    "toolsLead": "Your team can use these sources to check a route, a cost or the latest road reports.",
+    "services": [
+      {
+        "id": "taller-equipo",
+        "icon": "team",
+        "section": "workshop",
+        "url": "/workshop/",
+        "cta": "Get a quote for a team workshop",
+        "sub": "Two hours on a case from your company",
+        "title": "AI and data workshop",
+        "label": "For teams",
+        "body": "Before we meet, we choose a task with your team. During the workshop we try it out with Bruno and other AI agents. Everyone leaves with a worksheet to plan their own test and check whether it helped.",
+        "more": "See the AI workshop",
+        "summary": "A two-hour online or in-person AI workshop. Participants practise with Bruno and other agents and take home a worksheet. A follow-up month on WhatsApp is optional."
+      },
+      {
+        "id": "capacitacion-directivos",
+        "icon": "person",
+        "section": "directivos",
+        "url": "/sesion-personalizada/",
+        "cta": "Request individual training",
+        "sub": "One-on-one sessions for executives",
+        "title": "AI training for executives",
+        "label": "For executives",
+        "body": "If your next meeting is on Monday, we can prepare a summary on your computer using your own reports and notes. We trace each figure back to its source. In two online follow-ups, we review what worked and what needs to change.",
+        "more": "Explore one-on-one training",
+        "summary": "Two hours of in-person training on your computer and two one-hour online follow-ups. A separate one-off session of about an hour is also available."
+      },
+      {
+        "id": "consultoria",
+        "icon": "case",
+        "section": "consultoria-acelerada",
+        "url": "/consultoria/",
+        "cta": "Request a consultation",
+        "sub": "Freight costs, markets and networks",
+        "title": "Logistics and transport consulting",
+        "label": "For companies",
+        "body": "How much of a route’s cost increase comes from loading and unloading delays? Together we review your data and compare alternatives. Your team keeps the sources, calculations and assumptions behind the decision.",
+        "more": "Explore consulting services",
+        "summary": "We compare logistics costs, markets and transport networks with your team. You keep the sources, calculations and assumptions."
+      }
+    ],
+    "demo": {
+      "title": "Bruno, our AI agent",
+      "subtitle": "See how he works with your team",
+      "badge": "Illustrative examples",
+      "prompt_label": "What would you like to review with Bruno?",
+      "note": "Examples only. These are not live queries.",
+      "cta": "Get a workshop quote →",
+      "scenarios": [
+        {
+          "id": "sicetac",
+          "label": "Costs",
+          "tool": "ATICA-SICE",
+          "question": "How much would another two hours of unloading time cost us?",
+          "answer": "We can compare the same trip using two waiting times. What route, vehicle and body type should we use?",
+          "source": "SICETAC cost reference",
+          "guardrail": "Your team reviews the shipment terms before setting a rate."
+        },
+        {
+          "id": "vias",
+          "label": "Roads",
+          "tool": "Vial Core",
+          "question": "Are there any reports for our route?",
+          "answer": "Which roads will the truck take and when will it leave? We can check reports and update times for those stretches.",
+          "source": "Road reports from INVIAS and road operators",
+          "guardrail": "Confirm road conditions before departure."
+        },
+        {
+          "id": "normas",
+          "label": "Rules",
+          "tool": "Transport regulations",
+          "question": "Where can we find the rules about waiting times?",
+          "answer": "Do you have the document handy? We can locate the relevant article and check the date and full text together.",
+          "source": "ATIEMPPO transport regulations library",
+          "guardrail": "Your team can check the response against the original document."
+        },
+        {
+          "id": "estadisticas",
+          "label": "Trips",
+          "tool": "Living Reports",
+          "question": "Do more trucks arrive in Buenaventura than leave with cargo?",
+          "answer": "We can compare journeys to and from Buenaventura. Which month and vehicle type should we check?",
+          "source": "Trips recorded in the RNDC",
+          "guardrail": "One truck can make multiple trips."
+        }
+      ]
+    },
+    "workshop": {
+      "eyebrow": "AI and data workshop",
+      "title": "What happens in two hours?",
+      "lead": "Some people use AI every day. Others are just starting out. Before the workshop, we agree with your leaders on what the team wants to learn and which case to work on.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "What has changed in AI",
+          "meta": "Getting started",
+          "text": "We discuss the tools you already know and what they can do for you today."
+        },
+        {
+          "num": "02",
+          "title": "Your team’s case",
+          "meta": "Live practice with Bruno and other agents",
+          "text": "What information is missing? Where did that figure come from? We check the sources with the people who know the task."
+        },
+        {
+          "num": "03",
+          "title": "What everyone takes away",
+          "meta": "A worksheet for each person",
+          "text": "Each participant identifies a task to try with AI, a first step and a way to check the result."
+        }
+      ],
+      "focus_eyebrow": "After the workshop · Optional",
+      "focus_title": "A month of practice with Bruno",
+      "focus_text": "The two-hour workshop includes live practice. You can add a month of practice with Bruno on WhatsApp. We agree on participants and sources before it starts.",
+      "cta": "Get a workshop quote",
+      "secondary": "See the workshop programme"
+    },
+    "faq": {
+      "eyebrow": "Frequently asked questions",
+      "title": "Before we start",
+      "items": [
+        {
+          "q": "Do we need AI experience?",
+          "a": "All levels are welcome. Before we meet, we adapt the workshop to your team’s experience. We can work in person or online."
+        },
+        {
+          "q": "Does the workshop include a month with Bruno?",
+          "a": "The two-hour workshop includes live practice with Bruno and other agents. A month of practice on WhatsApp is an optional extra."
+        },
+        {
+          "q": "How does executive training work?",
+          "a": "You can send Bruno voice notes, photos or a message on WhatsApp. Juan Pablo reviews them before working with you on your computer for two hours in person. Two one-hour online sessions follow."
+        },
+        {
+          "q": "Can I book a single session?",
+          "a": "Yes. For a specific question, you can request an individual session of about an hour."
+        },
+        {
+          "q": "What does our company keep after consulting?",
+          "a": "Your team keeps the analysis and the links between sources, data and assumptions. You can revisit the decision whenever conditions change."
+        },
+        {
+          "q": "Can we work with our company’s information?",
+          "a": "Yes, with authorisation. We can also use public or teaching data. Building agents or connecting to your systems is scoped separately."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Get in touch",
+      "label": "What are you interested in?",
+      "close": "Close the form",
+      "other": "Other ways to reach us",
+      "whatsapp": "Message us on WhatsApp",
+      "optional": "Add company or phone (optional)",
+      "text": "Tell us a little about your plans. Juan Pablo Matiz will get back to you directly.",
+      "note": "You can also chat with Bruno, our AI agent, on WhatsApp.",
+      "hint": "One question is enough to start.",
+      "preview": "Preview. No data was sent.",
+      "options": [
+        [
+          "",
+          "Help me choose",
+          "What can we help you with?",
+          "Send my question",
+          "Hi, I would like some help choosing an ATIEMPPO service."
+        ],
+        [
+          "taller-equipo",
+          "Team workshop",
+          "What would you like to work on and who would attend?",
+          "Request a workshop quote",
+          "Hi, I am interested in an AI and data workshop for my team."
+        ],
+        [
+          "capacitacion-directivos",
+          "Executive training",
+          "What decision or task would you like to work on using your computer?",
+          "Request executive training",
+          "Hi, I am interested in personalised AI training for executives."
+        ],
+        [
+          "sesion-individual",
+          "One-off session",
+          "What would you like to cover in about an hour?",
+          "Request a one-off session",
+          "Hi, I am interested in a one-off AI session."
+        ],
+        [
+          "consultoria",
+          "Consulting",
+          "What do you need to decide and what data is available?",
+          "Request a consultation",
+          "Hi, I would like to discuss a consulting project for my company."
+        ],
+        [
+          "agentes",
+          "Custom AI agents",
+          "What task should the agent help with?",
+          "Ask about an agent",
+          "Hi, I am interested in a custom AI agent."
+        ],
+        [
+          "conferencias",
+          "Keynotes",
+          "Who is the audience and when is the event?",
+          "Check availability",
+          "Hi, I am interested in a keynote for an event."
+        ],
+        [
+          "sesion-red",
+          "SICETAC, ATICA and data",
+          "Which routes or costs would you like to review?",
+          "Ask about transport",
+          "Hi, I have a question about SICETAC and transport data."
+        ],
+        [
+          "acompanamiento-ia",
+          "Team AI courses",
+          "What would your team like to learn?",
+          "Request course information",
+          "Hi, I am interested in AI courses for my team."
+        ]
+      ]
+    },
+    "seo": {
+      "title": "AI Training and Logistics Consulting | ATIEMPPO",
+      "description": "AI workshops for teams, individual training for executives and logistics and transport consulting in Colombia and Latin America.",
+      "imageAlt": "Bruno, ATIEMPPO’s AI agent, above a truck in the Colombian Andes"
+    }
+  }
+}

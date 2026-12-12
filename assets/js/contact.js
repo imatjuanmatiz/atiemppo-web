@@ -22,8 +22,8 @@
     "indice-red": "sesion-red",
     "api-sicetac": "sesion-red",
     "cotizador": "agentes",
-    "profe-bruno": "taller-equipo",
-    "sesion-gerentes": "taller-equipo",
+    "profe-bruno": "sesion-individual",
+    "sesion-gerentes": "capacitacion-directivos",
     "conferencia-datos": "conferencias",
     "descubre-ia": "taller-equipo",
     "curso-personal": "acompanamiento-ia",
@@ -31,19 +31,7 @@
     "reportes-vivos": "consultoria"
   };
 
-  var brunoLinks = [];
   var inline = typeof form.dataset.contactInline !== "undefined";
-  var brunoAnchors = inline ? [] : document.querySelectorAll("[data-bruno-menu] a[href]");
-  Array.prototype.forEach.call(brunoAnchors, function (link) {
-    var href = link.href;
-    if (!href) return;
-    try {
-      if (new URL(href).hostname !== "wa.me") return;
-    } catch (error) {
-      return;
-    }
-    brunoLinks.push({ link: link, href: href });
-  });
 
   form.addEventListener("formdata", function (event) {
     if (typeof window.atiemppoContactOrigin === "function") event.formData.set("origen", window.atiemppoContactOrigin());
@@ -52,47 +40,19 @@
     event.formData.set("mensaje", (en ? "Service: " : "Servicio: ") + label + "\n\n" + (event.formData.get("mensaje") || ""));
   });
 
-  var hints = en ? {
-    "taller-equipo": "How many people are on the team and what daily tasks would you like to practise?",
-    "consultoria": "What decision, cost, network or operational question do you want to accelerate?",
-    "agentes": "Which recurring task and data sources should the agent handle?",
-    "conferencias": "Who is the audience, and do you have a target date or city?",
-    "sesion-red": "Which routes, SICETAC references or transport indicators do you need?",
-    "acompanamiento-ia": "What does your team do today and what skills do you want to build?"
-  } : {
-    "taller-equipo": "¿Cuántas personas participarían y qué tareas del día a día quieren trabajar?",
-    "consultoria": "¿Qué pregunta de costos, red, mercado u operación quieres acelerar con IA?",
-    "agentes": "¿Qué proceso repetitivo y qué fuentes de datos quieres resolver con un agente propio?",
-    "conferencias": "¿Para quién es el evento? Si ya tienes fecha, ciudad o modalidad, inclúyelas.",
-    "sesion-red": "¿Qué rutas, referencias SICETAC o análisis de red necesitas revisar?",
-    "acompanamiento-ia": "¿Qué hace tu equipo hoy y qué capacidades en IA y datos quieren fortalecer?"
-  };
-
-  var requestLabels = en ? {
-    "taller-equipo": "Request Workshop + Bruno proposal",
-    "consultoria": "Request AI-Accelerated Consulting call",
-    "agentes": "Explore a custom AI agent",
-    "conferencias": "Enquire about a keynote talk",
-    "sesion-red": "Consult on SICETAC & transport data",
-    "acompanamiento-ia": "Request team training proposal"
-  } : {
-    "taller-equipo": "Solicitar propuesta de Workshop + Bruno",
-    "consultoria": "Solicitar Consultoría Acelerada con IA",
-    "agentes": "Evaluar un agente de IA propio",
-    "conferencias": "Consultar una conferencia",
-    "sesion-red": "Consultar sobre SICETAC y datos",
-    "acompanamiento-ia": "Solicitar propuesta de formación"
-  };
-
   if (service) {
     var requested = new URLSearchParams(window.location.search).get("servicio");
     if (requested) {
       var mapped = legacyMap[requested] || requested;
       if (Array.prototype.some.call(service.options, function (o) { return o.value === mapped; })) {
         service.value = mapped;
+      } else {
+        service.value = "";
       }
     }
 
+    var active = service.value;
+    var drafts = new Map();
     var defaultHelp = help ? help.textContent : "";
     var languageLink = document.querySelector(".global-language");
     var translationHref = languageLink ? languageLink.href : "";
@@ -110,32 +70,62 @@
     }
 
     function updateHint() {
-      var hint = hints[service.value] || defaultHelp;
-      if (help) help.textContent = hint;
-      if (submitButton) submitButton.textContent = requestLabels[service.value] || defaultSubmitLabel;
-      brunoLinks.forEach(function (entry) {
-        if (!service.value) { entry.link.href = entry.href; return; }
-        var label = service.options[service.selectedIndex].text;
-        var url = new URL(entry.href);
-        url.searchParams.set("text", en ? "Hi, I am interested in " + label + ". I would like to discuss scope and next steps." : "Hola, me interesa " + label + ". Quiero conocer el alcance y coordinar el siguiente paso.");
-        entry.link.href = url.href;
+      if (message && active !== service.value) {
+        drafts.set(active, message.value);
+        active = service.value;
+        message.value = drafts.get(active) || "";
+      }
+      var option = service.options[service.selectedIndex];
+      var data = option ? option.dataset : {};
+      if (help) help.textContent = data.hint || defaultHelp;
+      if (submitButton) submitButton.textContent = data.label || defaultSubmitLabel;
+      if (data.whatsapp) document.querySelectorAll('[data-chat-current],.global-footer-contact a[href^="https://wa.me/"]').forEach(function (link) {
+        var url = new URL(link.href);
+        url.searchParams.set("text", data.whatsapp);
+        link.href = url.href;
       });
       updateLanguageLink();
+    }
+
+    function focusService() {
+      service.focus({ preventScroll: true });
+      service.scrollIntoView({ block: "center" });
     }
 
     // Allow CTA buttons with data-select-service to pre-select the right offer when jumping to #contacto.
     document.addEventListener("click", function (event) {
       var trigger = event.target && event.target.closest ? event.target.closest("[data-select-service]") : null;
-      if (!trigger) return;
+      if (!trigger || event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       var targetService = trigger.getAttribute("data-select-service");
       if (targetService && Array.prototype.some.call(service.options, function (o) { return o.value === targetService; })) {
         service.value = targetService;
         updateHint();
+        if (trigger.getAttribute("href") === "#contacto") {
+          event.preventDefault();
+          var dest = new URL(window.location.href);
+          dest.searchParams.set("servicio", service.value);
+          dest.hash = "contacto";
+          window.history.replaceState(window.history.state, "", dest);
+          focusService();
+        }
       }
     });
 
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted && submitButton) {
+        submitButton.disabled = false;
+        updateHint();
+      }
+    });
     updateHint();
-    service.addEventListener("change", updateHint);
+    service.addEventListener("change", function () {
+      updateHint();
+      var url = new URL(window.location.href);
+      if (service.value) url.searchParams.set("servicio", service.value);
+      else url.searchParams.delete("servicio");
+      window.history.replaceState(window.history.state, "", url);
+    });
+    if (requested || window.location.hash === "#contacto") window.addEventListener("load", focusService, {once:true});
     window.addEventListener("hashchange", updateLanguageLink);
     if (languageLink) languageLink.addEventListener("click", updateLanguageLink);
   }
@@ -144,7 +134,9 @@
   if (endpoint) form.action = endpoint;
   var userAgent = form.querySelector('input[name="user_agent"]');
   if (userAgent) userAgent.value = navigator.userAgent || "";
-  form.addEventListener("submit", function () {
+  form.addEventListener("submit", function (event) {
+    if (event.defaultPrevented) return;
+    if (submitButton && submitButton.disabled) { event.preventDefault(); return; }
     var button = form.querySelector('button[type="submit"]');
     if (button) { button.disabled = true; button.textContent = en ? "Sending…" : "Enviando…"; }
   });

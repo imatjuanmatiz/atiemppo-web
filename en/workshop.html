@@ -12,14 +12,14 @@ translations:
 {% include analytics.html %}
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
-<title>AI &amp; Data Workshop for Teams + 1 Month with Bruno | ATIEMPPO</title>
-<meta content="Tailored 2-hour hands-on AI &amp; data workshop for business teams, plus 1 full month practicing with Bruno on WhatsApp. Your knowledge stays in-house." name="description"/>
+<title>AI &amp; Data Workshop for Teams | ATIEMPPO</title>
+<meta content="A two-hour AI and data workshop built around a real case from your company, with live practice with Bruno. An extra month on WhatsApp is optional." name="description"/>
 <link href="https://atiemppo.com/en/workshop/" rel="canonical"/>
 <link href="https://atiemppo.com/workshop/" hreflang="es" rel="alternate"/>
 <link href="https://atiemppo.com/en/workshop/" hreflang="en" rel="alternate"/>
 <link href="https://atiemppo.com/workshop/" hreflang="x-default" rel="alternate"/>
-<meta content="AI &amp; Data Workshop for Teams + 1 Month with Bruno | ATIEMPPO" property="og:title"/>
-<meta content="Tailored to your team: we align with your leaders first, run a practical 2-hour session on real cases, and give your team 1 month with Bruno on WhatsApp." property="og:description"/>
+<meta content="AI &amp; Data Workshop for Teams | ATIEMPPO" property="og:title"/>
+<meta content="A two-hour AI and data workshop built around a real case from your company, with live practice with Bruno. An extra month on WhatsApp is optional." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://atiemppo.com/en/workshop/" property="og:url"/>
 <meta content="en_US" property="og:locale"/>
@@ -27,8 +27,8 @@ translations:
 <meta content="https://atiemppo.com/assets/images/home/cursos-taller-1152.webp" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@atiemppo" name="twitter:site"/>
-<meta content="AI &amp; Data Workshop for Teams + 1 Month with Bruno | ATIEMPPO" name="twitter:title"/>
-<meta content="Learn AI, explore what works today, and experiment with Bruno for a full month. Your knowledge stays in-house." name="twitter:description"/>
+<meta content="AI &amp; Data Workshop for Teams | ATIEMPPO" name="twitter:title"/>
+<meta content="A two-hour AI and data workshop built around a real case from your company, with live practice with Bruno. An extra month on WhatsApp is optional." name="twitter:description"/>
 <meta content="https://atiemppo.com/assets/images/home/cursos-taller-1152.webp" name="twitter:image"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -43,7 +43,7 @@ translations:
       "@type": "WebPage",
       "@id": "https://atiemppo.com/en/workshop/#webpage",
       "url": "https://atiemppo.com/en/workshop/",
-      "name": "AI & Data Workshop for Teams + 1 Month with Bruno | ATIEMPPO",
+      "name": "AI & Data Workshop for Teams | ATIEMPPO",
       "inLanguage": "en",
       "isPartOf": { "@id": "https://atiemppo.com/#website" },
       "about": { "@id": "https://atiemppo.com/#organization" }
@@ -58,8 +58,8 @@ translations:
     {
       "@type": "Service",
       "@id": "https://atiemppo.com/en/workshop/#service",
-      "name": "AI & Data Workshop + 1 Month with Bruno",
-      "description": "Tailored 2-hour hands-on AI workshop for business teams, including prior leadership alignment and one full month practicing with Bruno, ATIEMPPO's AI agent on WhatsApp.",
+      "name": "AI & Data Workshop",
+      "description": {{ site.data.servicios_portada.en.services[0].summary | jsonify }},
       "url": "https://atiemppo.com/en/workshop/",
       "areaServed": ["Colombia", "Latin America"],
       "provider": {
@@ -85,15 +85,15 @@ translations:
           "name": "Who can participate and how is company information protected?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The workshop is built for operational, commercial and leadership teams of any background. During the practice month with Bruno on WhatsApp, the team works in a safe, independent environment backed by ATIEMPPO's verified tools."
+            "text": "Leaders and teams in operations, sales and administration can all take part. Before the workshop we agree on the information we can use. Practice with Bruno takes place separately from your internal systems."
           }
         },
         {
           "@type": "Question",
-          "name": "What options are available after the first month with Bruno?",
+          "name": {{ site.data.servicios_portada.en.faq.items[1].q | jsonify }},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At close, your team has clear internal judgment and concrete ideas for what to streamline, and chooses flexibly month-to-month whether to keep Bruno or launch a custom project."
+            "text": {{ site.data.servicios_portada.en.faq.items[1].a | jsonify }}
           }
         }
       ]
@@ -108,9 +108,9 @@ translations:
     <section class="h27-hero" aria-labelledby="ws-hero-title">
       <div class="container h27-hero-grid">
         <div>
-          <p class="eyebrow">Tailored Workshop · 2 hours + 1 month with Bruno</p>
+          <p class="eyebrow">Tailored Workshop · 2 hours</p>
           <h1 id="ws-hero-title">Learn AI, explore what works today, and experiment with your team.</h1>
-          <p class="h27-hero-lead">ATIEMPPO offers a hands-on workshop tailored to your company: we start by aligning with your leaders on what matters most, work through real cases for two focused hours, and put Bruno in your team's hands for a full month.</p>
+          <p class="h27-hero-lead">{{ site.data.servicios_portada.en.services[0].body }}</p>
           <div class="h27-hero-actions">
             <a class="h27-btn h27-btn--primary" href="#contacto" data-select-service="taller-equipo" data-track-cta="ws_hero_primary">Request a team proposal</a>
             <a class="h27-btn h27-btn--outline" href="#ruta">See the 3-step path</a>
@@ -126,8 +126,8 @@ translations:
               <span>live hands-on session</span>
             </div>
             <div class="h27-proof-item">
-              <strong>1 month</strong>
-              <span>practicing with Bruno on WhatsApp</span>
+              <strong>Optional</strong>
+              <span>One month of practice with Bruno on WhatsApp</span>
             </div>
             <div class="h27-proof-item">
               <strong>Safe &amp; flexible</strong>
@@ -196,7 +196,7 @@ translations:
           <header class="h27-section-head" style="margin-bottom:0;">
             <p class="eyebrow">A clear three-step path</p>
             <h2 id="ws-ruta-title">A custom training built around your real operational challenges.</h2>
-            <p>We begin by listening to your leaders so the workshop focuses on what your team actually needs, apply it directly to daily work, and leave a full month to practice with Bruno.</p>
+            <p>{{ site.data.servicios_portada.en.workshop.lead }}</p>
           </header>
           <figure class="h27-workshop-media">
             {% include responsive-image.html src="/assets/images/home/cursos-taller.jpg" alt=h.workshop.image_alt loading="lazy" sizes="(max-width: 1024px) calc(100vw - 32px), 480px" %}
@@ -204,7 +204,7 @@ translations:
         </div>
 
         <div class="h27-steps-grid">
-          {%- for step in h.workshop.steps -%}
+          {%- for step in site.data.servicios_portada.en.workshop.steps -%}
           <article class="h27-step-card">
             <span class="h27-step-num">{{ step.num }}</span>
             <h3>{{ step.title }}</h3>
@@ -225,9 +225,9 @@ translations:
     <section class="h27-section" id="bruno" aria-labelledby="ws-bruno-title">
       <div class="container">
         <header class="h27-section-head">
-          <p class="eyebrow">Step 03 · Practice in daily work</p>
-          <h2 id="ws-bruno-title">How Bruno works with your team during month one</h2>
-          <p>Your team chats with Bruno in an agreed WhatsApp group and receives answers grounded in verifiable sources and cutoff dates, operating in a safe environment independent of internal systems.</p>
+          <p class="eyebrow">{{ site.data.servicios_portada.en.workshop.focus_eyebrow }}</p>
+          <h2 id="ws-bruno-title">{{ site.data.servicios_portada.en.workshop.focus_title }}</h2>
+          <p>{{ site.data.servicios_portada.en.workshop.focus_text }}</p>
         </header>
 
         <div class="h27-workshop-details">
@@ -260,8 +260,8 @@ translations:
       <div class="container">
         <header class="h27-section-head">
           <p class="eyebrow">What your team gains · Full flexibility</p>
-          <h2 id="ws-after-title">Clear judgment to decide what comes next after month one.</h2>
-          <p>We focus on building lasting autonomy inside your team. At the end of month one, you know which tasks to streamline, what knowledge to document internally, and the highest-impact next step.</p>
+          <h2 id="ws-after-title">What does your team take away from the workshop?</h2>
+          <p>{{ site.data.servicios_portada.en.workshop.steps[2].text }}</p>
         </header>
         <div class="h27-pillars-grid">
           <article class="h27-pillar">
@@ -329,11 +329,11 @@ translations:
           </details>
           <details class="h27-faq-item" open>
             <summary>Who can participate and how is company data protected?</summary>
-            <p>The workshop is built for operational, commercial and leadership teams of any background. During the practice month with Bruno on WhatsApp, the team works in a safe, independent environment.</p>
+            <p>Leaders and teams in operations, sales and administration can all take part. Before the workshop we agree on the information we can use. Practice with Bruno takes place separately from your internal systems.</p>
           </details>
           <details class="h27-faq-item">
-            <summary>What options exist after month one with Bruno?</summary>
-            <p>At close, your team leaves with clear judgment and concrete ideas on what to streamline, and chooses flexibly month-to-month whether to keep Bruno or launch a custom project.</p>
+            <summary>{{ site.data.servicios_portada.en.faq.items[1].q }}</summary>
+            <p>{{ site.data.servicios_portada.en.faq.items[1].a }}</p>
           </details>
           <details class="h27-faq-item">
             <summary>Does the workshop apply beyond logistics and transport?</summary>
@@ -348,6 +348,6 @@ translations:
 
   {% include footer.html %}
   <script src="/assets/js/home-2027.js?v=20261209" defer></script>
-  <script src="/assets/js/contact.js?v=20261209" defer></script>
+  <script src="/assets/js/contact.js?v=20261211-servicios" defer></script>
 </body>
 </html>
