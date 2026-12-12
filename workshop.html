@@ -4,27 +4,27 @@ permalink: /workshop/
 title: Workshop de IA para empresas y equipos | ATIEMPPO
 description: En dos horas, tu equipo trabaja un caso de la empresa con Bruno y otros agentes de IA. Cada persona se lleva una primera acción para probar en su trabajo.
 casos:
+  - id: despacho
+    label: Validar una alerta
+    pregunta: Bruno, el último aviso dice que ya hay paso, pero el anterior restringía los vehículos de carga. ¿Cuál aplica a nuestra tractomula?
+    respuesta: Comparemos los dos avisos. Voy a señalar el tramo, el sentido, el horario y el tipo de vehículo de cada uno. Si el reporte nuevo no aclara qué pasó con la restricción, queda pendiente confirmarla.
+    accion: Voy a enseñarle al agente a distinguir una reapertura parcial de una autorización para nuestro vehículo.
+    prueba: Usaré dos avisos de un viaje anterior y revisaré en qué frase se basó para interpretar cada restricción.
+    mensaje: Queremos aprender a contrastar alertas viales con IA y a reconocer cuándo hay que confirmar un dato antes de despachar.
   - id: cotizacion
-    label: Cotizar un viaje
-    pregunta: Bruno, nos piden cotizar un viaje de Bogotá a Barranquilla. ¿Qué falta para preparar la propuesta?
-    respuesta: ¿Qué vehículo y carrocería van a usar? ¿Cuánto tiempo estiman para el cargue y el descargue? Con esos datos podemos consultar una referencia de costo en ATICA-SICE.
-    accion: Voy a pedirle a la IA que identifique qué datos faltan en una solicitud que ya cotizamos.
-    prueba: Compararé su lista con las preguntas que le hicimos al cliente antes de darle una tarifa.
-    mensaje: Nos gustaría trabajar con el equipo en cómo revisar las solicitudes de cotización antes de calcular el flete.
+    label: Comparar ofertas
+    pregunta: Bruno, una oferta cobra por viaje y la otra por tonelada, con un mínimo de 12 toneladas por viaje. ¿Cuál nos conviene si despachamos 10 toneladas? ¿Y si son 15?
+    respuesta: En la segunda oferta nos cobrarían 12 toneladas por el despacho de 10 y 15 por el de 15. Para saber cuál conviene, comparemos esos dos valores con la tarifa por viaje y revisemos qué recargos incluye cada oferta.
+    accion: Le pediré a la IA que distinga el peso que despachamos del que nos cobran y cite la cláusula que explica la diferencia.
+    prueba: Haré a mano un cálculo por debajo del mínimo y otro por encima. Compararé cada rubro con la oferta original.
+    mensaje: Nos gustaría aprender a comparar ofertas con unidades distintas y validar los cálculos de la IA con las condiciones originales.
   - id: informe
     label: Revisar un informe
-    pregunta: Bruno, ¿por qué crecieron las ventas este mes si atendimos a los mismos clientes?
-    respuesta: Con las ventas de los dos meses podemos separar el efecto de los precios del de las cantidades. ¿Tenemos el detalle por producto y cliente para hacer la comparación?
-    accion: Voy a pedirle a la IA que me muestre qué productos explican el cambio y en qué filas del informe se basó.
-    prueba: Revisaré esas filas con mi equipo y comprobaré si las diferencias suman lo que creció la venta.
-    mensaje: Nos gustaría que el equipo aprendiera a explicar las variaciones de un informe y a comprobarlas con los datos de origen.
-  - id: despacho
-    label: Programar un despacho
-    pregunta: Bruno, recibimos un aviso de cierre en la vía. ¿Afecta el despacho de mañana?
-    respuesta: ¿Cuál es el recorrido y a qué hora piensan salir? Con Vial Core podemos revisar el tramo, el sentido de la vía y la hora del reporte antes de decidir si conviene ajustar la salida.
-    accion: Voy a pedirle a la IA que ubique el tramo del aviso en la ruta prevista y me indique la fuente.
-    prueba: Volveré al reporte original para confirmar si la restricción aplica a nuestro vehículo y a la hora de paso.
-    mensaje: Queremos practicar con el equipo cómo revisar las novedades de una ruta antes de programar un despacho.
+    pregunta: Bruno, de 100 pedidos que debían llegar ayer, 90 llegaron a tiempo, 5 tarde y 5 siguen pendientes. ¿Por qué el informe dice que cumplimos el 94,7 %?
+    respuesta: El 94,7 % resulta de dividir las 90 entregas puntuales entre las 95 que se hicieron. Si contamos los 100 pedidos que debían llegar ayer, el cumplimiento es del 90 %. Revisemos cómo trata tu empresa los pedidos pendientes.
+    accion: Voy a pedirle a la IA que explique qué pedidos contó y cuáles excluyó en cada cálculo.
+    prueba: Seguiré tres pedidos, uno puntual, uno tardío y uno pendiente, para verificar el resultado con la regla que usa mi empresa.
+    mensaje: Queremos aprender a revisar cómo calcula la IA nuestros indicadores y qué registros quedan por fuera.
 faq:
   - q: ¿Cómo se define el contenido del workshop?
     a: Antes de la sesión conversamos con los líderes de tu empresa. Acordamos qué quieren lograr, hasta dónde vamos a llegar en dos horas y qué caso nos permitirá poner a prueba lo aprendido.
@@ -35,7 +35,7 @@ faq:
   - q: ¿Cómo se protege la información de la empresa?
     a: Trabajamos con ejemplos didácticos, datos públicos o información que la empresa autorice. Acordamos de antemano qué podemos consultar. Bruno opera por fuera de tus sistemas internos.
   - q: ¿El workshop sirve para empresas de otros sectores?
-    a: Sí. En ATIEMPPO venimos de la logística y el transporte, pero también podemos trabajar en cómo comparar propuestas, explicar las ventas del mes o preparar un comité. Escogemos el caso con ustedes.
+    a: Sí. En ATIEMPPO venimos de la logística y el transporte, pero también podemos trabajar en cómo comparar propuestas, explicar las ventas del mes o revisar un indicador de servicio. Escogemos el caso con ustedes.
 translations:
   es: /workshop/
   en: /en/workshop/
@@ -128,8 +128,8 @@ translations:
         <div>
           <p class="eyebrow">Dos horas · Presencial o virtual</p>
           <h1 id="ws-hero-title">Workshop de IA para empresas y equipos</h1>
-          <p class="h27-hero-lead">¿Qué te gustaría que tu equipo pudiera hacer mejor mañana? En ATIEMPPO empezamos por conversar con los líderes de tu empresa. Juntos escogemos una tarea que valga la pena trabajar en el taller.</p>
-          <p class="h27-hero-lead">En esas dos horas, pasamos de las novedades en inteligencia artificial a probar el caso en vivo con Bruno y otros agentes. Cada persona se lleva una ficha con su primera acción y una forma de comprobar si le sirvió.</p>
+          <p class="h27-hero-lead">Cuando en ATIEMPPO empezamos a enseñarle a Bruno, nuestro agente de IA, a interpretar los reportes de las vías, tuvimos que poner en palabras lo que una persona de despachos sabe por experiencia. En este taller tu equipo aprenderá a hacer lo mismo con una tarea de su área.</p>
+          <p class="h27-hero-lead">Antes del encuentro acordamos con los líderes qué quieren aprender. Durante dos horas exploramos lo que está cambiando en la IA y practicamos en vivo con Bruno y otros agentes. Cada persona se lleva una primera acción y una forma de comprobar si le sirvió.</p>
           <div class="h27-hero-actions">
             <a class="h27-btn h27-btn--primary" href="#pedir-ficha" data-track-cta="ws_hero_pdf">Recibir el PDF con la inversión</a>
             <a class="h27-btn h27-btn--outline" href="#ruta">Ver cómo es el taller</a>
@@ -210,23 +210,23 @@ translations:
         <header class="h27-section-head">
           <p class="eyebrow">La ficha de cada participante</p>
           <h2 id="ws-after-title">¿Qué probarías al volver a tu puesto de trabajo?</h2>
-          <p>«Necesito llevar 15 toneladas de Bogotá a Barranquilla el viernes. ¿Cuánto me cuesta?». Imagina que ese fue el correo que recibieron de un cliente. Así podría quedar la ficha de alguien de tu equipo comercial.</p>
+          <p>Imagina que el equipo ya resolvió una novedad en la vía. Con los dos reportes que recibió ese día puede hacer una prueba y ver qué tan bien aprendió el agente a distinguir las restricciones.</p>
         </header>
         <div class="h27-pillars-grid ws-resultados">
           <article class="h27-pillar">
             <span class="h27-pillar-num">01</span>
             <h3>Mi tarea</h3>
-            <p>Quiero tener los datos del viaje completos antes de pasarle la solicitud al compañero que calcula el flete.</p>
+            <p>Quiero saber si el reporte de apertura aplica al vehículo que tenemos programado, al tramo y a la hora de paso.</p>
           </article>
           <article class="h27-pillar">
             <span class="h27-pillar-num">02</span>
             <h3>Mi primera acción</h3>
-            <p>Voy a tomar una solicitud que ya revisamos y a pedirle a la IA que me diga qué tendría que preguntarle al cliente.</p>
+            <p>Voy a pedirle a Bruno que compare los dos avisos y cite el párrafo que confirma o deja en duda el paso de nuestro vehículo.</p>
           </article>
           <article class="h27-pillar">
             <span class="h27-pillar-num">03</span>
             <h3>Cómo lo comprobaré</h3>
-            <p>Revisaré si la IA detectó, como lo hizo el equipo, que faltaban la carrocería y el tiempo previsto de descargue.</p>
+            <p>Volveré a los avisos originales y revisaré con la persona que hizo el despacho si Bruno detectó la misma condición que tuvo en cuenta el equipo.</p>
           </article>
         </div>
         <div class="h27-section-cta">
