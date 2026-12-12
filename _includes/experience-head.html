@@ -6,6 +6,9 @@
 {%- assign dato_detail = ec.dato_formats[detail.key] -%}
 {%- assign title = page.title | default: detail.seo_title | default: detail.label | default: ec.seo_title | default: ec.title -%}
 {%- assign description = page.description | default: detail.summary | default: ec.seo_description | default: ec.intro -%}
+{%- if page.experience == 'conferences' -%}
+  {%- assign description = description | replace: '[total]', site.data.charlas.cifra | replace: '[recent]', site.data.charlas.recientes.size -%}
+{%- endif -%}
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 {%- if page.document_title -%}
@@ -29,6 +32,8 @@
 <meta property="og:image" content="https://atiemppo.com{{ ec.photo }}"/>
 <meta property="og:image:alt" content="{{ ec.photo_alt }}"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="{{ branded_title | escape }}"/>
+<meta name="twitter:description" content="{{ description | escape }}"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -42,7 +47,7 @@
   "url": "https://atiemppo.com{{ page.url }}",
   "inLanguage": {{ page.lang | jsonify }}{% if detail %},
   "@id": "https://atiemppo.com{{ page.url }}#service",
-  "serviceType": {{ detail.label | jsonify }},
+  "serviceType": {% if page.experience == 'personal' %}{{ title | jsonify }}{% else %}{{ detail.label | jsonify }}{% endif %},
   "audience": {"@type": "Audience", "audienceType": {{ detail.format_audience | jsonify }}},
   "serviceOutput": {"@type": "Thing", "description": {{ dato_detail.outcome | jsonify }}},
   "provider": {"@type": "Organization", "@id": "https://atiemppo.com/#organization", "name": "ATIEMPPO S.A.S.", "url": "https://atiemppo.com/"},

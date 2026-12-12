@@ -1,11 +1,13 @@
 {%- assign charlas = site.data.charlas -%}
 <ul class="charlas-gallery">
   {% for foto in charlas.fotos %}
+  {% assign archivo = foto.archivo | prepend: '/assets/images/conferencias/' %}
+  {% assign foto_src = foto.ruta | default: archivo | relative_url %}
   <li>
     <figure>
-      <a href="{{ foto.archivo | prepend: '/assets/images/conferencias/' | relative_url }}" data-caption="{{ foto.titulo }} · {{ foto.anio }}">
+      <a href="{{ foto_src }}" data-caption="{{ foto.titulo }} · {{ foto.anio }}">
         <img
-          src="{{ foto.archivo | prepend: '/assets/images/conferencias/' | relative_url }}"
+          src="{{ foto_src }}"
           alt="{{ foto.alt }}"
           width="{{ foto.ancho }}"
           height="{{ foto.alto }}"

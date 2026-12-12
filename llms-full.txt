@@ -5,7 +5,7 @@ sitemap: false
 ---
 # ATIEMPPO — archivo completo para modelos
 
-> ATIEMPPO S.A.S., con sede en Bogotá, Colombia, ofrece formación en IA para equipos y directivos y consultoría en logística y transporte. También desarrolla agentes de IA, ofrece conferencias y mantiene SICETAC al Instante, ATICA-SICE, Vial Core y Reportes Vivos.
+> ATIEMPPO S.A.S., con sede en Bogotá, Colombia, ofrece consultoría acelerada con IA en logística y transporte, entrenamiento en IA para directivos y un workshop de IA y datos para equipos. También desarrolla agentes de IA, ofrece conferencias y mantiene SICETAC al Instante, ATICA-SICE, Vial Core y Reportes Vivos.
 
 {% assign ficha = site.data.servicios_portada.es %}
 {% for entry in ficha.services %}
@@ -117,7 +117,10 @@ Conferencias de Juan Pablo Matiz:
 
 - Perfil completo: https://juanmatiz.com/conferencias/
 - Página ATIEMPPO para organizadores: https://atiemppo.com/conferencias/
-- Trayectoria en ATIEMPPO: +35 charlas, talleres y clases desde 2016. De noviembre de 2024 a noviembre de 2026, 11 charlas, con fecha, lugar o Virtual, tema, post y fotos. https://atiemppo.com/conferencias/#trayectoria
+{% assign charlas = site.data.charlas %}
+- Trayectoria: {{ charlas.cifra }} {{ charlas.cifra_texto }}. {{ charlas.ventana }}: {{ charlas.recientes.size }} encuentros ({% for grupo in charlas.grupos %}{% assign sesiones = charlas.recientes | where: "grupo", grupo.id %}{{ sesiones.size }} de {{ grupo.nombre }}{% unless forloop.last %}, {% endunless %}{% endfor %}). https://atiemppo.com/conferencias/#trayectoria
+{% for sesion in charlas.recientes limit:2 %}- [{{ sesion.evento }}{% if sesion.lugar %}, {{ sesion.lugar }}{% endif %}]({{ sesion.url | absolute_url }}) · {{ sesion.fecha }}
+{% endfor %}
 - Blog de conferencias: https://atiemppo.com/blog/conferencias/
 - Correo para conferencias: mailto:juanmatiz@atiemppo.co?subject=Invitaci%C3%B3n%20conferencista
 

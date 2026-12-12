@@ -15,7 +15,7 @@
       <div class="h27-proof-strip" aria-label="Indicadores de trayectoria">
         {%- for stat in h.hero.proof -%}
         <div class="h27-proof-item">
-          <strong>{{ stat.value }}</strong>
+          <strong>{{ stat.value | replace: '[charlas]', site.data.charlas.cifra }}</strong>
           <span>{{ stat.label }}</span>
         </div>
         {%- endfor -%}
@@ -279,7 +279,7 @@
     <div class="h27-eco-grid">
       {%- for item in h.ecosystem.items -%}
       <article class="h27-eco-card">
-        <span class="h27-eco-tag">{{ item.tag }}</span>
+        <span class="h27-eco-tag">{{ item.tag | replace: '[charlas]', site.data.charlas.cifra }}</span>
         <h3>{{ item.title }}</h3>
         <p>{{ item.text }}</p>
         <a class="h27-link" href="{{ item.url }}"{% if item.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.link }}{% unless item.external %} →{% endunless %}</a>

@@ -5,7 +5,7 @@ sitemap: false
 ---
 # ATIEMPPO — English source of truth
 
-> ATIEMPPO S.A.S. is based in Bogotá, Colombia. We offer AI workshops for teams, training for executives and logistics consulting. We also build AI agents, deliver keynotes and maintain SICETAC al Instante, ATICA-SICE, Vial Core and Living Reports.
+> ATIEMPPO S.A.S. is based in Bogotá, Colombia. We offer AI-accelerated consulting in logistics and transport, individual AI training for executives and hands-on AI workshops for teams. We also build AI agents, deliver keynotes and maintain SICETAC al Instante, ATICA-SICE, Vial Core and Living Reports.
 
 {% assign ficha = site.data.servicios_portada.en %}
 {% for entry in ficha.services %}
@@ -85,7 +85,10 @@ The proposal defines the learning activities and their scope. The training does 
 ## Pages
 
 - Home: https://atiemppo.com/en/
-- Talks: +35 talks, workshops and classes in logistics, data and AI since 2016. The 11 from November 2024 to November 2026 are listed in Spanish, with date, city or Virtual, topic and post. https://atiemppo.com/en/conferencias/#trayectoria
+{% assign charlas = site.data.charlas %}
+- Talks and workshops: {{ charlas.cifra }} {{ charlas.cifra_texto_en }}. {{ charlas.ventana_en }}: {{ charlas.recientes.size }} sessions ({% for grupo in charlas.grupos %}{% assign sesiones = charlas.recientes | where: "grupo", grupo.id %}{{ sesiones.size }} {{ grupo.nombre_en }}{% unless forloop.last %}, {% endunless %}{% endfor %}). https://atiemppo.com/en/conferencias/#trayectoria
+{% for sesion in charlas.recientes limit:2 %}- [{{ sesion.evento }}{% if sesion.lugar %}, {{ sesion.lugar }}{% endif %}]({{ sesion.url | absolute_url }}) · {{ sesion.fecha }}
+{% endfor %}
 - Consulting: https://atiemppo.com/en/consultoria/
 - About ATIEMPPO: https://atiemppo.com/en/quienes-somos/
 - Blog: https://atiemppo.com/en/blog/

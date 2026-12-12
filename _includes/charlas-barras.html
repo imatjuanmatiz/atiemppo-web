@@ -6,11 +6,11 @@
   {% else %}
   <h3>{% if lang == 'en' %}The last two years{% else %}Últimos dos años{% endif %}</h3>
   {% endif %}
-  <p>{% if lang == 'en' %}{{ charlas.ventana_en }}{% else %}{{ charlas.ventana }}{% endif %}: <strong>{{ charlas.recientes.size }}</strong> {% if lang == 'en' %}talks{% else %}charlas{% endif %}.</p>
+  <p>{% if lang == 'en' %}{{ charlas.ventana_en }}{% else %}{{ charlas.ventana }}{% endif %}: <strong>{{ charlas.recientes.size }}</strong> {% if lang == 'en' %}sessions{% else %}encuentros{% endif %}.</p>
   <ul class="charlas-bars">
     {% for grupo in charlas.grupos %}
       {% assign del_grupo = charlas.recientes | where: "grupo", grupo.id %}
-      {% assign pct = del_grupo.size | times: 100 | divided_by: charlas.recientes.size %}
+      {% assign pct = del_grupo.size | times: 100.0 | divided_by: charlas.recientes.size | round: 2 %}
       <li class="charlas-grupo-{{ grupo.id }}">
         <div class="charlas-bar-top">
           <span>{% if lang == 'en' %}{{ grupo.nombre_en }}{% else %}{{ grupo.nombre }}{% endif %}</span>
