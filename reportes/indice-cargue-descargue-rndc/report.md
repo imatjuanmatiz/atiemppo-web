@@ -1,6 +1,6 @@
 # Índice de cargue y descargue RNDC: ciudades y departamentos
 
-**Corte:** 2026-09 por fecha de salida de cargue  ·  **Configuración inicial:** 3S3  ·  **Periodo:** 202501–202609
+**Corte:** 2026-10 por fecha de salida de cargue  ·  **Configuración inicial:** 3S3  ·  **Periodo:** 202501–202610
 
 ## Lectura principal
 
@@ -12,31 +12,31 @@ El [mapa interactivo](index.html#mapa) abre con todos los municipios con registr
 
 | Municipio | Departamento | Manifiestos con origen | Manifiestos con destino | Diferencia | Índice |
 |---|---|---:|---:|---:|---:|
-| BUENAVENTURA | VALLE DEL CAUCA | 37.399 | 14.417 | 22.982 | 2,59 |
-| CARTAGENA DE INDIAS | BOLÍVAR | 21.535 | 15.087 | 6.448 | 1,43 |
-| BARRANQUILLA | ATLÁNTICO | 17.266 | 17.106 | 160 | 1,01 |
-| BOGOTÁ, D.C. | BOGOTÁ, D.C. | 11.687 | 21.796 | -10.109 | 0,54 |
-| SANTA MARTA | MAGDALENA | 14.016 | 8.784 | 5.232 | 1,60 |
-| YUMBO | VALLE DEL CAUCA | 10.880 | 10.488 | 392 | 1,04 |
-| TOCANCIPÁ | CUNDINAMARCA | 9.069 | 7.793 | 1.276 | 1,16 |
-| MEDELLÍN | ANTIOQUIA | 4.661 | 8.509 | -3.848 | 0,55 |
-| FUNZA | CUNDINAMARCA | 4.099 | 6.773 | -2.674 | 0,61 |
-| BARRANCABERMEJA | SANTANDER | 7.664 | 2.218 | 5.446 | 3,46 |
+| BUENAVENTURA | VALLE DEL CAUCA | 35.859 | 14.710 | 21.149 | 2,44 |
+| CARTAGENA DE INDIAS | BOLÍVAR | 24.370 | 15.227 | 9.143 | 1,60 |
+| BARRANQUILLA | ATLÁNTICO | 17.689 | 17.721 | -32 | 1,00 |
+| BOGOTÁ, D.C. | BOGOTÁ, D.C. | 11.466 | 21.245 | -9.779 | 0,54 |
+| SANTA MARTA | MAGDALENA | 13.728 | 6.965 | 6.763 | 1,97 |
+| YUMBO | VALLE DEL CAUCA | 9.857 | 9.861 | -4 | 1,00 |
+| TOCANCIPÁ | CUNDINAMARCA | 8.949 | 7.576 | 1.373 | 1,18 |
+| MEDELLÍN | ANTIOQUIA | 4.646 | 8.103 | -3.457 | 0,57 |
+| FUNZA | CUNDINAMARCA | 4.041 | 6.718 | -2.677 | 0,60 |
+| PALMIRA | VALLE DEL CAUCA | 4.106 | 6.563 | -2.457 | 0,63 |
 
 ### Departamentos consolidados
 
 | Departamento | Manifiestos con origen | Manifiestos con destino | Diferencia | Índice |
 |---|---:|---:|---:|---:|
-| VALLE DEL CAUCA | 66.622 | 51.662 | 14.960 | 1,29 |
-| CUNDINAMARCA | 40.349 | 44.761 | -4.412 | 0,90 |
-| ANTIOQUIA | 37.874 | 45.296 | -7.422 | 0,84 |
-| ATLÁNTICO | 27.547 | 28.614 | -1.067 | 0,96 |
-| BOLÍVAR | 23.633 | 17.675 | 5.958 | 1,34 |
-| MAGDALENA | 23.735 | 13.031 | 10.704 | 1,82 |
-| SANTANDER | 19.186 | 17.031 | 2.155 | 1,13 |
-| BOGOTÁ, D.C. | 11.687 | 21.796 | -10.109 | 0,54 |
-| BOYACÁ | 16.976 | 8.740 | 8.236 | 1,94 |
-| META | 12.900 | 10.181 | 2.719 | 1,27 |
+| VALLE DEL CAUCA | 63.907 | 52.089 | 11.818 | 1,23 |
+| CUNDINAMARCA | 40.660 | 43.707 | -3.047 | 0,93 |
+| ANTIOQUIA | 36.860 | 44.385 | -7.525 | 0,83 |
+| ATLÁNTICO | 27.866 | 29.422 | -1.556 | 0,95 |
+| BOLÍVAR | 26.502 | 17.841 | 8.661 | 1,49 |
+| SANTANDER | 18.526 | 16.541 | 1.985 | 1,12 |
+| BOGOTÁ, D.C. | 11.466 | 21.245 | -9.779 | 0,54 |
+| MAGDALENA | 21.180 | 11.059 | 10.121 | 1,92 |
+| BOYACÁ | 15.708 | 7.946 | 7.762 | 1,98 |
+| META | 12.213 | 10.503 | 1.710 | 1,16 |
 
 ## Definición y alcance
 
@@ -46,8 +46,8 @@ El [mapa interactivo](index.html#mapa) abre con todos los municipios con registr
 - Índice: manifiestos con origen ÷ manifiestos con destino. La diferencia es origen menos destino. Un índice mayor que 1 indica más manifiestos que salen; menor que 1, más manifiestos que llegan.
 - La vista intermunicipal excluye manifiestos cuyo origen y destino corresponden al mismo municipio, una vez consolidados los centros poblados al municipio padre mediante el maestro DIVIPOLA.
 - Las configuraciones vehiculares se comparan por separado. El informe no suma configuraciones de capacidades distintas.
-- Cobertura: 26.601.559 manifiestos completos en 21 archivos fuente; 26.601.559 filas tienen fecha de cargue dentro de la cohorte 202501–202609. Se excluyeron 0 filas de esa cohorte por no cumplir todos los criterios de inclusión.
-- La última fecha de llegada registrada entre los manifiestos completos incluidos es 2026-11-11; La cohorte de cargue puede incluir llegadas de meses posteriores.
+- Cobertura: 28.029.489 manifiestos completos en 22 archivos fuente; 28.029.489 filas tienen fecha de cargue dentro de la cohorte 202501–202610. Se excluyeron 0 filas de esa cohorte por no cumplir todos los criterios de inclusión.
+- La última fecha de llegada registrada entre los manifiestos completos incluidos es 2026-12-01; La cohorte de cargue puede incluir llegadas de meses posteriores.
 - El maestro DIVIPOLA aporta los códigos y nombres territoriales. El código RNDC 27086000 se homologa al código oficial 27493000 de Nuevo Belén de Bajirá. El índice se calcula desde las filas con campos completos.
 
 Fuente: Ministerio de Transporte, RNDC (`manifiestos_detalle`). Cálculos ATIEMPPO 2026.

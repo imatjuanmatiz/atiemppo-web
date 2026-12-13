@@ -1,6 +1,6 @@
 # Scorecard de datos del transporte
 
-Corte: **oct 2026** · rango RNDC: **202501–202610**.
+Corte: **nov 2026** · rango RNDC: **202501–202611**.
 
 Este documento es la versión textual del dashboard y está preparado para que una persona o un asistente de IA pueda leerlo, resumirlo y formular preguntas sobre sus cifras. Las conclusiones deben distinguir los datos observados de los indicadores derivados.
 
@@ -8,16 +8,16 @@ Este documento es la versión textual del dashboard y está preparado para que u
 
 Este reporte hace parte de lo que hacemos en ATIEMPPO: ayudamos a que los datos cobren vida y a que la innovación se mantenga en la frontera de lo que tus clientes necesitan. Si te gusta este tipo de análisis, escribe a juanmatiz@atiemppo.co para concretar una cita y hablar sobre innovación, datos e inteligencia artificial.
 
-## Lectura acumulada ene–oct
+## Lectura acumulada ene–nov
 
 La lectura principal usa únicamente movimientos **intermunicipales**: se excluyen los registros cuyo municipio de origen es igual al municipio de destino.
 
 | Indicador intermunicipal | 2026 | 2025 | Variación |
 |---|---:|---:|---:|
-| Valores pagados (COP) | 19.833.376.770.324 | 18.013.914.727.578 | +10.1% |
-| Toneladas | 133.149.697,6 | 125.005.680,9 | +6.5% |
-| Viajes | 11.006.644 | 10.786.128 | +2.0% |
-| Valor por tonelada (COP/t) | 148.955 | 144.105 | +3.4% |
+| Valores pagados (COP) | 21.962.731.281.527 | 19.935.398.766.937 | +10.2% |
+| Toneladas | 147.534.423,6 | 137.486.167,6 | +7.3% |
+| Viajes | 12.191.658 | 11.883.475 | +2.6% |
+| Valor por tonelada (COP/t) | 148.865 | 144.999 | +2.7% |
 
 ## Referencia: efecto de reincorporar movimientos urbanos
 
@@ -25,12 +25,12 @@ Los movimientos urbanos (origen = destino) ya aparecen en meses anteriores, pero
 
 | Indicador acumulado | 2026 intermunicipal | 2026 todos | 2025 intermunicipal | 2025 todos |
 |---|---:|---:|---:|---:|
-| Valores pagados (COP) | 19.833.376.770.324 | 21.004.914.673.844 | 18.013.914.727.578 | 18.272.286.480.302 |
-| Toneladas | 133.149.697,6 | 146.187.578,3 | 125.005.680,9 | 126.335.366,9 |
-| Viajes | 11.006.644 | 12.812.660 | 10.786.128 | 10.917.148 |
-| Valor por tonelada (COP/t) | 148.955 | 143.685 | 144.105 | 144.633 |
+| Valores pagados (COP) | 21.962.731.281.527 | 23.342.269.687.174 | 19.935.398.766.937 | 20.227.385.381.013 |
+| Toneladas | 147.534.423,6 | 162.858.004,2 | 137.486.167,6 | 138.964.456,8 |
+| Viajes | 12.191.658 | 14.321.057 | 11.883.475 | 12.029.001 |
+| Valor por tonelada (COP/t) | 148.865 | 143.329 | 144.999 | 145.558 |
 
-En el acumulado 2026, los urbanos representan 9,8% de las toneladas y 16,4% de los viajes. La diferencia entre las columnas permite separar el crecimiento real de los corredores intermunicipales del efecto de incorporar actividad urbana.
+En el acumulado 2026, los urbanos representan 10,4% de las toneladas y 17,5% de los viajes. La diferencia entre las columnas permite separar el crecimiento real de los corredores intermunicipales del efecto de incorporar actividad urbana.
 
 ### Señal mensual del componente urbano en 2026
 
@@ -46,6 +46,7 @@ En el acumulado 2026, los urbanos representan 9,8% de las toneladas y 16,4% de l
 | ago 2026 | 307.788 | 2.203.123,8 | 14,1% |
 | sep 2026 | 329.572 | 2.314.156,2 | 13,3% |
 | oct 2026 | 333.853 | 2.274.321,4 | 13,1% |
+| nov 2026 | 323.383 | 2.285.699,9 | 13,7% |
 
 La vista intermunicipal es la lectura oficial de este informe y el valor predeterminado del dashboard. La vista completa puede activarse como control de sensibilidad, pero no debe mezclarse con la serie intermunicipal al comparar años.
 
@@ -75,6 +76,7 @@ La vista intermunicipal es la lectura oficial de este informe y el valor predete
 | ago 2026 | 1.068.376 | 13.448.371,7 | 1.912.700.447.385 | 142.225 |
 | sep 2026 | 1.236.281 | 15.118.056,6 | 2.253.353.052.316 | 149.050 |
 | oct 2026 | 1.235.390 | 15.087.624,3 | 2.237.676.879.044 | 148.312 |
+| nov 2026 | 1.185.014 | 14.384.726,1 | 2.129.354.511.203 | 148.029 |
 
 ## Rutas intermunicipales con mayor valor pagado en el corte
 
@@ -82,16 +84,16 @@ La tabla excluye los movimientos urbanos (origen = destino); el dashboard permit
 
 | Ruta | Configuración | Viajes | Toneladas | Valor pagado (COP) |
 |---|---|---:|---:|---:|
-| BUENAVENTURA VALLE DEL CAUCA → BOGOTA BOGOTA D. C. | 3S3 | 3.015 | 84.483,3 | 17.083.408.893 |
-| CARTAGENA BOLIVAR → BOGOTA BOGOTA D. C. | 3S3 | 1.450 | 43.858,8 | 10.249.152.920 |
-| BUENAVENTURA VALLE DEL CAUCA → GUADALAJARA DE BUGA VALLE DEL CAUCA | 3S3 | 4.299 | 141.599,6 | 9.455.653.814 |
-| BUENAVENTURA VALLE DEL CAUCA → COTA CUNDINAMARCA | 3S3 | 1.409 | 44.526,6 | 8.278.509.625 |
-| SAMACA BOYACA → CARTAGENA BOLIVAR | 3S3 | 1.077 | 36.818,0 | 7.748.523.864 |
-| CARTAGENA BOLIVAR → PALMIRA VALLE DEL CAUCA | 3S3 | 714 | 18.302,1 | 7.544.020.107 |
-| SANTA MARTA MAGDALENA → BUCARAMANGA SANTANDER | 3S3 | 1.759 | 60.154,1 | 7.527.926.164 |
-| BOGOTA BOGOTA D. C. → MEDELLIN ANTIOQUIA | 2 | 3.793 | 14.569,2 | 6.828.188.497 |
-| SARDINATA NORTE DE SANTANDER → MINGUEO DIBULLA LA GUAJIRA | 3S3 | 1.305 | 44.605,6 | 6.741.111.388 |
-| BUENAVENTURA VALLE DEL CAUCA → BOGOTA BOGOTA D. C. | 2S2 | 1.411 | 15.008,5 | 6.633.443.018 |
+| BUENAVENTURA VALLE DEL CAUCA → BOGOTA BOGOTA D. C. | 3S3 | 3.049 | 84.964,6 | 17.458.709.517 |
+| CARTAGENA BOLIVAR → BOGOTA BOGOTA D. C. | 3S3 | 1.406 | 42.604,7 | 9.886.639.608 |
+| BUENAVENTURA VALLE DEL CAUCA → GUADALAJARA DE BUGA VALLE DEL CAUCA | 3S3 | 4.380 | 145.108,5 | 9.647.343.804 |
+| SAMACA BOYACA → CARTAGENA BOLIVAR | 3S3 | 1.142 | 38.936,6 | 8.258.061.675 |
+| BUENAVENTURA VALLE DEL CAUCA → YUMBO VALLE DEL CAUCA | 3S3 | 3.002 | 84.220,1 | 6.735.801.495 |
+| SANTA MARTA MAGDALENA → BUCARAMANGA SANTANDER | 3S3 | 1.544 | 52.805,9 | 6.549.835.750 |
+| SARDINATA NORTE DE SANTANDER → MINGUEO DIBULLA LA GUAJIRA | 3S3 | 1.191 | 40.599,7 | 6.484.414.876 |
+| BUENAVENTURA VALLE DEL CAUCA → MOSQUERA CUNDINAMARCA | 3S3 | 1.132 | 36.498,8 | 6.447.408.571 |
+| BUENAVENTURA VALLE DEL CAUCA → BOGOTA BOGOTA D. C. | 2S2 | 1.302 | 14.322,8 | 6.430.557.924 |
+| BOGOTA BOGOTA D. C. → MEDELLIN ANTIOQUIA | 2 | 3.498 | 13.611,7 | 6.314.124.762 |
 
 ## SICETAC 3S3 H8: cohorte fija de 100 rutas
 
@@ -99,26 +101,27 @@ La serie usa las 100 rutas 3S3 intermunicipales con mayor tonelaje acumulado 202
 
 | Mes 2026 | COP/t SICETAC | Índice | Aumento acumulado | Cobertura de toneladas |
 |---|---:|---:|---:|---:|
-| ene 2026 | 108.954 | 100,0 | +0.0% | 100,0% |
-| feb 2026 | 121.535 | 111,5 | +11.5% | 100,0% |
-| mar 2026 | 114.383 | 105,0 | +5.0% | 100,0% |
-| abr 2026 | 121.824 | 111,8 | +11.8% | 100,0% |
-| may 2026 | 119.989 | 110,1 | +10.1% | 100,0% |
-| jun 2026 | 121.532 | 111,5 | +11.5% | 100,0% |
-| jul 2026 | 125.511 | 115,2 | +15.2% | 100,0% |
-| ago 2026 | 127.881 | 117,4 | +17.4% | 100,0% |
+| ene 2026 | 108.468 | 100,0 | +0.0% | 100,0% |
+| feb 2026 | 120.973 | 111,5 | +11.5% | 100,0% |
+| mar 2026 | 113.919 | 105,0 | +5.0% | 100,0% |
+| abr 2026 | 121.363 | 111,9 | +11.9% | 100,0% |
+| may 2026 | 119.392 | 110,1 | +10.1% | 100,0% |
+| jun 2026 | 121.016 | 111,6 | +11.6% | 100,0% |
+| jul 2026 | 124.958 | 115,2 | +15.2% | 100,0% |
+| ago 2026 | 127.525 | 117,6 | +17.6% | 100,0% |
 | sep 2026 | 0 | 0,0 | -100.0% | —% |
 | oct 2026 | 0 | 0,0 | -100.0% | —% |
+| nov 2026 | 0 | 0,0 | -100.0% | —% |
 
 ## Índice portuario 3S3
 
-Índice de viajes de cargue dividido por viajes de descargue; la serie de manifiestos llega hasta julio de 2026.
+Índice de registros de cargue dividido por registros de descargue. Corte de la serie oct 2026.
 
 | Puerto | Último mes disponible | Índice |
 |---|---|---:|
-| Buenaventura | 202607 | 2,89 |
-| Cartagena | 202607 | 1,52 |
-| Barranquilla | 202607 | 1,06 |
+| Buenaventura | 202610 | 2,47 |
+| Cartagena | 202610 | 1,59 |
+| Barranquilla | 202610 | 0,99 |
 
 ## Filtros y alcance
 
@@ -131,6 +134,6 @@ La serie usa las 100 rutas 3S3 intermunicipales con mayor tonelaje acumulado 202
 
 ## Fuente y cobertura
 
-Fuente: Mintransporte. Cálculos Atiemppo 2026. Tabla `estadisticas_rndc`; 6.379.856 filas RNDC y 34 archivos fuente.
+Fuente: Mintransporte. Cálculos Atiemppo 2026. Tabla `estadisticas_rndc`; 6.598.359 filas RNDC y 35 archivos fuente.
 
 ¿Te gusta este tipo de análisis? Escribe a [juanmatiz@atiemppo.co](mailto:juanmatiz@atiemppo.co) para concretar una cita y hablar sobre innovación, datos e inteligencia artificial.
