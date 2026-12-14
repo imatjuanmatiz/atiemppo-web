@@ -1,0 +1,27 @@
+@font-face{font-family:"Instrument Sans";src:url("/assets/fonts/instrument-sans.woff2") format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
+.report-library-page .bruno-lanzador[hidden],#bruno-reportes[hidden]{display:none!important}
+.report-library-page .bruno-lanzador{font-family:"Instrument Sans",Arial,sans-serif;cursor:pointer;gap:8px;border-color:#383838;padding:5px 16px 5px 7px;font-weight:620;white-space:nowrap;transition:background .15s}
+.report-library-page .bruno-lanzador:hover,.report-library-page .bruno-lanzador[aria-expanded=true]{background:#eee;text-decoration:none}
+.report-library-page .bruno-lanzador:focus-visible{outline:2px solid #111;outline-offset:3px}
+.bruno-lanzador img{display:block;width:32px;height:32px;object-fit:cover;object-position:center 24%;border-radius:50%;background:#f0f0f0}
+.bruno-lanzador[aria-busy=true]{cursor:progress}
+.bruno-lanzador+.report-button--primary{margin-left:0}
+#bruno-reportes:not([hidden]){position:fixed;z-index:2147483000;right:18px;top:16px;width:min(430px,calc(100vw - 36px));--bruno-height:calc(100vh - 32px);--bruno-height:calc(100dvh - 32px);isolation:isolate}
+@media(max-width:930px){
+  .report-viewer-heading:has(.bruno-lanzador) .report-viewer-select{flex:1 0 100%;max-width:100%}
+  .report-library-page .bruno-lanzador+.report-button--primary{margin-left:auto}
+}
+@media(max-width:780px){
+  #bruno-reportes:not([hidden]){inset:0;width:auto;background:white;--bruno-height:100vh;--bruno-height:100dvh}
+  body:has(#bruno-reportes:not([hidden])){overflow:hidden}
+  .report-library-page .bruno-lanzador,.report-library-page .bruno-lanzador+.report-button--primary{font-size:14px;gap:5px;padding:5px 10px}
+  .report-library-page .bruno-lanzador{padding-left:5px}
+}
+@media(max-width:430px){
+  .report-library-page .report-viewer-heading:has(.bruno-lanzador){padding:12px 10px}
+  .report-library-page .bruno-lanzador,.report-library-page .bruno-lanzador+.report-button--primary{font-size:13px;padding-right:9px;letter-spacing:-.02em}
+  .bruno-lanzador img{width:26px;height:26px}
+}
+@media(max-width:358px){
+  .report-library-page .bruno-lanzador,.report-library-page .bruno-lanzador+.report-button--primary{width:100%}
+}

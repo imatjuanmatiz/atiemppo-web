@@ -1,0 +1,24 @@
+<section id="encargo" aria-labelledby="titulo-encargo" hidden>
+  <button type="button" id="volver">← Volver a la conversación</button>
+  <h3 id="titulo-encargo" tabindex="-1">Solicita un reporte</h3>
+  <p>Cuéntanos qué dato te hace falta. El equipo de ATIEMPPO revisará si puede prepararlo y te responderá por correo.</p>
+  <form method="post" id="solicitud" action="https://script.google.com/macros/s/AKfycbyNHCVUttnrND5PWHBFA4ag6x4LXI-zKxlnzBLlnGYJZAICFZDZHki1IAxmowqAUqIDaQ/exec" target="_blank" rel="noopener noreferrer">
+    <input type="hidden" name="form_type" value="contacto">
+    <input type="hidden" name="origen" value="atiemppo.com/reportes/ · Bruno · Solicitud de reporte">
+    <input type="hidden" name="success_redirect" value="https://atiemppo.com/gracias/">
+    <input type="text" tabindex="-1" name="_honey" autocomplete="off" class="opcional" aria-hidden="true">
+    <label for="dato">¿Qué quieres conocer?</label>
+    <textarea id="dato" rows="4" minlength="8" maxlength="600" required placeholder="Incluye el indicador, el lugar y el período que necesitas."></textarea>
+    <input type="hidden" name="mensaje">
+    <label for="nombre">Tu nombre</label>
+    <input id="nombre" name="nombre" autocomplete="name" maxlength="90" minlength="2" required>
+    <label for="email">Correo de respuesta</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+    <label class="consentimiento"><input type="checkbox" id="autorizo" required>
+      <span>Autorizo a ATIEMPPO a registrar mis datos y contactarme para responder esta solicitud. <a href="/legal/#tratamiento-de-datos-personales" target="_blank" rel="noopener noreferrer">Tratamiento de datos</a></span>
+    </label>
+    <p class="nota">Enviamos a ATIEMPPO solo lo que ves en este formulario. Tu conversación queda fuera. No incluyas información confidencial.</p>
+    <button type="submit" id="confirmar">Enviar solicitud</button>
+    <p id="recibo" role="status" hidden>Revisa la pestaña que se abrió para comprobar el resultado del envío. Si hubo un error, escríbenos a <a href="mailto:juanmatiz@atiemppo.co">juanmatiz@atiemppo.co</a>.</p>
+  </form>
+</section>

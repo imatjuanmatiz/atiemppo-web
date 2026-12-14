@@ -53,6 +53,12 @@
           {% endfor %}
         </select>
       </div>
+      {% if include.lang == 'es' %}
+      <button type="button" class="report-button bruno-lanzador" data-preguntar-bruno aria-expanded="false" aria-label="Pregúntale a Bruno sobre los reportes" hidden>
+        <img src="/assets/images/bruno-andes-784.webp" width="32" height="32" alt=""/>
+        <span>Pregúntale a Bruno</span>
+      </button>
+      {% endif %}
       <a class="report-button report-button--primary" href="{{ featured_url }}" hreflang="{{ featured.content_language | default: 'es' }}" data-report-open>{{ open_label }} <span aria-hidden="true">↗</span></a>
     </div>
     <iframe class="report-frame" title="{{ frame_prefix }} — {{ featured_title | escape }}" data-report-frame data-title-prefix="{{ frame_prefix }}" src="{{ featured_url }}" loading="lazy" referrerpolicy="same-origin"></iframe>
@@ -113,3 +119,7 @@
     </ul>
   </section>
 </div>
+{% if include.lang == 'es' %}
+<link href="/assets/css/bruno-reportes.css?v=1" rel="stylesheet">
+<script src="/assets/js/abrir-bruno.js?v=1" defer></script>
+{% endif %}

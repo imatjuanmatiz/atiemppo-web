@@ -1,0 +1,72 @@
+name: Datos públicos de Bruno
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_data/reportes.yml'
+      - 'reportes/**'
+      - 'scripts/bruno/**'
+      - '_includes/bruno/**'
+      - 'tests/bruno/**'
+      - '.github/workflows/bruno-reportes.yml'
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: bruno-datos-publicos
+  cancel-in-progress: true
+
+jobs:
+  actualizar:
+    if: github.ref == 'refs/heads/main' && github.repository == 'imatjuanmatiz/atiemppo-web'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            _data/reportes.yml
+            _includes/bruno/
+            reportes/
+            scripts/bruno/
+            tests/bruno/
+          sparse-checkout-cone-mode: false
+      - name: Validar y extraer solo los agregados autorizados
+        id: extraer
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python3 -IB -m unittest discover -s scripts/bruno -p 'test_*.py'
+          python3 -IB scripts/bruno/extraer.py --root . --out "$RUNNER_TEMP/datos.json"
+          node tests/bruno/edicion.cjs "$RUNNER_TEMP/datos.json"
+          node tests/bruno/orientacion.cjs "$RUNNER_TEMP/datos.json"
+      - name: Publicar exclusivamente el JSON en su rama de datos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTADO: ${{ steps.extraer.outcome }}
+        run: |
+          set -euo pipefail
+          rama=bruno-datos-publicos
+          repo="https://github.com/$GITHUB_REPOSITORY.git"
+          mkdir "$RUNNER_TEMP/publicacion"
+          cd "$RUNNER_TEMP/publicacion"
+          git init --quiet -b "$rama"
+          git remote add origin "$repo"
+          if git ls-remote --exit-code --heads origin "refs/heads/$rama" >/dev/null; then
+            git fetch --quiet --no-tags --depth=1 origin "$rama"
+            git checkout --quiet -B "$rama" FETCH_HEAD
+          fi
+          if [ "$RESULTADO" = success ]; then
+            cp "$RUNNER_TEMP/datos.json" datos.json
+          else
+            printf '%s\n' '{"estado":"en_revision"}' > datos.json
+          fi
+          git add -- datos.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m "Bruno · corte verificado de ${GITHUB_SHA:0:12} ($RESULTADO)"
+            git -c 'credential.https://github.com.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$rama"
+          fi
+          test "$RESULTADO" = success
