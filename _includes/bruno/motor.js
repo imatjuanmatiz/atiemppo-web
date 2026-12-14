@@ -223,7 +223,7 @@ function BrunoReportes(d, hoy) {
     if(/\b(2s\d|3s[124]|4s\d|[234][br]\d|[234]rm\d|c2m10|v[234]|ca|[234]s\d\w+|c3s[124]|[234] ejes|configuracion (?:c|m)?[234])\b/.test(q)||/\b(departamento|departamental|todos los vehiculos|todas las configuraciones|rigido|dobletroque|turbo|sencillo|c2|c3|[234]s[124]|[234] ejes|configuracion [234])\b/.test(q))
       return missing('Aquí consulto 3S3 por municipio. El reporte completo permite cambiar de configuración y consultar departamentos.',['balance'],example.balance);
     if(temporal(q).yrs.length&&!temporal(q).points.length&&!s.p||/acumulad|todo el ano|durante el ano/.test(q))
-      return clarify('¿Qué mes del año necesitas?', 'El balance se consulta por mes de salida de la operación 3S3.', [`Cargues en ${x.name} en octubre de ${temporal(q).yrs[0]||current}`],['balance'],{topic:'balance',city:x.code});
+      return clarify('¿Qué mes del año necesitas?', 'El balance se consulta por mes de salida de la operación 3S3.', [`Cargues en ${x.name} en ${meses[+latest(d.loads).slice(4)-1]} de ${temporal(q).yrs[0]||current}`],['balance'],{topic:'balance',city:x.code});
     const cut=latest(d.loads), t=dates(q,cut,s), {p,other}=t;
     if(t.bad)return clarify('Indica un mes de salida','El índice se calcula por municipio y mes para 3S3.',example.balance,['balance']);
     const val=d.loads[p]?.[x.i];
@@ -387,6 +387,54 @@ function BrunoReportes(d, hoy) {
     if(/^(que preguntas te puedo hacer|que sabes|que me puedes decir|como me puedes ayudar|hola|hola bruno|buenos dias|buenas tardes|buenas|buenas noches|ayuda|que puedes hacer|como funciona|bruno|que puedo preguntar|que puedo preguntarte)$/.test(q))
       return clarify('¿Qué dato necesitas?','Puedo consultar viajes, toneladas, pagos, rutas, cargues, diésel e índices de costos. Después puedes cambiar el mes o el sentido del viaje.',example[report]||suggestions,[biblioteca]);
     if(/^(muchas )?gracias( bruno)?$/.test(q))return answer('orientacion','Con gusto','Cuando quieras, podemos revisar otro dato.',[],{next:suggestions,context:s});
+    if(/\b(que datos|que reportes|que informacion|que hay|que sabes|que sabes de|que puedo consultar|que tienes|que sabes sobre|que puedo ver|que hay disponible|que informes)\b/.test(q)&&
+       /\b(de|sobre|para|en|acerca)\b/.test(q)&&!/\b(toneladas?|viajes?|rutas?|mensual|costos?|fletes?|sector|pago|precio|cotiza\w*|cargues?|descargues?|estadisticas de|productos?|empresas?|vehiculos?|sicetac|acpm|diesel|combustible|tiempo|distancia|puertos?|indice|pagados?|urbanos?|hoy|semana|ano|mes|departamento|desde|hacia)\b/.test(q)&&
+       !temporal(q).points.length&&!temporal(q).yrs.length){
+      const sitios=places(q.split(' '));
+      if(sitios.length===1&&sitios[0].options.length===1){
+        const x=sitios[0].options[0],p=latest(d.loads),v=d.loads[p]?.[x.i];
+        const keys=['balance'],next=[`Cargues y descargues en ${x.name}`];
+        const puerto=Object.keys(d.ports).find(k=>k.startsWith(x.code+'-'));
+        const ruta=Object.keys(d.top).find(k=>k.startsWith(x.code+'-')&&!k.endsWith('-'+x.code));
+        if(x.code==='11001000'){keys.push('access');next.push('¿Cuántos viajes entraron a Bogotá?')}
+        if(puerto){keys.push('ports');next.push(`Viajes pagados de ${x.name} a ${byCode.get(puerto.slice(9)).name}`)}
+        else if(ruta){keys.push('top');next.push(`Viajes de ${x.name} a ${byCode.get(ruta.slice(9)).name}`)}
+        if(d.cap[norm(x.name).toUpperCase()]){keys.push('cap');next.push(`Índice SICE-TAC de ${x.name}`)}
+        return answer('orientacion',`Transporte de carga en ${x.name}`,
+          v?`En ${date(p)}, el RNDC registró ${num(v[0])} cargues y ${num(v[1])} descargues de vehículos 3S3 en este municipio. Elige el dato que quieres explorar.`:
+            'En el índice de cargue y descargue puedes elegir municipio, configuración y mes. Revisa la cobertura del período que te interesa.',keys,{next,context:{topic:'balance',city:x.code,p,refs:['balance'],titulo:`Cargues y descargues en ${x.name}`,proof:`Operación 3S3 · ${date(p)}`}});
+      }
+    }
+    if(/\b(donde|cual|que reporte|que informe|que tablero|ver|ubicar|buscar|encuentro|como consulto|como consultar)\b/.test(q)&&
+       /\b(costo|costos|referencia|sicetac|tarifa|tarifas|indice)\b/.test(q)&&
+       /\b(kilometros?|km|vehiculo|vehiculos|por configuracion|una ruta|por ruta|por distancia|por tipo de camion)\b/.test(q)&&
+       !/\b(radio|bogota region|75|terreno|combustible|acpm|diesel|puerto|subida|historico|abastecimiento|presupuesto)\b/.test(q)){
+      const keys=['indice-sicetac-vehiculo-km'];
+      if(/\bruta\b/.test(q))keys.push('perfil-rutas-sicetac');
+      return answer('orientacion','Costos por vehículo y distancia','Elige la configuración del vehículo, las horas logísticas y la banda de kilómetros. El reporte muestra cómo cambia el costo de referencia, sin cotizar el flete de una operación particular.',keys,{next:['¿Qué es el SICE-TAC?','¿Cómo cambió el SICE-TAC nacional?']});
+    }
+    if(/\b(rutas?|trayectos?|corredores?)\b/.test(q)&&/\b(mas|ranking|principales|mayor cantidad|top)\b/.test(q)&&
+       /\b(viajes (?:con pago|pagados|con valor pagado)|viajes que se pagaron)\b/.test(q)&&
+       !/\b(menos|valor total|costo|toneladas|valor promedio|sin pago|hoy|mes|ano|solo|desde|hacia|por ciudad|intermunicipal|urbanos?)\b/.test(q)&&
+       !places(q.split(' ')).length&&!temporal(q).points.length&&!temporal(q).yrs.length){
+       const filas=Object.entries(d.ports).sort((a,b)=>b[1][3]-a[1][3]).slice(0,3);
+       return answer('calculado','Rutas con más viajes pagados','Ordené los trayectos entre capitales y puertos por viajes con un pago mayor que cero. Cada sentido se cuenta por separado.',['ports'],
+         {label:`Capitales y puertos · ${windowName} de ${current}`,details:filas.map(([par,v])=>[labelRoute(par),num(v[3])]),
+          note:'Este listado cubre los corredores del informe de puertos. El Top 50 nacional incluye también viajes sin pago.',
+          next:filas.slice(0,2).map(([par])=>`Viajes pagados de ${byCode.get(par.slice(0,8)).name} a ${byCode.get(par.slice(9)).name}`)});
+    }
+    if(/\b(valor (del|de un) viaje|tarifa|flete|precio (del|de un) viaje|cuanto cuesta (ir|viajar|transportar|llevar)|costo del viaje)\b/.test(q)&&
+       !/\b(acpm|diesel|combustible|indice|valor pagado|por tonelada|por kilometro|pagos|como se calcula|mercancia)\b/.test(q)){
+      const par=places(q.split(' '));
+      if(par.length===2&&par.every(x=>x.options.length===1)){
+        const [a,b]=par.map(x=>x.options[0]);
+        const id=a.code+'-'+b.code;
+        const prev=d.ports[id],trayecto=`${a.name} a ${b.name}`;
+        const keys=[...(prev?['ports']:[]),'indice-sicetac-vehiculo-km',...(d.top[id]?['top']:[])];
+        const next=prev?[`Valor pagado de ${trayecto}`,`Viajes pagados de ${trayecto}`]:[...(d.top[id]?[`Viajes de ${trayecto}`]:[]),'¿Qué mide el SICE-TAC?'];
+        return answer('limite','¿Buscas una cotización?',`Para cotizar de ${trayecto} hacen falta el vehículo, la carga y las condiciones del viaje. `+(prev?'En el reporte portuario puedes revisar los pagos acumulados de ese sentido. Para analizar costos, consulta el índice por distancia y vehículo.':'Puedes revisar la evolución del costo por tipo de vehículo y rango de distancia. El valor exacto para ese viaje requiere una cotización.'),keys,{next});
+      }
+    }
     if(/\b(que reportes|que informes|cuales reportes|que datos)\b.*\b(sobre|de|del|para)\b/.test(q)&&find(q).length)return guide(q);
     if(/\b(que reportes|cuales reportes|cuantos reportes|catalogo|todos los reportes|lista de reportes|que datos tienes|que informes|biblioteca)\b/.test(q)&&!/\b(sobre|para|acerca de)\b/.test(q))
       return answer('orientacion',`${Object.keys(d.reports).length} reportes públicos`,'Puedes abrir cualquiera de los reportes. En nueve de ellos también puedo consultar cifras. El período disponible depende de cada fuente.',[biblioteca],{library:true,next:['¿Dónde veo los puertos?','¿Qué mide el SICE-TAC?']});

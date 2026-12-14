@@ -9,7 +9,8 @@ function orientacionBruno(motor,datos,post=fetch) {
     if(motor.soloCatalogo || r.soloSolicitud || r.library || r.verifiedValue || r.showProof ||
        r.choices || !['aclarar','orientacion','sin_dato'].includes(r.kind))return '';
     if(r.sources[0]?.key&&datos.reports[r.sources[0].key]?.soloFicha)return '';
-    const t=preparar(q);
+    const t=preparar(q.replace(/\b(cruza|cruzan|cruzo|cruce|cruzamos|cruzando)\b/gi,'cruzar')
+      .replace(/\b(kilómetro|kilometro)\b/gi,'kilometros'));
     if(!t || /\d{3,}/.test(q.replace(/\b(?:288|230|20\d\d)\b/g,'')))return '';
     const complejo=profundizar(t) && /\b(cruzar|relacion\w*|compar\w*|combinar|diferenci\w*|entre|ambos|contra|vs|separar)\b/.test(t);
     if(r.kind==='sin_dato' && (!complejo||!pistas(t).length||!/(?:todos esos filtros|promedio por viaje)/.test(r.body)))return '';
@@ -48,7 +49,7 @@ function orientacionBruno(motor,datos,post=fetch) {
     if(par('access','balance'))return 'En accesos se distinguen entradas, salidas y pasos probables por Bogotá. En cargues y descargues se cuentan los manifiestos según origen y destino. Compara el territorio y el tipo de movimiento antes de usar las cifras.';
     return keys.map(k=>datos.reports[k].help).join(' ');
   }
-  function dosFuentes(keys){
+  function dosFuentes(keys,pregunta){
     const ayuda=motor.orientar(keys);
     ayuda.title='Consulta estos dos reportes';
     ayuda.body=unir(keys);ayuda.note='Comprueba el período, los filtros y la unidad de cada indicador.';
@@ -58,33 +59,46 @@ function orientacionBruno(motor,datos,post=fetch) {
       ayuda.title='Pagos del RNDC y costos del SICE-TAC';
       ayuda.note='Revisa las variaciones de cada serie por separado.';
       ayuda.body='El RNDC suma los pagos declarados en el período. El SICE-TAC mide cómo cambia el costo de referencia. Para contrastarlos, usa el mismo mes en ambos reportes.';
-      ayuda.context.proof=ayuda.body;
-      const p=motor.latest(datos.sice)<datos.cut?motor.latest(datos.sice):datos.cut;
+      const comunes=Object.keys(datos.sice).filter(p=>datos.activity.inter[p]?.[2]!=null).sort();
+      const ultimo=comunes.at(-1);
+      if(!ultimo)return ayuda;
+      const q=(pregunta||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+      const t=motor.dates(q,ultimo,{},false);
+      const elegido=t?.explicit&&comunes.includes(t.p)&&motor.months.some(m=>q.split(' ').includes(m));
+      const p=elegido?t.p:ultimo;
       ayuda.next=[`Valor pagado intermunicipal en ${motor.date(p)}`,`Índice SICE-TAC nacional de ${motor.date(p)}`];
-      const indice=motor.ask(ayuda.next[1]);
-      if(indice.kind==='indice'&&indice.recorrido?.[0]?.key==='sice')ayuda.recorrido=ayuda.recorrido.map(x=>x.key==='sice'?indice.recorrido[0]:x);
+      const [pago,indice]=ayuda.next.map(pr=>motor.ask(pr));
+      ayuda.context={...ayuda.context,titulo:ayuda.title,proof:ayuda.body,cruce:p};
+      if(indice.kind==='indice'&&pago.kind==='observado'){
+        ayuda.recorrido=[...pago.recorrido,...indice.recorrido];
+        ayuda.label=`Ejemplo nacional · ${motor.date(p)}`;
+        ayuda.details=[['Pagos intermunicipales',pago.title],['Índice de costos',indice.title]];
+        ayuda.note=`El índice toma ${motor.date(datos.base)} como base 100. El pago es la suma del mes, no una tarifa por viaje.`;
+        if(t?.explicit&&!elegido)ayuda.label=`Último mes común disponible · ${motor.date(p)}`;
+      }
     }
     return ayuda;
   }
   function aclarar(base){
-    if(!base.busqueda && base.kind!=='sin_dato')return base;
-    if(base.kind==='sin_dato')return base;
+    if(!base.busqueda||base.kind==='sin_dato')return base;
     return {kind:'aclarar',title:'¿Qué dato quieres encontrar?',
       body:'Dime el indicador y, si aplica, la ciudad o el trayecto. Por ejemplo, puedes preguntar por las toneladas que salieron de Bogotá.',
       sources:[],next:['¿Qué reportes hay?','¿Cuántas toneladas salieron de Bogotá?']};
   }
-  async function mejorar(t,base,signal){
+  async function mejorar(t,base,signal,pregunta){
     const estimadas=pistas(t).filter(activo);
-    let r=null;
-    try {r=await plan(t,signal)}catch{ /* La biblioteca sigue disponible sin conexión a la IA. */ }
     const match=(a,b)=>estimadas.includes(a)&&estimadas.includes(b);
     const pareja=profundizar(t)&&[['score','sice'],['top','ports'],['acpm','diesel'],['access','balance']].find(pair=>match(...pair));
+    // Los cruces ya resueltos por dos señales inequívocas no consumen tokens.
+    if(pareja && estimadas.length===2 && !(pareja.includes('score')&&!/\brndc\b/.test(t)))return dosFuentes(pareja,pregunta);
+    let r=null;
+    try {r=await plan(t,signal)}catch{ /* El catálogo sigue disponible sin la nube. */ }
     const keys=pareja|| (r?.fuentes.length?r.fuentes:estimadas.length===1?estimadas:[]);
     if(!keys.length){
       if(!r && base.busqueda && base.sources.length===1)return base;
       return aclarar(base);
     }
-    const ayuda=keys.length===2?dosFuentes(keys):motor.orientar(keys);
+    const ayuda=keys.length===2?dosFuentes(keys,pregunta):motor.orientar(keys);
     if(base.kind==='sin_dato'&&!pareja)return {...base,sources:ayuda.sources,recorrido:ayuda.recorrido};
     if(r?.fuentes.length&&!keys.some(k=>!r.fuentes.includes(k)))ayuda.via=r.cache?'cache':r.via;
     return ayuda;

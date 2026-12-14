@@ -19,7 +19,7 @@ const servicio=(sugerencia,llamadas=[])=>orientar(motor,d,async(url,init)=>{
 });
 async function responder(o,q) {
   const base=motor.ask(q), temas=o.decidir(q,base);
-  return temas?await o.mejorar(temas,base):base;
+  return temas?await o.mejorar(temas,base,undefined,q):base;
 }
 async function pruebas(){
   const sinRed=servicio(null), llamadas=[];
@@ -44,13 +44,33 @@ async function pruebas(){
   const a=await responder(directo,acceso);
   assert.equal(a.via,'decisions');assert.equal(a.sources[0].key,'access');assert(!ofrecer(a));
   assert.equal((await responder(directo,acceso)).via,'cache');assert.equal(llamadas.length,2);
+  for(const q of ['¿Qué datos tienes de Santa Marta?', '¿Qué reportes hay sobre Buenaventura?']){
+    const ciudad=await responder(directo,q);
+    assert(ciudad.sources.find(x=>x.key==='balance'));assert(!ofrecer(ciudad));
+    assert(motor.ask('¿Dónde lo veo?',ciudad.context).recorrido[0].url.endsWith('#config'));
+  }
+  const orden=await responder(directo,'¿Qué rutas tienen más viajes pagados?');
+  assert.equal(orden.sources[0].key,'ports');
+  assert.equal(orden.details[0][1],motor.num(Math.max(...Object.values(d.ports).map(x=>x[3]))));
+  assert.equal((await responder(directo,'¿Dónde consulto el costo de operación por kilómetro?')).sources[0].key,'indice-sicetac-vehiculo-km');
+  assert.equal(llamadas.length,2);
   const cruce='¿Qué informe permite cruzar el pago del RNDC con los costos de SICE-TAC?';
+  const sinCobro=[];
+  const obvia=await responder(servicio(null,sinCobro),cruce);
+  assert.equal(sinCobro.length,0);
+  assert.equal(obvia.details.length,2);
+  const fijas=[];
+  const apoyo=servicio({accion:'comparar',via:'luna',fuentes:['score','sice']},fijas);
+  const compleja=await responder(apoyo,'¿Cómo comparo pagos y costos?');
+  assert.equal(compleja.via,'luna');assert.equal(fijas.length,2);assert.equal(compleja.details.length,2);
+  const otra=await responder(apoyo,'¿Cómo comparo pagos y costos?');assert.equal(otra.via,'cache');assert.equal(fijas.length,2);
   for(const servicioDePrueba of [sinRed,servicio({accion:'comparar',via:'luna',fuentes:['score','sice']}),
        servicio({via:'luna',accion:'aclarar',fuentes:[]}),servicio({via:'local',accion:'aclarar',fuentes:[]})]){
     const r=await responder(servicioDePrueba,cruce);
     assert.deepEqual(r.sources.map(x=>x.key),['score','sice']);
     assert(r.recorrido.some(x=>x.url.endsWith('#indice')));
     assert(!ofrecer(r));assert.equal(r.next.length,2);
+    assert(motor.ask('¿Dónde lo veo?',r.context).recorrido.some(x=>x.url.endsWith('#indice')));
     for(const q of r.next)assert(Number.isFinite(motor.ask(q).value),q);
   }
   for(const x of [{accion:'orientar',via:'luna',fuentes:['https://externo.invalid']},

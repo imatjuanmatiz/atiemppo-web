@@ -78,7 +78,7 @@ function montarBruno({host,datos,motor,plantilla,estilos,alCerrar,alResponder,co
       info.setAttribute('role','status');
       turn.append(el('p','mine',question),info);
       log.append(turn);scroll.scrollTop=scroll.scrollHeight;
-      try {result=await orientador.mejorar(temas,result,proceso.signal)}
+      try {result=await orientador.mejorar(temas,result,proceso.signal,question)}
       finally{clearTimeout(timer)}
       if(pendiente!==proceso)return;
       pendiente=null;ocupado(false);turn.replaceChildren();

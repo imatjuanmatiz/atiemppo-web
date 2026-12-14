@@ -51,6 +51,12 @@ function ubicadorBruno({d,source,byCode,date,when,labelRoute,num,fmt,money,aggre
     if(r.kind==='limite'||r.library)return r;
     const s=r.context||{},keys=r.sources.map(x=>x.key).filter(k=>Object.hasOwn(secciones,k));
     if(!keys.length)return r;
+    if(s.cruce&&keys.includes('score')&&keys.includes('sice')){
+      r.recorrido=[...referencias({topic:'national',p:s.cruce,a:s.cruce,scope:'inter',m:2},['score']),
+        {key:'score',url:source('score').url+'report.md',name:'Serie mensual observada',help:`Busca los pagos intermunicipales de ${date(s.cruce)} en la tabla mensual.`},
+        ...referencias({topic:'index',p:s.cruce},['sice'])];
+      return r;
+    }
     r.recorrido=referencias(s,keys);
     if(s.topic==='national'&&keys.includes('score'))r.recorrido.push({
       key:'score',url:source('score').url+'report.md',name:'Serie mensual observada',help:`En la tabla del mismo nombre busca ${when(s.a,s.p)}. Los números corresponden a movimientos intermunicipales.`});
