@@ -3,6 +3,7 @@
     <div>
       <p class="eyebrow"><a href="/experiencias/">Experiencias con IA</a> · Formación individual</p>
       <h1 id="titulo-directivos">{{ page.h1 }}</h1>
+      <p class="h27-hero-lead">¿Eres gerente, director o parte de una junta? En una sesión personalizada trabajas con tus propios informes y sales con un siguiente paso claro. No necesitas saber programar.</p>
       <p class="h27-hero-lead">Hay una buena manera de saber qué tanto te puede ayudar la IA. Escoge un trabajo que ya hayas hecho, abre las herramientas que usas a diario y volvamos a hacerlo juntos.</p>
       <p class="h27-hero-lead">En ATIEMPPO hemos diseñado este entrenamiento para que aprendas a aprovechar las funciones nuevas de tus herramientas y puedas orientar a tu equipo. Con Juan Pablo Matiz vas a ensayar distintas maneras de hacer la tarea, medir el tiempo que te toma y revisar la calidad del resultado.</p>
       <div class="h27-hero-actions">
@@ -128,6 +129,9 @@
       <h2 id="faq-directivos">Preguntas frecuentes sobre el entrenamiento</h2>
     </header>
     <div class="h27-faq-list">
+      {% for faq in page.faq %}
+      <details class="h27-faq-item" open><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>
+      {% endfor %}
       {% for faq in detail.faq %}
       <details class="h27-faq-item"><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>
       {% endfor %}
