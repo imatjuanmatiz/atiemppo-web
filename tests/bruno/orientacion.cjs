@@ -61,9 +61,9 @@ async function pruebas(){
   assert.equal(obvia.details.length,2);
   const fijas=[];
   const apoyo=servicio({accion:'comparar',via:'luna',fuentes:['score','sice']},fijas);
-  const compleja=await responder(apoyo,'¿Cómo comparo pagos y costos?');
+  const compleja=await responder(apoyo,'¿Qué informe permite relacionar la actividad del transporte con la canasta de costos?');
   assert.equal(compleja.via,'luna');assert.equal(fijas.length,2);assert.equal(compleja.details.length,2);
-  const otra=await responder(apoyo,'¿Cómo comparo pagos y costos?');assert.equal(otra.via,'cache');assert.equal(fijas.length,2);
+  const otra=await responder(apoyo,'¿Qué informe permite relacionar la actividad del transporte con la canasta de costos?');assert.equal(otra.via,'cache');assert.equal(fijas.length,2);
   for(const servicioDePrueba of [sinRed,servicio({accion:'comparar',via:'luna',fuentes:['score','sice']}),
        servicio({via:'luna',accion:'aclarar',fuentes:[]}),servicio({via:'local',accion:'aclarar',fuentes:[]})]){
     const r=await responder(servicioDePrueba,cruce);
@@ -94,6 +94,23 @@ async function pruebas(){
   obsoleta.reports.top.updated='2000-01-01';
   assert.equal(await f.cargarEdicion(catalogo,async()=>Response.json(obsoleta)),null);
   assert.equal(await f.cargarEdicion(catalogo,async()=>Response.json({estado:'en_revision'})),null);
+  const vista=require(raiz+'visor.js');
+  const control=(a,k)=>vista(a.recorrido.find(x=>x.key===k),a.context,d);
+  const cap=motor.ask('Índice SICE-TAC de Bogotá');
+  assert.equal(control(cap,'cap').campos[0][1][0],'Bogotá');
+  const mes=motor.ask('Viajes intermunicipales en '+motor.date(d.cut));
+  assert.deepEqual(control(mes,'score').campos,[['month',[d.cut]]]);
+  const balance=motor.ask('Cargues y descargues en Buenaventura');
+  assert.deepEqual(control(balance,'balance').campos.at(-1),['location',['76109000']]);
+  for(const id of Object.keys(d.ports)){
+    const plan=vista({key:'ports',url:motor.urls('ports')+'#corridorSelect'},{pair:id,m:0},d);
+    assert.equal(plan.campos[0][1].length,2);
+    assert.equal(plan.campos[1][1][0],'viajes');
+  }
+  for(const id of Object.keys(d.top))assert.equal(vista({key:'top',url:motor.urls('top')+'#q'},{pair:id},d).par,id);
+  assert.equal(vista({key:'score',url:'https://externo.invalid/'+d.reports.score.id+'/#urban'},mes.context,d),null);
+  assert.equal(vista({key:'score',url:motor.urls('ports')+'#urban'},mes.context,d),null);
+  assert.equal(vista({key:'score',url:motor.urls('score')+'#otro'},mes.context,d),null);
   const eventos=[];
   global.window={location:{hostname:'atiemppo.com'},gtag:(...params)=>eventos.push(params)};
   medir('cifra','local');medir('util','decisions');medir('otra_cosa');medir('util','texto libre');

@@ -30,7 +30,9 @@ function orientacionBruno(motor,datos,post=fetch) {
       if(texto.length>800)throw Error();
       return JSON.parse(texto);
     };
+    const inicio=Date.now();
     const {pase}=await pedir({temas});
+    if(Date.now()-inicio>4000||signal?.aborted)return null;
     if(typeof pase!=='string'||!/^\d{8,10}\.[0-9a-f]{64}$/.test(pase))return null;
     const x=await pedir({temas,pase});
     if(!x||!['luna','decisions'].includes(x.via)||!Array.isArray(x.fuentes)||
@@ -90,9 +92,14 @@ function orientacionBruno(motor,datos,post=fetch) {
     const match=(a,b)=>estimadas.includes(a)&&estimadas.includes(b);
     const pareja=profundizar(t)&&[['score','sice'],['top','ports'],['acpm','diesel'],['access','balance']].find(pair=>match(...pair));
     // Los cruces ya resueltos por dos señales inequívocas no consumen tokens.
-    if(pareja && estimadas.length===2 && !(pareja.includes('score')&&!/\brndc\b/.test(t)))return dosFuentes(pareja,pregunta);
+    if(pareja && estimadas.length===2)return dosFuentes(pareja,pregunta);
     let r=null;
-    try {r=await plan(t,signal)}catch{ /* El catálogo sigue disponible sin la nube. */ }
+    let espera;
+    try {
+      // La lectura sugerida puede quedar en caché. No se demora más la respuesta del visitante.
+      r=await Promise.race([plan(t,signal),new Promise(resolve=>{espera=setTimeout(()=>resolve(null),4400)})]);
+    }catch{ /* El catálogo sigue disponible sin la nube. */ }
+    finally{clearTimeout(espera)}
     const keys=pareja|| (r?.fuentes.length?r.fuentes:estimadas.length===1?estimadas:[]);
     if(!keys.length){
       if(!r && base.busqueda && base.sources.length===1)return base;

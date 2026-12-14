@@ -1,0 +1,129 @@
+/* Una referencia ya comprobada puede abrir la misma página de la biblioteca
+   y mover sus controles visibles. El plan nunca procede del texto ni del modelo. */
+function vistaDeReporte(destino,estado,d) {
+  const {key,url}=destino;
+  const s=estado||{};
+  if(!s||!Object.hasOwn(d.reports,key)||!url.includes('#'))return null;
+  const u=new URL(url);
+  if(u.origin!=='https://atiemppo.com'||u.pathname!=='/reportes/'+d.reports[key].id+'/'||u.search)return null;
+  const objetivo=u.hash.slice(1), ficha={ruta:u.pathname,objetivo,campos:[]};
+  const ciudad=id=>({'11001000':'Bogotá','13001000':'Cartagena','54001000':'Cúcuta'})[id]||d.towns.find(r=>r[0]===id)?.[1];
+  if(key==='ports'&&d.ports?.[s.pair]&&objetivo==='corridorSelect'){
+    const [a,b]=s.pair.split('-').map(ciudad);
+    if(!a||!b)return null;
+    const metrica=['viajes','toneladas','valores',null,'valores'][s.m??0];
+    if(!metrica)return null;
+    return {...ficha,campos:[['corridorSelect',[a+' - '+b,b+' - '+a]],['trendMetricSelect',[metrica]]],
+      aviso:'El corredor suma ambos sentidos. Bruno desglosa el sentido consultado.'};
+  }
+  if(key==='top'&&d.top?.[s.pair]&&objetivo==='q'&&/^\d{8}-\d{8}$/.test(s.pair))
+    return {...ficha,par:s.pair,aviso:'Ficha del Top 50. Incluye viajes sin pago registrado. El mapa está en el original.'};
+  if(key==='balance'&&s.city&&s.p&&objetivo==='config'&&d.loads?.[s.p]?.[d.towns.findIndex(x=>x[0]===s.city)])
+    return {...ficha,campos:[['config',['3S3']],['month',[s.p]],['level',['todos']],['location',[s.city]]],
+      aviso:'Consulta los manifiestos 3S3 del municipio y el mes seleccionados.'};
+  if(key==='cap'&&s.city&&s.topic==='index'&&objetivo==='citySelect'&&ciudad(s.city))
+    return {...ficha,campos:[['citySelect',[ciudad(s.city)]],['baseSelect',['Dic-'+d.base.slice(2,4)+'=100']]],
+      aviso:'Capital de origen y base del índice seleccionadas.'};
+  if(key==='score'&&objetivo==='urban'&&(s.topic==='national'||s.cruce)&&d.activity?.inter?.[s.cruce||s.p])
+    return {...ficha,objetivo:'month',campos:[['month',[s.cruce||s.p]]],
+      aviso:'Las tarjetas acumulan desde enero. Para un solo mes consulta la serie mensual.'};
+  return null;
+}
+function abrirVistaBruno({destino,plan,el,root,medir}) {
+  const modal=el('dialog','visor-bruno');
+  if(typeof modal.showModal!=='function')return false;
+  modal.setAttribute('aria-label',destino.name);
+  const cab=el('div','cabecera-visor');
+  const fin=el('button','', '← Volver a Bruno');fin.type='button';
+  const ampliar=el('a','','Abrir original ↗');
+  ampliar.href=destino.url;ampliar.target='_blank';ampliar.rel='noopener noreferrer';
+  cab.append(fin,el('strong','',destino.name),ampliar);
+  const aviso=el('p','aviso-visor','Abriendo el reporte…');aviso.setAttribute('role','status');
+  const marco=el('iframe','frame-visor');
+  marco.title=destino.name;marco.referrerPolicy='no-referrer';
+  const normal=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ');
+  function posicionar(nodo){
+    const posicion=nodo.getBoundingClientRect();
+    const y=marco.contentWindow.scrollY+posicion.top;
+    marco.contentWindow.scrollTo({top:Math.max(0,y-Math.min(170,marco.clientHeight*.28)),behavior:'instant'});
+  }
+  let timer,interrumpir;
+  // El Scorecard obtiene sus opciones desde el JSON después del evento load.
+  function esperarOpciones(campo){
+    if(campo.options.length)return Promise.resolve();
+    return new Promise((resolver,fallar)=>{
+      let reloj;
+      const observar=new MutationObserver(()=>{if(campo.options.length)terminar(true)});
+      const terminar=ok=>{
+        clearTimeout(reloj);observar.disconnect();interrumpir=null;
+        if(ok)resolver();else fallar(new Error('opciones'));
+      };
+      interrumpir=()=>terminar(false);
+      reloj=setTimeout(interrumpir,5200);
+      observar.observe(campo,{childList:true});
+    });
+  }
+  const manual='Consulta los filtros del reporte o vuelve a Bruno para ver los pasos.';
+  marco.addEventListener('load',async()=>{
+    const doc=marco.contentDocument;
+    if(!doc||doc.URL==='about:blank')return;
+    clearTimeout(timer);
+    try {
+      if(new URL(doc.URL).pathname!==plan.ruta)throw Error();
+      for(const [id,permitidos] of plan.campos) {
+        const campo=doc.getElementById(id);
+        if(campo?.tagName!=='SELECT')throw Error();
+        await esperarOpciones(campo);
+        if(!modal.open||marco.contentDocument!==doc)return;
+        const opciones=Array.from(campo.options).filter(o=>permitidos.some(v=>normal(v)===normal(o.value)));
+        if(opciones.length!==1)throw Error();
+        const elegido=opciones[0].value;
+        if(campo.value!==elegido){
+          campo.value=elegido;
+          campo.dispatchEvent(new Event('change',{bubbles:true}));
+          if(campo.value!==elegido)throw Error();
+        }
+      }
+      if(plan.par){
+        const filtro=doc.getElementById('q');
+        if(filtro?.tagName!=='INPUT')throw Error();
+        const filas=()=>Array.from(doc.querySelectorAll('#list [data-route]')).filter(n=>n.dataset.route===plan.par);
+        if(filas().length!==1)throw Error();
+        filtro.value=plan.par;filtro.dispatchEvent(new Event('input',{bubbles:true}));
+        const actual=filas()[0];
+        if(!actual)throw Error();
+        actual.click();
+        if(!filas()[0]?.classList.contains('active'))throw Error();
+        // La vista consultada muestra los datos del trayecto. El exportador del
+        // mapa y la página original conservan su estructura y sus recursos.
+        const ficha=doc.createElement('style');
+        ficha.textContent=`html,body{height:auto!important;overflow:auto!important}
+          .live-app{display:block!important;height:auto!important;width:100%;max-width:950px;margin:auto;overflow:visible}
+          .live-app aside,.live-app section,#detail{overflow:visible;height:auto;max-width:100%;min-width:0}
+          .live-app aside{padding:14px 16px}#map{display:none}#detail{padding:14px 16px}
+          .detail-grid{grid-template-columns:repeat(auto-fit,minmax(142px,1fr))}.detail-card b{font-size:18px}
+          .live-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.live-metrics div{padding:7px}
+          .live-metrics b,.detail-card b{overflow-wrap:anywhere}.live-item,.detail-card{min-width:0}
+          .live-app section h2{font-size:18px;overflow-wrap:anywhere}`;
+        doc.head.append(ficha);
+      }
+      const objetivo=doc.getElementById(plan.objetivo);
+      if(!objetivo)throw Error();
+      aviso.textContent=plan.aviso;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        if(modal.open&&marco.contentDocument===doc)posicionar(objetivo);
+      }));
+    }catch{aviso.textContent=manual;}
+  });
+  fin.addEventListener('click',()=>modal.close());
+  modal.addEventListener('close',()=>{clearTimeout(timer);interrumpir?.();modal.remove()},{once:true});
+  modal.append(cab,aviso,marco);
+  root.append(modal);
+  try{modal.showModal()}catch{modal.remove();return false}
+  fin.focus({preventScroll:true});
+  timer=setTimeout(()=>{aviso.textContent=manual},9500);
+  marco.src=plan.ruta;
+  medir('abrir_fuente');
+  return true;
+}
+if(typeof module!=='undefined'&&module.exports)module.exports=vistaDeReporte;

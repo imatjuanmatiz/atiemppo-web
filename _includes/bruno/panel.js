@@ -35,11 +35,21 @@ function montarBruno({host,datos,motor,plantilla,estilos,alCerrar,alResponder,co
     if(inline)btn.append(arrow());
     btn.addEventListener('click',()=>ask(query||title));return btn;
   }
-  function anchor({url,name}){
+  function anchor(destino){
+    const {url,name}=destino;
     const link=el('a','',name);
     if(!/^https:\/\/atiemppo\.com\/reportes\/(?:[a-z0-9-]+\/)?(?:#[a-zA-Z0-9_-]+|report\.md)?$/.test(url))throw new Error('Fuente no reconocida');
-    link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.append(arrow(true));
-    link.addEventListener('click',()=>medir('abrir_fuente'));
+    link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+    const plan=vistaDeReporte(destino,state,datos);
+    if(plan){
+      link.append(el('span','filtros-listos','Ver con filtros'),arrow());
+      link.setAttribute('aria-label',name+' · Ver con filtros');link.setAttribute('aria-haspopup','dialog');
+    }else link.append(arrow(true));
+    link.addEventListener('click',e=>{
+      if(plan&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0&&
+         abrirVistaBruno({destino,plan,el,root,medir})){e.preventDefault();return}
+      medir('abrir_fuente');
+    });
     return link;
   }
   function init(){
@@ -56,6 +66,11 @@ function montarBruno({host,datos,motor,plantilla,estilos,alCerrar,alResponder,co
       ['¿Y si el diésel sube $2.000 por galón?','¿Qué pasa si el diésel sube $2.000 por galón?'],
       pagados?[`¿Dónde veo los ${motor.num(pagados)} viajes con pago?`]:['¿En qué reporte encuentro los puertos?']
     ] :picks?[["¿Qué muestra este reporte?"],...picks.slice(0,2).map(x=>[x,x]),['¿Qué otros reportes hay?','¿Qué reportes hay?']]:[['¿Qué muestra este reporte?','¿Qué muestra este reporte?'],['Ver otros reportes','¿Qué reportes hay?']];
+    if(!motor.soloCatalogo && lastReport!=='score' && pagados){
+      const pregunta=`¿Dónde veo los ${motor.num(pagados)} viajes con pago?`;
+      if(quick.length===4)quick.splice(2,1,[pregunta]);
+      else quick.splice(quick.length-1,0,[pregunta]);
+    }
     quick.forEach(([t,q])=>examples.append(action(t,q,true)));
     input.value='';size();scroll.scrollTop=0;
   }
@@ -163,6 +178,7 @@ function montarBruno({host,datos,motor,plantilla,estilos,alCerrar,alResponder,co
   $('#catalog').addEventListener('click',()=>ask('¿Qué reportes hay?'));
   reset.addEventListener('click',()=>{init();if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true})});
   root.addEventListener('keydown',e=>{
+    if(root.querySelector('.visor-bruno[open]'))return;
     if(e.key==='Escape'){e.preventDefault();solicitud.visible()?solicitud.cerrar():close()}
     if(e.key==='Tab'&&matchMedia('(max-width:780px)').matches){
       const items=[...root.querySelectorAll('a[href],button:not(:disabled),textarea,input:not([type=hidden]),summary,[tabindex="0"]')]

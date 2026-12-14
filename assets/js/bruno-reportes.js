@@ -16,6 +16,7 @@ sitemap: false
   {% include bruno/orientacion.js %}
   {% include bruno/experiencia.js %}
   {% include bruno/solicitud.js %}
+  {% include bruno/visor.js %}
   {% include bruno/panel.js %}
   {% capture panelBruno %}{% include bruno/panel.html %}{% endcapture %}
   {% capture encargoBruno %}{% include bruno/solicitud.html %}{% endcapture %}
