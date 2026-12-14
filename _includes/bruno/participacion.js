@@ -1,6 +1,10 @@
 /* Se separa la participación de los urbanos del incremento al reincorporarlos. */
 function participacionBruno({d,aggregate,pct,when,fmt,anual,dates,norm,metricNames,temporal,missing,answer,clarify,places}){
   return (raw,q,s)=>{
+    if(s.participacion&&/^(?:y |ahora )?(?:(?:en|de|para) )?(?:las |los )?(toneladas|viajes|despachos)$/.test(q)){
+      raw='Porcentaje de '+q+' urbanos';
+      q=norm(raw);
+    }
     if(!/\burban[oa]s?\b/.test(q)||!/%|\b(participacion|proporcion|porcentaje|por ciento|que parte|cuanto representan|que tanto representan|cuantos de cada)\b/.test(q))return null;
     const texto=norm(raw.replace(/[0-9]+(?:[.,]\d+)?\s*%/g,' '));
     if(/pagados?|valores?|pesos|empresas?|por producto|por tipo|perecederos?|contenedores?|refrigerad\w*|cargues?|configuracion|3s3|vacio\w*|manifiestos?|camiones|precio|vehiculos?|cafe|pollo|mercancia|departamento|combustible|diesel|galon|sicetac|por ciudad|capitales?|proyecci\w*|pronostico|exportaci\w*/.test(texto)||places(texto.split(' ')).length)
@@ -22,7 +26,7 @@ function participacionBruno({d,aggregate,pct,when,fmt,anual,dates,norm,metricNam
     const title=pct(share)+' del total',label='Colombia · '+when(a,p)+' · '+metricNames[m];
     const body=`La operación urbana aporta ${fmt(urban,m)} de un total de ${fmt(total,m)} ${metricNames[m]}. Al sumar los movimientos urbanos a los intermunicipales, el aumento es de ${pct(lift)}. El primer porcentaje usa el total y el segundo usa la base intermunicipal.`;
     const context={topic:'national',a,p,m,scope:'urban',participacion:true};
-    return answer('calculado',title,body,['sice','score'],{label,value:share,context,showProof:!!n,details:[['Base intermunicipal',fmt(inter,m)],['Aumento al incluir urbanos',pct(lift)]],note:'Los dos porcentajes responden a preguntas distintas.',view:{m,scope:'urban',p,a},next:['Viajes con urbanos en '+when(a,p),'¿Qué reportes hay?']});
+    return answer('calculado',title,body,['sice','score'],{label,value:share,context,showProof:!!n,details:[['Base intermunicipal',fmt(inter,m)],['Aumento al incluir urbanos',pct(lift)]],note:'Los dos porcentajes responden a preguntas distintas.',view:{m,scope:'urban',p,a},next:[m===0?'¿Y en toneladas?':'¿Y en viajes?','Viajes con urbanos en '+when(a,p),'¿Qué reportes hay?']});
   }
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=participacionBruno;

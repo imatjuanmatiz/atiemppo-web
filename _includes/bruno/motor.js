@@ -115,6 +115,15 @@ function BrunoReportes(d, hoy) {
       a=state.a&&!ytd&&!points.length? p.slice(0,4)+state.a.slice(4):p.slice(0,4)+'01';
       if(!points.length&&yrs.length===1&&!state.p&&yrs[0]<year&&!ytd)p=yrs[0]+'12';
     }
+    // «¿Y frente a octubre?» conserva la base de la pregunta anterior.
+    // Una pregunta completa con dos meses sigue la comparación explícita.
+    if(state.p&&(!state.a||state.a===state.p)&&!ytd&&cmp&&
+       (pieces.length===1&&yrs.length<=1||!pieces.length&&yrs.length===1)&&
+       /\b(frente a|contra|respecto a|vs|versus|compar\w* con)\b/.test(q)&&
+       !temporal(q.split(/\b(?:frente a|contra|respecto a|vs|versus|compar\w* con)\b/)[0]).points.length){
+      const ref=pieces.length&&!yrs.length?last.slice(0,4)+pieces[0].slice(-2):p;
+      if(ref!==last){p=a=last;other=ref}
+    }
     if(yearVs)other=yrs[0]+points[0].m;
     if(!other&&cmp)other=seq(p,prevYear||a!==p?-12:-1);
     if(!other&&!cmp&&state.comparison&&state.p===p&&state.a===a)other=state.comparison;
@@ -196,9 +205,9 @@ function BrunoReportes(d, hoy) {
       body+=' '+sujeto+' '+delta.charAt(0).toLowerCase()+delta.slice(1);
       details.push([first(when(prevA,comparison)),numValue(prev,m)]);
     }else if(other&&prev==null){body+=` Falta la base de ${when(prevA,comparison)} para comparar.`}
-    if(m===4)body+=' Divido el valor pagado total por las toneladas del mismo período.';
+    if(m===4&&scope!=='urban')body+=' Divido el valor pagado total por las toneladas del mismo período.';
     return answer(scope==='urban'||m===4?'calculado':'observado',numValue(value,m),body,sources,{
-      label:main,details,context,value,period:p,view:{m,scope,p,a,comparison,prevA},note:scope==='urban'?'Cálculo de ATIEMPPO a partir del total menos los viajes intermunicipales.':m===3?'Un registro con pago cero no equivale a un viaje vacío.':'',
+      label:main,details,context,value,period:p,view:{m,scope,p,a,comparison,prevA},note:scope==='urban'?(m===4?'Primero resto los pagos y las toneladas intermunicipales de sus totales. Después divido los pagos urbanos entre las toneladas urbanas.':'Se resta el componente intermunicipal del total para el mismo período.'):m===3?'Un registro con pago cero no equivale a un viaje vacío.':'',
       next:[scope==='inter'?'¿Y contando los urbanos?':'¿Y solo intermunicipales?',m===1?'¿Y el valor por tonelada?':'¿Y en toneladas?',a===p&&other!==seq(p,-1)?'Compara con el mes anterior':'Compara con el año anterior']});
   }
 
@@ -214,7 +223,7 @@ function BrunoReportes(d, hoy) {
     const context={topic,p,city:place?.code};
     const details=v0!=null&&before!==p?[[first(date(before)),k==='acpm'?money(v0)+' COP/galón':num(v0,2)+' puntos']]:[];
     const changeText=v0!=null&&before!==p?change(v,v0,date(before),k==='acpm'?'%':'pt'):other&&v0==null?`Falta el registro de ${date(before)} para comparar.`:'';
-    if(k==='acpm')return answer('observado',money(v)+' COP/galón',`Es la referencia del ACPM que recoge la serie de ATIEMPPO. ${changeText}`,[k],{value:v,context,details,label:first(date(p)),note:'El precio de una estación puede ser distinto.',next:['Compara con el mes anterior',example.diesel[0]]});
+    if(k==='acpm')return answer('observado',money(v)+' COP/galón',`Es la referencia del ACPM que recoge la serie de ATIEMPPO. ${changeText}`,[k],{value:v,context,details,label:first(date(p)),note:p===cut&&p!==calendario?'Es el último mes publicado de esta serie. El precio de hoy en una estación puede ser distinto.':'El precio de una estación puede ser distinto.',next:['Compara con el mes anterior',example.diesel[0]]});
     const text=place?`Movilización de referencia para rutas que salen de ${place.name}.`:'Canasta nacional de rutas comparables en 3S3 cargado, carga general, estacas y cero horas logísticas.';
     return answer('indice',num(v,2)+' puntos',`${text} ${changeText}`,[k],{label:`${place?place.name:'Colombia'} · ${date(p)}`,details,value:v,context,note:`Base 100 en ${date(d.base)}. Es una referencia de costos. El flete pagado se consulta en el RNDC.`,next:[place?'¿Y el SICE-TAC nacional?':'¿Y para Bogotá?', 'Compara con el mes anterior','¿Qué es el SICE-TAC?']});
   }
@@ -337,6 +346,9 @@ function BrunoReportes(d, hoy) {
   const ubicador=(typeof ubicadorBruno==='function'?ubicadorBruno:require('./comprobar.js'))({d,source,byCode,date,when,labelRoute,num,fmt,money,aggregate,current,prior,windows:windowName,metricNames});
   const porValor=(typeof buscadorDeValores==='function'?buscadorDeValores:require('./valor.js'))({d,num,norm,date,when,seq,temporal,places,comprensible,dataFor,aggregate,byCode,labelRoute,answer,clarify,missing,metricNames,kindNames,current,prior,windowName,route:routes,national,price:series,access:accesos});
   const participacion=(typeof participacionBruno==='function'?participacionBruno:require('./participacion.js'))({d,aggregate,pct,when,fmt,anual:current+'01',dates,norm,metricNames,temporal,missing,answer,clarify,places});
+  const frecuentes=(typeof consultasFrecuentes==='function'?consultasFrecuentes:require('./consultas.js'))({
+    d,fechaWeb:calendario,answer,guide,clarify,missing,example,meta,places,metric,date,when,dates,temporal,
+    scopeOf,aggregate,num,money,balance});
   function responder(raw,state={},report='score'){
     raw=String(raw??'').trim();let q=norm(raw);
     const s=state||{};
@@ -349,6 +361,8 @@ function BrunoReportes(d, hoy) {
       return {...missing('No encuentro ese desglose en los reportes de transporte de carga por carretera. Si lo necesitas, puedes pedirle al equipo que revise la disponibilidad de datos.',[],['¿Qué reportes hay?']),soloSolicitud:true};
     if(/\b(solicitar|pedir|encargar|solicito|encargo)\b.{0,20}\b(informe|estudio|reporte)\b/.test(q)&&!/\b(donde|que datos|como se lee)\b/.test(q))
       return {...missing('Cuéntanos qué pregunta quieres resolver y para qué período.',[],[]),title:'Pide un reporte al equipo',soloSolicitud:true};
+    const orientacion=frecuentes(q,s,report);
+    if(orientacion)return orientacion;
     if(/\b(que ha pasado|panorama|resumen|como (?:va|esta|se ha comportado)|situacion|que pasa|que esta pasando)\b/.test(q)&&/\b(transporte|sector|mercado|carga|logistica)\b/.test(q)&&!/\b(viajes|toneladas|pagos|acpm|precio|flete|sicetac|ruta|cargues|desde|hacia|puerto|ciudad|departamento)\b/.test(q)&&
        !places(q.split(' ')).length&&/\b(colombia|pais|nacional|sector)\b/.test(q)&&!temporal(q).yrs.length&&!temporal(q).points.length&&!/\b(ano|ayer|hoy|semana|antes|anterior|trimestre|semestre|pasado mes)\b/.test(q)){
       const p=d.cut, [n,t,v]=d.activity.inter[p];
@@ -357,7 +371,7 @@ function BrunoReportes(d, hoy) {
     }
     if(/\b(cargas? y descargas?|cargues? y descargues?)\b/.test(q)&&/\b(diferencia|que significa|que son|que es|explica|explicame)\b/.test(q))
       return answer('orientacion','Dónde se carga y dónde se descarga','En un viaje de Bogotá a Cartagena se cuenta un cargue en Bogotá y un descargue en Cartagena. El índice compara cuántos cargues hay por cada descargue en el mismo municipio, mes y configuración.',['balance',meta],{next:example.balance});
-    if(/\b(fletes?|tarifas?)\b/.test(q)&&/\b(cambio|cambiado|cambiaron|evolucion\w*|tendencia|subieron|comportamiento|estan|estado|variacion|historico|promedio|negociar|negociacion)\b/.test(q))
+    if(/\b(fletes?|tarifas?)\b/.test(q)&&/\b(cambio|cambiado|cambiaron|evolucion\w*|tendencia|subieron|suben|bajaron|bajan|caen|comportamiento|estan|estado|variacion|historico|promedio|negociar|negociacion|que pasa|que ha pasado|como van|como va)\b/.test(q))
       return answer('orientacion','¿Quieres comparar pagos o costos?','El RNDC permite seguir cuánto se pagó en total y por tonelada. El índice SICE-TAC muestra cómo cambian los costos de referencia. Para negociar un viaje concreto, ten a mano la ruta, el vehículo y las horas de espera.',['score','sice'],{next:[`Pago por tonelada en ${date(d.cut)}`,'¿Cómo cambió el índice SICE-TAC nacional?']});
     if(/\b(valores pagados|pagos|valores del rndc|valores en el rndc)\b/.test(q)&&/\b(de donde salen|origen de|de donde vienen|que significan|fuente de)\b/.test(q))
       return answer('orientacion','Pagos registrados en el RNDC','El valor pagado suma los pagos registrados para el período y la cobertura elegidos. Para interpretarlo, revisa también los viajes y las toneladas del mismo corte.',['score',meta],{next:[`Valor pagado en ${date(d.cut)}`,`Pago por tonelada en ${date(d.cut)}`]});
@@ -405,7 +419,7 @@ function BrunoReportes(d, hoy) {
             'En el índice de cargue y descargue puedes elegir municipio, configuración y mes. Revisa la cobertura del período que te interesa.',keys,{next,context:{topic:'balance',city:x.code,p,refs:['balance'],titulo:`Cargues y descargues en ${x.name}`,proof:`Operación 3S3 · ${date(p)}`}});
       }
     }
-    if(/\b(donde|cual|que reporte|que informe|que tablero|ver|ubicar|buscar|encuentro|como consulto|como consultar)\b/.test(q)&&
+    if(/\b(donde|cual|que reporte|que informe|que tablero|ver|ubicar|buscar|encuentro|como consulto|como consultar|(?:tienes|tienen|hay|busco|quiero) (?:un |el )?(?:reporte|informe|tablero))\b/.test(q)&&
        /\b(costo|costos|referencia|sicetac|tarifa|tarifas|indice)\b/.test(q)&&
        /\b(kilometros?|km|vehiculo|vehiculos|por configuracion|una ruta|por ruta|por distancia|por tipo de camion)\b/.test(q)&&
        !/\b(radio|bogota region|75|terreno|combustible|acpm|diesel|puerto|subida|historico|abastecimiento|presupuesto)\b/.test(q)){
@@ -423,7 +437,7 @@ function BrunoReportes(d, hoy) {
           note:'Este listado cubre los corredores del informe de puertos. El Top 50 nacional incluye también viajes sin pago.',
           next:filas.slice(0,2).map(([par])=>`Viajes pagados de ${byCode.get(par.slice(0,8)).name} a ${byCode.get(par.slice(9)).name}`)});
     }
-    if(/\b(valor (del|de un) viaje|tarifa|flete|precio (del|de un) viaje|cuanto cuesta (ir|viajar|transportar|llevar)|costo del viaje)\b/.test(q)&&
+    if(/\b(valor (del|de un) viaje|tarifas?|fletes?|precio (del|de un) viaje|cuanto cuesta (ir|viajar|transportar|llevar)|costo del viaje)\b/.test(q)&&
        !/\b(acpm|diesel|combustible|indice|valor pagado|por tonelada|por kilometro|pagos|como se calcula|mercancia)\b/.test(q)){
       const par=places(q.split(' '));
       if(par.length===2&&par.every(x=>x.options.length===1)){

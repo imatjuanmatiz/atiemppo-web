@@ -10,6 +10,7 @@ sitemap: false
   {% include bruno/comprobar.js %}
   {% include bruno/valor.js %}
   {% include bruno/participacion.js %}
+  {% include bruno/consultas.js %}
   {% include bruno/motor.js %}
   {% include bruno/temas.js %}
   {% include bruno/fuentes.js %}

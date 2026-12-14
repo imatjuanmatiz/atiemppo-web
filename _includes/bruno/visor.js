@@ -24,6 +24,15 @@ function vistaDeReporte(destino,estado,d) {
   if(key==='cap'&&s.city&&s.topic==='index'&&objetivo==='citySelect'&&ciudad(s.city))
     return {...ficha,campos:[['citySelect',[ciudad(s.city)]],['baseSelect',['Dic-'+d.base.slice(2,4)+'=100']]],
       aviso:'Capital de origen y base del índice seleccionadas.'};
+  if(key==='sice'&&objetivo==='actividad'&&s.topic==='national'&&
+      ['all','urban','inter'].includes(s.scope)&&Number.isInteger(s.m)&&s.m>=0&&s.m<=4&&
+      d.activity[s.scope==='inter'?'inter':'all']?.[s.p]&&s.p.slice(-2)<=d.cut.slice(-2)){
+    const urbano=s.scope==='urban';
+    const aviso=urbano?'Para aislar urbanos, resta los intermunicipales del total para el mismo período.':
+      s.scope==='all'?'La serie incluye viajes urbanos e intermunicipales.':'La serie cubre solo viajes intermunicipales.';
+    return {...ficha,campos:[['product',['*']],['scope',[s.scope==='inter'?'1':'2']]],
+      indicador:[2,3,4,5,4][s.m],aviso:aviso+(s.m===4?' Divide los valores pagados en pesos entre las toneladas de la misma cobertura.':' Consulta el mes en la gráfica de evolución.')};
+  }
   if(key==='score'&&objetivo==='urban'&&(s.topic==='national'||s.cruce)&&d.activity?.inter?.[s.cruce||s.p])
     return {...ficha,objetivo:'month',campos:[['month',[s.cruce||s.p]]],
       aviso:'Las tarjetas acumulan desde enero. Para un solo mes consulta la serie mensual.'};
@@ -83,6 +92,12 @@ function abrirVistaBruno({destino,plan,el,root,medir}) {
           campo.dispatchEvent(new Event('change',{bubbles:true}));
           if(campo.value!==elegido)throw Error();
         }
+      }
+      if(plan.indicador){
+        const elegido=()=>doc.querySelector('#kpis button[data-metric="'+plan.indicador+'"]');
+        if(!elegido())throw Error();
+        if(elegido().getAttribute('aria-pressed')!=='true')elegido().click();
+        if(elegido()?.getAttribute('aria-pressed')!=='true')throw Error();
       }
       if(plan.par){
         const filtro=doc.getElementById('q');

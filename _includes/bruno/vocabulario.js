@@ -5,7 +5,7 @@ function vocabularioPublico() {
   % a incluye incluyen contar cuantas variaban indicador fueron esos registran tuvieron registro abr abril accesos actual acumulada acumulado acumulados acumulamos acumulando adicionando ago agosto
   agrega agregado agregando agregar ahora al alcanzaron anadiendo ano anos anterior anteriores anual
   aumentaron aumento ayudas bajaron bajo balance bruno buen buenas buenos busca buscar cada calcula cambia
-  cambiaron cambio carga cargada cargado cargaron carretera caso cayeron cayo cero cierre cifra circularon
+  cambiaron cambio carga cargada cargado cargaron carretera caso cayeron cayo cero cierre cifra cifras circularon
   ciudad ciudades colombia colombiana colombianas colombiano colombianos como compara comparacion comparada
   comparado comparalo comparame comparamos comparan comparando comparar compare comparemos comportamiento
   con conocer consulta consultar contando contar conteo contra contrario cop corredor corredores corrido
@@ -29,7 +29,7 @@ function vocabularioPublico() {
   probable puedes puerto puertos que queda quedo quiero quisiera realizaron reciente recorridos recuento
   registra registradas registrado registrados registran registraron registros regreso remanente reportadas
   reportado reportados reportan reportaron reporte reportes reporto representa representan representaron
-  respecto resulta reves revisa rn rndc rumbo ruta rutas saber sabes saca sale salida salidas saliendo
+  respecto resulta reves comparala comparandolo comparandola revisa rn rndc rumbo ruta rutas saber sabes saca sale salida salidas saliendo
   salieron salio se sea sentido sep sept septiembre seria serian si sin sobre solamente solo son su
   subieron subio suma sumamos suman sumando sumaron sus t tabla tambien tampoco tardes tengo terrestre
   tiene tienen toda todas todo todos ton tonelada toneladas tonelaje tons top total totales totalizaron

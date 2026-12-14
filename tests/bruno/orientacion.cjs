@@ -111,6 +111,52 @@ async function pruebas(){
   assert.equal(vista({key:'score',url:'https://externo.invalid/'+d.reports.score.id+'/#urban'},mes.context,d),null);
   assert.equal(vista({key:'score',url:motor.urls('ports')+'#urban'},mes.context,d),null);
   assert.equal(vista({key:'score',url:motor.urls('score')+'#otro'},mes.context,d),null);
+  // Preguntas cortas y contexto. Simular una caída comprueba que no se necesitan tokens.
+  const sinCosto=[];
+  const local=servicio(null,sinCosto);
+  for(const [q,k] of [
+    ['¿Cuál es el último dato del RNDC?','score'],['¿Qué datos tienes del transporte en Colombia?','score'],
+    ['¿Dónde veo el impacto de las horas logísticas?','sicetac-horas'],
+    ['¿Tienen un reporte del costo por kilómetro?','indice-sicetac-vehiculo-km'],
+    ['¿Qué pasa con los fletes?','score'],['¿Cómo sé si en Santa Marta se carga más de lo que se descarga?','balance'],
+    ['¿Es más caro sacar carga de Cali o de Bogotá?','cap'],
+    ['¿Dónde reviso la información de las vías?','perfil-rutas-sicetac']
+  ]){
+    const r=await responder(local,q);
+    assert.equal(r.sources[0]?.key,k,q);assert(!ofrecer(r),q);
+  }
+  for(const q of ['¿Cuál es la ruta más usada por las tractomulas?','Top 3 rutas en vehículos C2','Ruta con más viajes en 3S3']){
+    const r=await responder(local,q);
+    assert.equal(r.kind,'orientacion');assert.equal(r.ranking,undefined);
+    assert.match(r.body,/no separa/);
+  }
+  assert.equal(sinCosto.length,0);
+  assert.equal(motor.ask('Top 3 rutas').ranking.length,3);
+  const ultimo=motor.ask('¿Cuál es el último dato del RNDC?');
+  assert.equal(ultimo.details[0][1],motor.num(d.activity.inter[d.cut][0]));
+  const anterior=motor.seq(d.cut,-1);
+  if(d.activity.inter[anterior]){
+    const cmp=motor.ask('¿Y frente a '+motor.date(anterior)+'?',ultimo.context);
+    assert.equal(cmp.context.p,d.cut);assert.equal(cmp.context.comparison,anterior);
+    assert.equal(motor.ask('¿Y en toneladas?',cmp.context).context.comparison,anterior);
+    const meses=motor.ask('¿Cómo se compara '+motor.date(d.cut)+' con '+motor.date(anterior)+'?');
+    assert.equal(meses.kind,'aclarar');
+    assert.equal(motor.ask('Viajes',meses.context).context.comparison,anterior);
+  }
+  const pct=motor.ask('¿Qué porcentaje de los viajes fueron urbanos en '+motor.date(d.cut)+'?');
+  const pctT=motor.ask('¿Y en toneladas?',pct.context);
+  assert.equal(pctT.context.participacion,true);
+  assert.equal(pctT.context.m,1);
+  assert.equal(pctT.context.p,d.cut);
+  for(const [q,indicador] of [['Viajes en total',2],['Toneladas con urbanos',3],['Pagos con urbanos',4],['Viajes urbanos',2]]){
+    const r=motor.ask(q+' en '+motor.date(d.cut));
+    const filtro=control(r,'sice');
+    assert.deepEqual(filtro.campos,[['product',['*']],['scope',['2']]]);
+    assert.equal(filtro.indicador,indicador);
+  }
+  const proximo=require(raiz+'motor.js')(d,(Number(d.cut.slice(0,4))+1)+'-01-05');
+  assert.equal(proximo.ask('¿Cómo va la carga este año?').kind,'sin_dato');
+  assert.equal(proximo.ask('¿Cuál es el último dato del RNDC?').context.p,d.cut);
   const eventos=[];
   global.window={location:{hostname:'atiemppo.com'},gtag:(...params)=>eventos.push(params)};
   medir('cifra','local');medir('util','decisions');medir('otra_cosa');medir('util','texto libre');
