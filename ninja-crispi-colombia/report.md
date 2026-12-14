@@ -1,8 +1,8 @@
 # Ninja Crispi Colombia — informe de campaña
 
-**Corte de datos: 06/12/2026 19:35:56 Colombia (UTC−5)**. Cobertura pública parcial.
+**Corte de datos: 13/12/2026 19:36:42 Colombia (UTC−5)**. Cobertura pública parcial.
 
-Generación de esta versión: 06/12/2026 19:36:02 Colombia (UTC−5). No equivale a una nueva captura.
+Generación de esta versión: 13/12/2026 19:36:54 Colombia (UTC−5). No equivale a una nueva captura.
 
 Ventana: publicaciones desde el 23/09/2026 00:00 Colombia, más excepciones aprobadas. Instagram y TikTok. Fuente: capturas públicas Apify y enlaces de Equipo Pangea. Cálculos ATIEMPPO.
 
@@ -13,9 +13,9 @@ Ventana: publicaciones desde el 23/09/2026 00:00 Colombia, más excepciones apro
 | Indicador | Valor |
 | --- | --- |
 | Publicaciones únicas | 59 |
-| Reproducciones observadas | 4.996.417 |
-| Interacciones observadas | 97.805 |
-| Likes + comentarios | 78.732 |
+| Reproducciones observadas | 5.445.027 |
+| Interacciones observadas | 99.334 |
+| Likes + comentarios | 79.943 |
 
 ## Evolución observada
 
@@ -96,54 +96,55 @@ Ventana: publicaciones desde el 23/09/2026 00:00 Colombia, más excepciones apro
 | 22/11/2026 19:36:01 Colombia (UTC−5) | Completo | 52 | 3.333.999 | 86.405 | — |
 | 29/11/2026 19:37:42 Colombia (UTC−5) | Completo | 57 | 4.457.982 | 93.757 | — |
 | 06/12/2026 19:35:56 Colombia (UTC−5) | Completo | 59 | 4.996.417 | 97.805 | — |
+| 13/12/2026 19:36:42 Colombia (UTC−5) | Completo | 59 | 5.445.027 | 99.334 | — |
 
 No sumar las filas: son cifras acumuladas. Los cortes parciales incluyen mediciones disponibles y conservan últimos valores conocidos; no prueban cobertura exhaustiva. No se interpolan mediciones.
 
 ### Composición del cambio más reciente
 
-29/11/2026 19:37:42 Colombia (UTC−5) → 06/12/2026 19:35:56 Colombia (UTC−5)
+06/12/2026 19:35:56 Colombia (UTC−5) → 13/12/2026 19:36:42 Colombia (UTC−5)
 
 | Métrica | Cambio total | Posts conocidos | Descubrimientos | Cobertura |
 | --- | --- | --- | --- | --- |
-| Reproducciones | 538.435 | 528.835 | 9.600 | 0 |
-| Interacciones | 4.048 | 3.579 | 469 | 0 |
+| Reproducciones | 448.610 | 448.610 | 0 | 0 |
+| Interacciones | 1.529 | 1.529 | 0 | 0 |
 
 ## Publicaciones y cuentas
 
 | Cuenta | Red | Posts | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- |
-| alejofranco.cocina | instagram | 1 | 8.194 | 319 |
-| arroz\_con\_aguacate | instagram | 2 | 26.471 | 1.377 |
-| caroarredondom | instagram | 1 | 5.776 | 271 |
-| cinnamonlifestyle | instagram | 1 | 10.369 | 190 |
-| cocinasinetiquetas | instagram | 1 | 135.340 | 6.457 |
-| cristinamejiaugc | instagram | 2 | 9.466 | 40 |
-| daisylopezfit | instagram | 1 | 222.065 | 3.630 |
-| danielaestradah | instagram | 1 | 12.114 | 330 |
-| danivelasquez26 | instagram | 1 | 2.919 | 79 |
-| emecaturra | instagram | 2 | 5.381 | 284 |
-| estefaniaboterodice | instagram | 1 | 7.188 | 247 |
-| helena\_\_gladd | instagram | 1 | 10.192 | 311 |
-| jesusdavidblancov | instagram | 1 | 54.118 | 2.747 |
-| jorge.rausch | instagram | 1 | 77.237 | 1.427 |
-| juangarciachef | instagram | 1 | 45.148 | 1.243 |
-| kattdelrio | instagram | 1 | 620 | 23 |
-| lauraacunaayala | instagram | 1 | 1.035.002 | 17.417 |
-| marianaquinteroe | instagram | 4 | 43.287 | 726 |
-| naella.nh | instagram | 1 | 7.213 | 589 |
-| ninjakitchencol | instagram | 11 | 897.549 | 9.962 |
-| rodri.perdomo | instagram | 1 | 69.735 | 1.259 |
+| alejofranco.cocina | instagram | 1 | 8.222 | 320 |
+| arroz\_con\_aguacate | instagram | 2 | 26.973 | 1.384 |
+| caroarredondom | instagram | 1 | 5.795 | 271 |
+| cinnamonlifestyle | instagram | 1 | 10.434 | 191 |
+| cocinasinetiquetas | instagram | 1 | 138.497 | 6.554 |
+| cristinamejiaugc | instagram | 2 | 9.568 | 41 |
+| daisylopezfit | instagram | 1 | 222.536 | 3.641 |
+| danielaestradah | instagram | 1 | 12.213 | 330 |
+| danivelasquez26 | instagram | 1 | 2.989 | 80 |
+| emecaturra | instagram | 2 | 5.541 | 290 |
+| estefaniaboterodice | instagram | 1 | 7.211 | 247 |
+| helenagladd | instagram | 1 | 10.305 | 312 |
+| jesusdavidblancov | instagram | 1 | 54.474 | 2.756 |
+| jorge.rausch | instagram | 1 | 77.608 | 1.435 |
+| juangarciachef | instagram | 1 | 45.380 | 1.249 |
+| kattdelrio | instagram | 1 | 628 | 23 |
+| lauraacunaayala | instagram | 1 | 1.042.927 | 17.585 |
+| marianaquinteroe | instagram | 4 | 43.508 | 728 |
+| naella.nh | instagram | 1 | 7.290 | 588 |
+| ninjakitchencol | instagram | 11 | 904.152 | 9.935 |
+| rodri.perdomo | instagram | 1 | 69.883 | 1.266 |
 | sammyamado22 | instagram | 1 | 3.468 | 64 |
-| santiagocanhas | instagram | 1 | 16.758 | 551 |
+| santiagocanhas | instagram | 1 | 17.141 | 555 |
 | tatanarroyo | instagram | 1 | 370.733 | 20.864 |
-| tubananafit | instagram | 1 | 4.487 | 135 |
-| valucycling | instagram | 1 | 7.319 | 281 |
-| vida.consentido | instagram | 1 | 12.090 | 420 |
-| yotxiriss | instagram | 1 | 7.915 | 282 |
+| tubananafit | instagram | 1 | 4.492 | 135 |
+| valucycling | instagram | 1 | 7.337 | 282 |
+| vida.consentido | instagram | 1 | 12.202 | 424 |
+| yotxiriss | instagram | 1 | 8.773 | 306 |
 | emecaturra | tiktok | 1 | 4.017 | 250 |
-| estefabote | tiktok | 1 | 699 | 23 |
-| ninjakitchencol | tiktok | 12 | 1.850.047 | 24.075 |
-| rodri.perdomo | tiktok | 1 | 33.500 | 1.932 |
+| estefabote | tiktok | 1 | 707 | 23 |
+| ninjakitchencol | tiktok | 12 | 2.276.323 | 25.270 |
+| rodri.perdomo | tiktok | 1 | 33.700 | 1.935 |
 
 ### @lauraacunaayala · instagram
 
@@ -151,9 +152,9 @@ No sumar las filas: son cifras acumuladas. Los cortes parciales incluyen medicio
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 16.913 | 504 | n/d | n/d | n/d | 1.035.002 | 17.417 |
+| 17.079 | 506 | n/d | n/d | n/d | 1.042.927 | 17.585 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @emecaturra · instagram
 
@@ -161,9 +162,9 @@ No sumar las filas: son cifras acumuladas. Los cortes parciales incluyen medicio
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 85 | 15 | n/d | 11 | n/d | 1.748 | 111 |
+| 85 | 15 | n/d | 11 | n/d | 1.765 | 111 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=14/10/2026 16:39:36 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=14/10/2026 16:39:36 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @danielaestradah · instagram
 
@@ -171,9 +172,9 @@ No sumar las filas: son cifras acumuladas. Los cortes parciales incluyen medicio
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 222 | 71 | n/d | 37 | n/d | 12.114 | 330 |
+| 222 | 71 | n/d | 37 | n/d | 12.213 | 330 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=19/10/2026 16:34:00 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=19/10/2026 16:34:00 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @arroz\_con\_aguacate · instagram
 
@@ -181,9 +182,9 @@ No sumar las filas: son cifras acumuladas. Los cortes parciales incluyen medicio
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 859 | 42 | n/d | 79 | n/d | 18.136 | 980 |
+| 865 | 42 | n/d | 79 | n/d | 18.475 | 986 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=20/10/2026 09:11:47 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=20/10/2026 09:11:47 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @juangarciachef · instagram
 
@@ -191,9 +192,9 @@ No sumar las filas: son cifras acumuladas. Los cortes parciales incluyen medicio
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.060 | 16 | n/d | 167 | n/d | 45.148 | 1.243 |
+| 1.066 | 16 | n/d | 167 | n/d | 45.380 | 1.249 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=16/10/2026 16:32:28 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=16/10/2026 16:32:28 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @jorge.rausch · instagram
 
@@ -201,9 +202,9 @@ No sumar las filas: son cifras acumuladas. Los cortes parciales incluyen medicio
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.400 | 27 | n/d | n/d | n/d | 77.237 | 1.427 |
+| 1.407 | 28 | n/d | n/d | n/d | 77.608 | 1.435 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 Excepción aprobada: Publicación de Crispi Pro de Ninja Colombia del 18 de septiembre, aportada directamente por el usuario para incluirla en el dashboard. Se conserva su fecha original; no se crea una segunda publicación.
 
@@ -213,9 +214,9 @@ Excepción aprobada: Publicación de Crispi Pro de Ninja Colombia del 18 de sept
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 140 | 6 | n/d | 44 | n/d | 10.369 | 190 |
+| 140 | 6 | n/d | 45 | n/d | 10.434 | 191 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 Excepción aprobada: Incluida por instrucción del usuario: publicación anticipada por error e incorporada al lanzamiento oficial. Se conserva su fecha original; no se crea una segunda publicación.
 
@@ -225,9 +226,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 352 | 72 | n/d | 127 | n/d | 16.758 | 551 |
+| 354 | 72 | n/d | 129 | n/d | 17.141 | 555 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @emecaturra · instagram
 
@@ -235,9 +236,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 128 | 19 | n/d | 26 | n/d | 3.633 | 173 |
+| 132 | 19 | n/d | 28 | n/d | 3.776 | 179 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @rodri.perdomo · instagram
 
@@ -245,9 +246,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.099 | 7 | n/d | 153 | n/d | 69.735 | 1.259 |
+| 1.105 | 7 | n/d | 154 | n/d | 69.883 | 1.266 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @ninjakitchencol · instagram
 
@@ -255,9 +256,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.257 | 67 | n/d | 130 | n/d | 42.705 | 1.454 |
+| 1.256 | 67 | n/d | 130 | n/d | 42.796 | 1.453 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=27/09/2026 16:33:55 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=27/09/2026 16:33:55 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @arroz\_con\_aguacate · instagram
 
@@ -265,9 +266,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 325 | 23 | n/d | 49 | n/d | 8.335 | 397 |
+| 326 | 23 | n/d | 49 | n/d | 8.498 | 398 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @caroarredondom · instagram
 
@@ -275,9 +276,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 196 | 50 | n/d | 25 | n/d | 5.776 | 271 |
+| 196 | 50 | n/d | 25 | n/d | 5.795 | 271 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @danivelasquez26 · instagram
 
@@ -285,9 +286,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 63 | 12 | n/d | 4 | n/d | 2.919 | 79 |
+| 64 | 12 | n/d | 4 | n/d | 2.989 | 80 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @cristinamejiaugc · instagram
 
@@ -295,9 +296,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| n/d | 14 | n/d | 9 | n/d | 5.350 | 23 |
+| n/d | 15 | n/d | 9 | n/d | 5.431 | 24 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); shares=29/09/2026 16:32:07 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); shares=29/09/2026 16:32:07 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @tubananafit · instagram
 
@@ -305,9 +306,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| n/d | 116 | n/d | 19 | n/d | 4.487 | 135 |
+| n/d | 116 | n/d | 19 | n/d | 4.492 | 135 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @tatanarroyo · instagram
 
@@ -325,9 +326,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 158 | 68 | n/d | 21 | n/d | 7.188 | 247 |
+| 158 | 68 | n/d | 21 | n/d | 7.211 | 247 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=05/10/2026 16:32:24 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=05/10/2026 16:32:24 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @marianaquinteroe · instagram
 
@@ -335,9 +336,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 272 | 33 | n/d | 21 | n/d | 18.309 | 326 |
+| 273 | 33 | n/d | 21 | n/d | 18.435 | 327 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=05/10/2026 16:32:24 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=05/10/2026 16:32:24 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @cocinasinetiquetas · instagram
 
@@ -345,19 +346,19 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 4.854 | 89 | n/d | 1.514 | n/d | 135.340 | 6.457 |
+| 4.951 | 89 | n/d | 1.514 | n/d | 138.497 | 6.554 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=07/10/2026 16:39:32 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=07/10/2026 16:39:32 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
-### @helena\_\_gladd · instagram
+### @helenagladd · instagram
 
 [Publicación original](https://www.instagram.com/p/DduE5U9uqeo/) · Mención / etiqueta. Publicada: 25/09/2026 13:19:14 Colombia (UTC−5).
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 252 | 43 | n/d | 16 | n/d | 10.192 | 311 |
+| 253 | 43 | n/d | 16 | n/d | 10.305 | 312 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=10/10/2026 16:35:14 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=10/10/2026 16:35:14 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @sammyamado22 · instagram
 
@@ -375,9 +376,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.292 | 43 | n/d | 347 | n/d | 228.832 | 1.682 |
+| 1.301 | 44 | n/d | 347 | n/d | 229.929 | 1.692 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=13/10/2026 16:38:07 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=13/10/2026 16:38:07 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @marianaquinteroe · instagram
 
@@ -385,9 +386,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 108 | 4 | n/d | 6 | n/d | 6.496 | 118 |
+| 108 | 4 | n/d | 6 | n/d | 6.522 | 118 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @vida.consentido · instagram
 
@@ -395,9 +396,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 308 | 13 | n/d | 99 | n/d | 12.090 | 420 |
+| 312 | 13 | n/d | 99 | n/d | 12.202 | 424 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=22/10/2026 16:33:24 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=22/10/2026 16:33:24 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @alejofranco.cocina · instagram
 
@@ -405,9 +406,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 257 | 0 | n/d | 62 | n/d | 8.194 | 319 |
+| 258 | 0 | n/d | 62 | n/d | 8.222 | 320 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=29/10/2026 16:32:33 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=29/10/2026 16:32:33 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @cristinamejiaugc · instagram
 
@@ -415,9 +416,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| n/d | 7 | n/d | 10 | n/d | 4.116 | 17 |
+| n/d | 7 | n/d | 10 | n/d | 4.137 | 17 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); shares=31/10/2026 16:33:10 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); shares=31/10/2026 16:33:10 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @valucycling · instagram
 
@@ -425,9 +426,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 254 | 11 | n/d | 16 | n/d | 7.319 | 281 |
+| 255 | 11 | n/d | 16 | n/d | 7.337 | 282 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=01/11/2026 16:33:02 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=01/11/2026 16:33:02 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @marianaquinteroe · instagram
 
@@ -435,9 +436,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 113 | 8 | n/d | 20 | n/d | 10.304 | 141 |
+| 114 | 8 | n/d | 20 | n/d | 10.333 | 142 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=08/11/2026 16:32:59 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=08/11/2026 16:32:59 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @naella.nh · instagram
 
@@ -445,9 +446,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 388 | 169 | n/d | 32 | n/d | 7.213 | 589 |
+| 387 | 169 | n/d | 32 | n/d | 7.290 | 588 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=22/11/2026 19:34:00 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=22/11/2026 19:34:00 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @jesusdavidblancov · instagram
 
@@ -455,9 +456,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.419 | 120 | n/d | 1.208 | n/d | 54.118 | 2.747 |
+| 1.428 | 120 | n/d | 1.208 | n/d | 54.474 | 2.756 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=22/11/2026 19:34:00 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=22/11/2026 19:34:00 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @ninjakitchencol · instagram
 
@@ -465,9 +466,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 500 | 11 | n/d | 60 | n/d | 13.790 | 571 |
+| 500 | 11 | n/d | 60 | n/d | 13.905 | 571 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=22/11/2026 19:34:00 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=22/11/2026 19:34:00 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @marianaquinteroe · instagram
 
@@ -475,9 +476,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 130 | 0 | n/d | 11 | n/d | 8.178 | 141 |
+| 130 | 0 | n/d | 11 | n/d | 8.218 | 141 |
 
-Última observación del post: 06/12/2026 19:30:42 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:42 Colombia (UTC−5); likes=06/12/2026 19:30:42 Colombia (UTC−5); shares=29/11/2026 19:35:00 Colombia (UTC−5); views=06/12/2026 19:30:42 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:31 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:31 Colombia (UTC−5); likes=13/12/2026 19:32:31 Colombia (UTC−5); shares=29/11/2026 19:35:00 Colombia (UTC−5); views=13/12/2026 19:32:31 Colombia (UTC−5).
 
 ### @ninjakitchencol · instagram
 
@@ -485,9 +486,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.388 | 59 | n/d | 328 | n/d | 160.880 | 1.775 |
+| 1.390 | 60 | n/d | 336 | n/d | 161.624 | 1.786 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @kattdelrio · instagram
 
@@ -495,9 +496,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 22 | 1 | n/d | 0 | n/d | 620 | 23 |
+| 22 | 1 | n/d | 0 | n/d | 628 | 23 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @ninjakitchencol · instagram
 
@@ -505,9 +506,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.023 | 16 | n/d | 84 | n/d | 106.044 | 1.123 |
+| 1.023 | 16 | n/d | 84 | n/d | 106.162 | 1.123 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @ninjakitchencol · instagram
 
@@ -515,9 +516,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 273 | 2 | n/d | 18 | n/d | 90.893 | 293 |
+| 274 | 2 | n/d | 20 | n/d | 91.138 | 296 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @daisylopezfit · instagram
 
@@ -525,9 +526,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2.247 | 43 | n/d | 1.340 | n/d | 222.065 | 3.630 |
+| 2.254 | 43 | n/d | 1.344 | n/d | 222.536 | 3.641 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @ninjakitchencol · instagram
 
@@ -535,9 +536,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 526 | 6 | n/d | 77 | n/d | 11.963 | 609 |
+| 527 | 6 | n/d | 78 | n/d | 12.128 | 611 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @ninjakitchencol · instagram
 
@@ -545,9 +546,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 793 | 22 | n/d | 181 | n/d | 12.722 | 996 |
+| 798 | 22 | n/d | 185 | n/d | 13.131 | 1.005 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @ninjakitchencol · instagram
 
@@ -555,9 +556,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 527 | 18 | n/d | 68 | n/d | 123.561 | 613 |
+| 528 | 19 | n/d | 74 | n/d | 124.449 | 621 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @ninjakitchencol · instagram
 
@@ -565,9 +566,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 396 | 6 | n/d | 25 | n/d | 98.026 | 427 |
+| 388 | 6 | n/d | 25 | n/d | 98.335 | 419 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @yotxiriss · instagram
 
@@ -575,9 +576,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 256 | 9 | n/d | 17 | n/d | 7.915 | 282 |
+| 278 | 9 | n/d | 19 | n/d | 8.773 | 306 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @ninjakitchencol · instagram
 
@@ -585,9 +586,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 382 | 6 | n/d | 31 | n/d | 8.133 | 419 |
+| 304 | 10 | n/d | 44 | n/d | 10.555 | 358 |
 
-Última observación del post: 06/12/2026 19:32:23 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:32:23 Colombia (UTC−5); likes=06/12/2026 19:32:23 Colombia (UTC−5); shares=06/12/2026 19:32:23 Colombia (UTC−5); views=06/12/2026 19:32:23 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:33:37 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:33:37 Colombia (UTC−5); likes=13/12/2026 19:33:37 Colombia (UTC−5); shares=13/12/2026 19:33:37 Colombia (UTC−5); views=13/12/2026 19:33:37 Colombia (UTC−5).
 
 ### @rodri.perdomo · tiktok
 
@@ -595,9 +596,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.432 | 10 | 386 | 104 | 0 | 33.500 | 1.932 |
+| 1.433 | 10 | 388 | 104 | 0 | 33.700 | 1.935 |
 
-Última observación del post: 06/12/2026 19:30:30 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:30 Colombia (UTC−5); likes=06/12/2026 19:30:30 Colombia (UTC−5); reposts=06/12/2026 19:30:30 Colombia (UTC−5); saves=06/12/2026 19:30:30 Colombia (UTC−5); shares=06/12/2026 19:30:30 Colombia (UTC−5); views=06/12/2026 19:30:30 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:12 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:12 Colombia (UTC−5); likes=13/12/2026 19:32:12 Colombia (UTC−5); reposts=13/12/2026 19:32:12 Colombia (UTC−5); saves=13/12/2026 19:32:12 Colombia (UTC−5); shares=13/12/2026 19:32:12 Colombia (UTC−5); views=13/12/2026 19:32:12 Colombia (UTC−5).
 
 ### @ninjakitchencol · tiktok
 
@@ -605,9 +606,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2.033 | 35 | 263 | 234 | 0 | 92.100 | 2.565 |
+| 2.036 | 35 | 263 | 234 | 0 | 92.200 | 2.568 |
 
-Última observación del post: 06/12/2026 19:30:30 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:30 Colombia (UTC−5); likes=06/12/2026 19:30:30 Colombia (UTC−5); reposts=06/12/2026 19:30:30 Colombia (UTC−5); saves=06/12/2026 19:30:30 Colombia (UTC−5); shares=06/12/2026 19:30:30 Colombia (UTC−5); views=06/12/2026 19:30:30 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:12 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:12 Colombia (UTC−5); likes=13/12/2026 19:32:12 Colombia (UTC−5); reposts=13/12/2026 19:32:12 Colombia (UTC−5); saves=13/12/2026 19:32:12 Colombia (UTC−5); shares=13/12/2026 19:32:12 Colombia (UTC−5); views=13/12/2026 19:32:12 Colombia (UTC−5).
 
 ### @estefabote · tiktok
 
@@ -615,9 +616,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 22 | 0 | 1 | 0 | 0 | 699 | 23 |
+| 22 | 0 | 1 | 0 | 0 | 707 | 23 |
 
-Última observación del post: 06/12/2026 19:30:30 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:30:30 Colombia (UTC−5); likes=06/12/2026 19:30:30 Colombia (UTC−5); reposts=06/12/2026 19:30:30 Colombia (UTC−5); saves=06/12/2026 19:30:30 Colombia (UTC−5); shares=06/12/2026 19:30:30 Colombia (UTC−5); views=06/12/2026 19:30:30 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:32:12 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:32:12 Colombia (UTC−5); likes=13/12/2026 19:32:12 Colombia (UTC−5); reposts=13/12/2026 19:32:12 Colombia (UTC−5); saves=13/12/2026 19:32:12 Colombia (UTC−5); shares=13/12/2026 19:32:12 Colombia (UTC−5); views=13/12/2026 19:32:12 Colombia (UTC−5).
 
 ### @emecaturra · tiktok
 
@@ -635,9 +636,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.780 | 14 | 524 | 209 | 0 | 67.000 | 2.527 |
+| 1.783 | 14 | 524 | 209 | 0 | 67.200 | 2.530 |
 
-Última observación del post: 06/12/2026 19:35:56 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:35:56 Colombia (UTC−5); likes=06/12/2026 19:35:56 Colombia (UTC−5); reposts=06/12/2026 19:35:56 Colombia (UTC−5); saves=06/12/2026 19:35:56 Colombia (UTC−5); shares=06/12/2026 19:35:56 Colombia (UTC−5); views=06/12/2026 19:35:56 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:36:42 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:36:42 Colombia (UTC−5); likes=13/12/2026 19:36:42 Colombia (UTC−5); reposts=13/12/2026 19:36:42 Colombia (UTC−5); saves=13/12/2026 19:36:42 Colombia (UTC−5); shares=13/12/2026 19:36:42 Colombia (UTC−5); views=13/12/2026 19:36:42 Colombia (UTC−5).
 
 ### @ninjakitchencol · tiktok
 
@@ -645,9 +646,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.015 | 7 | 154 | 97 | 0 | 62.900 | 1.273 |
+| 1.016 | 7 | 154 | 97 | 0 | 62.900 | 1.274 |
 
-Última observación del post: 06/12/2026 19:35:56 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:35:56 Colombia (UTC−5); likes=06/12/2026 19:35:56 Colombia (UTC−5); reposts=06/12/2026 19:35:56 Colombia (UTC−5); saves=06/12/2026 19:35:56 Colombia (UTC−5); shares=06/12/2026 19:35:56 Colombia (UTC−5); views=06/12/2026 19:35:56 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:36:42 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:36:42 Colombia (UTC−5); likes=13/12/2026 19:36:42 Colombia (UTC−5); reposts=13/12/2026 19:36:42 Colombia (UTC−5); saves=13/12/2026 19:36:42 Colombia (UTC−5); shares=13/12/2026 19:36:42 Colombia (UTC−5); views=13/12/2026 19:36:42 Colombia (UTC−5).
 
 ### @ninjakitchencol · tiktok
 
@@ -655,9 +656,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 109 | 2 | 9 | 10 | 0 | 2.780 | 130 |
+| 109 | 2 | 9 | 11 | 0 | 2.823 | 131 |
 
-Última observación del post: 06/12/2026 19:35:56 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:35:56 Colombia (UTC−5); likes=06/12/2026 19:35:56 Colombia (UTC−5); reposts=06/12/2026 19:35:56 Colombia (UTC−5); saves=06/12/2026 19:35:56 Colombia (UTC−5); shares=06/12/2026 19:35:56 Colombia (UTC−5); views=06/12/2026 19:35:56 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:36:42 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:36:42 Colombia (UTC−5); likes=13/12/2026 19:36:42 Colombia (UTC−5); reposts=13/12/2026 19:36:42 Colombia (UTC−5); saves=13/12/2026 19:36:42 Colombia (UTC−5); shares=13/12/2026 19:36:42 Colombia (UTC−5); views=13/12/2026 19:36:42 Colombia (UTC−5).
 
 ### @ninjakitchencol · tiktok
 
@@ -665,9 +666,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 3.885 | 41 | 559 | 688 | 0 | 158.200 | 5.173 |
+| 3.971 | 42 | 573 | 701 | 0 | 161.000 | 5.287 |
 
-Última observación del post: 06/12/2026 19:35:56 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:35:56 Colombia (UTC−5); likes=06/12/2026 19:35:56 Colombia (UTC−5); reposts=06/12/2026 19:35:56 Colombia (UTC−5); saves=06/12/2026 19:35:56 Colombia (UTC−5); shares=06/12/2026 19:35:56 Colombia (UTC−5); views=06/12/2026 19:35:56 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:36:42 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:36:42 Colombia (UTC−5); likes=13/12/2026 19:36:42 Colombia (UTC−5); reposts=13/12/2026 19:36:42 Colombia (UTC−5); saves=13/12/2026 19:36:42 Colombia (UTC−5); shares=13/12/2026 19:36:42 Colombia (UTC−5); views=13/12/2026 19:36:42 Colombia (UTC−5).
 
 ### @ninjakitchencol · tiktok
 
@@ -677,7 +678,7 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 | --- | --- | --- | --- | --- | --- | --- |
 | 901 | 9 | 240 | 57 | 0 | 23.900 | 1.207 |
 
-Última observación del post: 06/12/2026 19:35:56 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:35:56 Colombia (UTC−5); likes=06/12/2026 19:35:56 Colombia (UTC−5); reposts=06/12/2026 19:35:56 Colombia (UTC−5); saves=06/12/2026 19:35:56 Colombia (UTC−5); shares=06/12/2026 19:35:56 Colombia (UTC−5); views=06/12/2026 19:35:56 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:36:42 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:36:42 Colombia (UTC−5); likes=13/12/2026 19:36:42 Colombia (UTC−5); reposts=13/12/2026 19:36:42 Colombia (UTC−5); saves=13/12/2026 19:36:42 Colombia (UTC−5); shares=13/12/2026 19:36:42 Colombia (UTC−5); views=13/12/2026 19:36:42 Colombia (UTC−5).
 
 ### @ninjakitchencol · tiktok
 
@@ -685,9 +686,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.904 | 8 | 654 | 153 | 0 | 49.500 | 2.719 |
+| 1.910 | 9 | 660 | 155 | 0 | 49.800 | 2.734 |
 
-Última observación del post: 06/12/2026 19:35:56 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:35:56 Colombia (UTC−5); likes=06/12/2026 19:35:56 Colombia (UTC−5); reposts=06/12/2026 19:35:56 Colombia (UTC−5); saves=06/12/2026 19:35:56 Colombia (UTC−5); shares=06/12/2026 19:35:56 Colombia (UTC−5); views=06/12/2026 19:35:56 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:36:42 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:36:42 Colombia (UTC−5); likes=13/12/2026 19:36:42 Colombia (UTC−5); reposts=13/12/2026 19:36:42 Colombia (UTC−5); saves=13/12/2026 19:36:42 Colombia (UTC−5); shares=13/12/2026 19:36:42 Colombia (UTC−5); views=13/12/2026 19:36:42 Colombia (UTC−5).
 
 ### @ninjakitchencol · tiktok
 
@@ -695,9 +696,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 413 | 2 | 233 | 143 | 0 | 12.000 | 791 |
+| 443 | 5 | 256 | 155 | 0 | 13.600 | 859 |
 
-Última observación del post: 06/12/2026 19:35:56 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:35:56 Colombia (UTC−5); likes=06/12/2026 19:35:56 Colombia (UTC−5); reposts=06/12/2026 19:35:56 Colombia (UTC−5); saves=06/12/2026 19:35:56 Colombia (UTC−5); shares=06/12/2026 19:35:56 Colombia (UTC−5); views=06/12/2026 19:35:56 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:36:42 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:36:42 Colombia (UTC−5); likes=13/12/2026 19:36:42 Colombia (UTC−5); reposts=13/12/2026 19:36:42 Colombia (UTC−5); saves=13/12/2026 19:36:42 Colombia (UTC−5); shares=13/12/2026 19:36:42 Colombia (UTC−5); views=13/12/2026 19:36:42 Colombia (UTC−5).
 
 ### @ninjakitchencol · tiktok
 
@@ -705,9 +706,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.193 | 6 | 228 | 65 | 0 | 353.700 | 1.492 |
+| 1.195 | 6 | 227 | 66 | 0 | 353.900 | 1.494 |
 
-Última observación del post: 06/12/2026 19:35:56 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:35:56 Colombia (UTC−5); likes=06/12/2026 19:35:56 Colombia (UTC−5); reposts=06/12/2026 19:35:56 Colombia (UTC−5); saves=06/12/2026 19:35:56 Colombia (UTC−5); shares=06/12/2026 19:35:56 Colombia (UTC−5); views=06/12/2026 19:35:56 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:36:42 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:36:42 Colombia (UTC−5); likes=13/12/2026 19:36:42 Colombia (UTC−5); reposts=13/12/2026 19:36:42 Colombia (UTC−5); saves=13/12/2026 19:36:42 Colombia (UTC−5); shares=13/12/2026 19:36:42 Colombia (UTC−5); views=13/12/2026 19:36:42 Colombia (UTC−5).
 
 ### @ninjakitchencol · tiktok
 
@@ -715,9 +716,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 3.969 | 35 | 561 | 526 | 0 | 823.600 | 5.091 |
+| 4.037 | 52 | 570 | 538 | 0 | 840.200 | 5.197 |
 
-Última observación del post: 06/12/2026 19:35:56 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:35:56 Colombia (UTC−5); likes=06/12/2026 19:35:56 Colombia (UTC−5); reposts=06/12/2026 19:35:56 Colombia (UTC−5); saves=06/12/2026 19:35:56 Colombia (UTC−5); shares=06/12/2026 19:35:56 Colombia (UTC−5); views=06/12/2026 19:35:56 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:36:42 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:36:42 Colombia (UTC−5); likes=13/12/2026 19:36:42 Colombia (UTC−5); reposts=13/12/2026 19:36:42 Colombia (UTC−5); saves=13/12/2026 19:36:42 Colombia (UTC−5); shares=13/12/2026 19:36:42 Colombia (UTC−5); views=13/12/2026 19:36:42 Colombia (UTC−5).
 
 ### @ninjakitchencol · tiktok
 
@@ -725,9 +726,9 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 843 | 4 | 151 | 59 | 0 | 202.900 | 1.057 |
+| 845 | 4 | 151 | 60 | 0 | 203.100 | 1.060 |
 
-Última observación del post: 06/12/2026 19:35:56 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:35:56 Colombia (UTC−5); likes=06/12/2026 19:35:56 Colombia (UTC−5); reposts=06/12/2026 19:35:56 Colombia (UTC−5); saves=06/12/2026 19:35:56 Colombia (UTC−5); shares=06/12/2026 19:35:56 Colombia (UTC−5); views=06/12/2026 19:35:56 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:36:42 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:36:42 Colombia (UTC−5); likes=13/12/2026 19:36:42 Colombia (UTC−5); reposts=13/12/2026 19:36:42 Colombia (UTC−5); saves=13/12/2026 19:36:42 Colombia (UTC−5); shares=13/12/2026 19:36:42 Colombia (UTC−5); views=13/12/2026 19:36:42 Colombia (UTC−5).
 
 ### @ninjakitchencol · tiktok
 
@@ -735,18 +736,18 @@ Excepción aprobada: Incluida por instrucción del usuario: publicación anticip
 
 | Likes | Comentarios | Guardados | Compartidos | Reposts separados | Reproducciones | Interacciones |
 | --- | --- | --- | --- | --- | --- | --- |
-| 43 | 2 | 4 | 1 | 0 | 1.467 | 50 |
+| 743 | 5 | 120 | 61 | 0 | 405.700 | 929 |
 
-Última observación del post: 06/12/2026 19:35:56 Colombia (UTC−5). Fechas por métrica: comments=06/12/2026 19:35:56 Colombia (UTC−5); likes=06/12/2026 19:35:56 Colombia (UTC−5); reposts=06/12/2026 19:35:56 Colombia (UTC−5); saves=06/12/2026 19:35:56 Colombia (UTC−5); shares=06/12/2026 19:35:56 Colombia (UTC−5); views=06/12/2026 19:35:56 Colombia (UTC−5).
+Última observación del post: 13/12/2026 19:36:42 Colombia (UTC−5). Fechas por métrica: comments=13/12/2026 19:36:42 Colombia (UTC−5); likes=13/12/2026 19:36:42 Colombia (UTC−5); reposts=13/12/2026 19:36:42 Colombia (UTC−5); saves=13/12/2026 19:36:42 Colombia (UTC−5); shares=13/12/2026 19:36:42 Colombia (UTC−5); views=13/12/2026 19:36:42 Colombia (UTC−5).
 
 ## Conversación de la audiencia
 
-1152 textos únicos: 1130 de audiencia y 22 respuestas identificadas de marca/creador. Clasificación: crispi-rules-v3.1.
+1165 textos únicos: 1143 de audiencia y 22 respuestas identificadas de marca/creador. Clasificación: crispi-rules-v3.1.
 
 | Señal | Comentarios |
 | --- | --- |
-| Tono positivo | 630 |
-| Señales comerciales | 149 |
+| Tono positivo | 631 |
+| Señales comerciales | 153 |
 | Deseo sin objeto explícito | 60 |
 | Contexto para revisar | 63 |
 
@@ -756,8 +757,8 @@ Tono y tema se pueden solapar: estas señales no se suman. Deseo, precio y dispo
 
 | Tono | Comentarios |
 | --- | --- |
-| Positiva | 630 |
-| Sin polaridad clara | 497 |
+| Positiva | 631 |
+| Sin polaridad clara | 509 |
 | Negativa / alerta | 2 |
 | Mixta / por revisar | 1 |
 
@@ -765,11 +766,11 @@ Tono y tema se pueden solapar: estas señales no se suman. Deseo, precio y dispo
 
 | Tema | Comentarios |
 | --- | --- |
-| Reacción positiva | 505 |
-| Sin intención explícita | 345 |
-| Intención / deseo de compra | 89 |
+| Reacción positiva | 506 |
+| Sin intención explícita | 353 |
+| Intención / deseo de compra | 90 |
 | Deseo sin objeto explícito | 60 |
-| Precio | 48 |
+| Precio | 51 |
 | Elogio del producto | 39 |
 | Disponibilidad | 12 |
 | Recetas y compatibilidad | 12 |
@@ -781,11 +782,11 @@ Tono y tema se pueden solapar: estas señales no se suman. Deseo, precio y dispo
 
 | Acción para el equipo | Comentarios |
 | --- | --- |
-| Reconocer la reacción positiva | 544 |
-| Leer el contexto antes de responder | 345 |
-| Orientar compra y disponibilidad oficial | 101 |
+| Reconocer la reacción positiva | 545 |
+| Leer el contexto antes de responder | 353 |
+| Orientar compra y disponibilidad oficial | 102 |
 | Aclarar si se refiere al producto o a la receta | 60 |
-| Responder precio y enlace oficial | 48 |
+| Responder precio y enlace oficial | 51 |
 | Proponer respuesta o contenido de uso | 30 |
 | Revisar con servicio al cliente | 2 |
 
@@ -936,4 +937,4 @@ Sin polaridad clara · Referente: Sin referente explícito
 - Separar reacciones positivas, deseo, dudas, soporte y señales de compra; no inferir ventas.
 - La respuesta puede explicar qué repetir, responder o verificar, indicando límites de cobertura.
 
-SHA-256 del snapshot fuente: `358317c83339269df71749113da521fe1df515f00841902b1fe545f5afda8fcf`. Los archivos de esta publicación comparten corte e identidad.
+SHA-256 del snapshot fuente: `7fa8670eec8a65a795794237e53e846bcd8a3d5b592d8d418e974fc0527d14e1`. Los archivos de esta publicación comparten corte e identidad.
