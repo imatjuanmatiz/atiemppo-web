@@ -1,0 +1,18 @@
+<script>
+  // Los correos de formación ya enviados enlazan al formulario. Abrirlos en la
+  // presentación y conservar el ancla para los botones de la propia página.
+  (function () {
+    if (location.hash !== '#pedir-ficha') return;
+    var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (nav && (nav.type === 'reload' || nav.type === 'back_forward')) return;
+
+    var params = new URLSearchParams(location.search);
+    var content = params.get('utm_content');
+    if (params.get('utm_source') !== 'atiemppo' ||
+        params.get('utm_medium') !== 'email' ||
+        params.get('utm_campaign') !== 'formacion_ia_2027' ||
+        (content !== 'encuesta_{{ include.grupo }}' && content !== 'prueba_encuesta_{{ include.grupo }}')) return;
+
+    history.replaceState(history.state, '', location.pathname + location.search);
+  })();
+</script>

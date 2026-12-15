@@ -4,7 +4,7 @@
 {% assign ruta_directivos = false %}{% if page.lang == 'es' and page.experience == 'personal' %}{% assign ruta_directivos = true %}{% endif %}<!DOCTYPE html>
 <html lang="{{ page.lang }}">
 <head>
-{% include analytics.html %}
+{% if ruta_directivos %}{% include entrada-formacion-2027.html grupo="directivos" %}{% endif %}{% include analytics.html %}
 {% include experience-head.html %}{% if page.subtitle %}<style>.experience-subtitle{margin:16px 0 0;max-width:36ch;color:var(--atiemppo-muted);font-size:1.125rem;line-height:1.45}.experience-opening .hero-copy>.experience-subtitle+.experience-lead{margin-top:12px}</style>{% endif %}{% if ruta_directivos %}
 <link rel="stylesheet" href="/assets/css/home-2027.css?v=20261209"/>
 <link rel="stylesheet" href="/assets/css/ruta-directivos.css?v=20261212"/>
