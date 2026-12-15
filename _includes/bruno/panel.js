@@ -42,8 +42,9 @@ function montarBruno({host,datos,motor,plantilla,estilos,alCerrar,alResponder,co
     link.href=url;link.target='_blank';link.rel='noopener noreferrer';
     const plan=vistaDeReporte(destino,state,datos);
     if(plan){
-      link.append(el('span','filtros-listos','Ver con filtros'),arrow());
-      link.setAttribute('aria-label',name+' · Ver con filtros');link.setAttribute('aria-haspopup','dialog');
+      const accion=plan.enlace||'Ver con filtros';
+      link.append(el('span','filtros-listos',accion),arrow());
+      link.setAttribute('aria-label',name+' · '+accion);link.setAttribute('aria-haspopup','dialog');
     }else link.append(arrow(true));
     link.addEventListener('click',e=>{
       if(plan&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0&&
@@ -66,7 +67,7 @@ function montarBruno({host,datos,motor,plantilla,estilos,alCerrar,alResponder,co
       ['¿Y si el diésel sube $2.000 por galón?','¿Qué pasa si el diésel sube $2.000 por galón?'],
       pagados?[`¿Dónde veo los ${motor.num(pagados)} viajes con pago?`]:['¿En qué reporte encuentro los puertos?']
     ] :picks?[["¿Qué muestra este reporte?"],...picks.slice(0,2).map(x=>[x,x]),['¿Qué otros reportes hay?','¿Qué reportes hay?']]:[['¿Qué muestra este reporte?','¿Qué muestra este reporte?'],['Ver otros reportes','¿Qué reportes hay?']];
-    if(!motor.soloCatalogo && lastReport!=='score' && pagados){
+    if(!motor.soloCatalogo && !['score','access','perfil-rutas-sicetac','top'].includes(lastReport) && pagados){
       const pregunta=`¿Dónde veo los ${motor.num(pagados)} viajes con pago?`;
       if(quick.length===4)quick.splice(2,1,[pregunta]);
       else quick.splice(quick.length-1,0,[pregunta]);
@@ -112,7 +113,12 @@ function montarBruno({host,datos,motor,plantilla,estilos,alCerrar,alResponder,co
     if(result.note)turn.append(el('p','note',result.note));
     const sources=el('div','sources');
     const steps=result.recorrido||[];
-    if(steps.length&&['observado','calculado','indice','simulacion','estimado','orientacion'].includes(result.kind)){
+    if(result.localView&&result.details?.length&&steps.length===1&&['access','perfil-rutas-sicetac'].includes(steps[0].key)){
+      // Los pasos ya acompañan al dato. Mantener el enlace antes de una lista larga.
+      const quick=el('div','sources quick');
+      quick.append(anchor(steps[0]));
+      turn.insertBefore(quick,turn.querySelector('dl'));
+    }else if(steps.length&&['observado','calculado','indice','simulacion','estimado','orientacion'].includes(result.kind)){
       const details=el('details','where');
       details.open=!!result.showProof||result.kind==='orientacion';
       const summary=el('summary','',result.kind==='orientacion'?(steps.length===1?'Abrir el reporte y ver filtros':'Reportes y filtros'):steps.length===1?'Dónde ver el dato':'Cómo comprobar la cifra');

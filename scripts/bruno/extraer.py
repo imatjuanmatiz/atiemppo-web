@@ -21,7 +21,8 @@ from zoneinfo import ZoneInfo
 
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 CORTOS = [m[:3] for m in MESES]
-CLAVES = {"score", "sice", "balance", "top", "ports", "access", "acpm", "cap", "diesel"}
+PERFIL = "perfil-rutas-sicetac"
+CLAVES = {PERFIL, "score", "sice", "balance", "top", "ports", "access", "acpm", "cap", "diesel"}
 CONFIG = Path(__file__).with_name("fuentes.json")
 FECHA_LOCAL = ZoneInfo("America/Bogota")
 
@@ -186,6 +187,8 @@ def catalogo(raiz, hoy):
             "id": slug, "name": entrada["title"], "topic": entrada["theme"], "help": ayuda,
             "keywords": regla["terminos"], "updated": actualizada,
         })
+        if clave in {"access", "top", PERFIL}:
+            informes[clave]["description"] = entrada["description"]
     exigir({r["id"] for r in informes.values()} == set(fuentes),
            "Se retiró un reporte del catálogo. Revisar sus enlaces y datos antes de publicar")
     exigir(set(paginas) == CLAVES, "Falta un reporte con cifras")
@@ -355,17 +358,152 @@ def combustible(app):
     return observados
 
 
-def accesos(app):
-    tabla = {}
-    for r in app["monthly"]:
-        p = mes(r["mes"])
-        flujo = r["tipo_flujo_bogota"].removesuffix("_bogota")
-        guardar(tabla.setdefault(p, {}), flujo,
-                [validar_numero(r["viajes"], entero=True), round(validar_numero(r["toneladas"]), 3)])
-    exigir(tabla and all(set(v) == {"entrada", "salida", "paso_probable"} for v in tabla.values()),
-           "Faltan flujos de Bogotá")
-    return dict(sorted(tabla.items()))
+BLOQUES = {
+    "salida_bogota": ("salida", "Bogotá → destinos"),
+    "entrada_bogota": ("entrada", "Orígenes → Bogotá"),
+    "paso_probable_bogota": ("bizagra", "Bizagras"),
+}
+METRICAS = ("viajes", "toneladas")
 
+
+def texto_corto(s, n):
+    exigir(isinstance(s, str) and s.strip() and not re.search(r"[<\x00-\x1f]", s),
+           "Etiqueta pública inválida")
+    return s if len(s) <= n else s[:n - 1] + "…"
+
+
+def cuadrar(a, b, metrica):
+    # Las toneladas tienen tres decimales. Solo se admite ruido de coma flotante.
+    exigir(math.isclose(a, b, rel_tol=0, abs_tol=0 if metrica == "viajes" else 0.00001),
+           f"No cuadra el agregado de {metrica} en Accesos")
+
+
+def zoom(filas, anio, control):
+    """Mismo agrupamiento, orden estable y precisión que paretoRows y renderPareto."""
+    grupos = {}
+    for r in filas:
+        clave = (r["mercancia"], r["naturaleza_carga"])
+        cantidades = grupos.setdefault(clave, dict.fromkeys(METRICAS, 0))
+        for m in METRICAS:
+            cantidades[m] += validar_numero(r[f"{m}_{anio}"], entero=m == "viajes")
+    exigir(grupos, "Filtro vacío del Zoom")
+    resultado = {"leaders": {}}
+    for m in METRICAS:
+        ranking = sorted(grupos.items(), key=lambda x: -x[1][m])
+        # El resumen suma todas las filas agrupadas, incluidas las sin etiqueta.
+        total = 0
+        for _, valores in ranking:
+            total += valores[m]
+        cuadrar(total, validar_numero(control[f"{m}_{anio}"], entero=m == "viajes"), m)
+        resultado[m] = math.floor(total + 0.5)
+        resultado["leaders"][m] = [
+            [texto_corto(nombre, 120 if i == 0 else 82), texto_corto(tipo or "Sin naturaleza", 70),
+             math.floor(valores[m] + 0.5)]
+            for i, ((nombre, tipo), valores) in enumerate(ranking[:3]) if nombre and valores[m] > 0
+        ]
+    return resultado
+
+
+def accesos(pagina):
+    app = datos_html(pagina, "DATA")
+    # El período lo fija la tarjeta visible, no el último mes de otra publicación.
+    tarjetas = re.findall(r'kpiCard\("Viajes (20\d\d)",\s*fmtTrips\(k\.viajes_\1\),\s*'
+                          r'"ventana Ene-([A-Za-z]{3}) comparable"\)', pagina)
+    exigir(len(tarjetas) == 1, "Ventana comparable de Accesos ausente o ambigua")
+    anio, final = tarjetas[0]
+    corte = periodo(final + " " + anio)
+    previo = str(int(anio) - 1)
+    exigir(f"Total ${{metric.label}} {anio}" in pagina and "Zoom al tipo de carga" in pagina
+           and f"Ene-{final} {anio} vs Ene-{final} {previo}" in pagina
+           and f'fmtTon(k.toneladas_{anio})' in pagina
+           and '<option value="__all__">Todos los corredores</option>' in pagina,
+           "El Zoom y las tarjetas tienen ediciones distintas")
+    # Estos selectores se generan en el navegador, fuera del árbol de anclas estáticas.
+    for campo, label in (("paretoBlock", "Bloque"), ("paretoCorr", "Corredor"), ("paretoMetric", "Métrica")):
+        exigir(pagina.count(f'<label>{label}</label><select id="{campo}">') == 1,
+               f"Cambió el control {campo} del Zoom")
+    for m in METRICAS:
+        exigir(f'<option value="{m}">{m.title()}</option>' in pagina
+               and f'current:"{m}_{anio}"' in pagina, "Cambió la métrica del Zoom")
+
+    # La serie mensual sirve exclusivamente para conciliar. No se ofrece al público
+    # como resultado mensual porque la página no dibuja esos valores.
+    serie, bloques, filas = {}, {}, {}
+    for r in app["monthly"]:
+        guardar(serie, (r["tipo_flujo_bogota"], mes(r["mes"])), r)
+    periodos = {p for y in (previo, anio) for p in meses(y + "01", y + corte[4:])}
+    exigir(set(serie) == {(b, p) for b in BLOQUES for p in periodos},
+           "Meses o sentidos incompatibles en Accesos")
+    for r in app["blocks"]:
+        guardar(bloques, r["tipo_flujo_bogota"], r)
+    exigir(bloques.keys() == BLOQUES.keys(), "Bloques de Accesos incompletos")
+    for r in app["merchandise"]:
+        b, c = r["tipo_flujo_bogota"], r["corredor"]
+        exigir(b in bloques and c != "__all__" and c == texto_corto(c, 90), "Corredor inválido")
+        guardar(filas.setdefault(b, {}).setdefault(c, {}), (r["mercancia"], r["naturaleza_carga"]), r)
+
+    kpi, vistas = app["kpis"], {}
+    for b, (prefijo, etiqueta) in BLOQUES.items():
+        exigir(f'<option value="{b}">{etiqueta}</option>' in pagina, "Cambió un bloque del Zoom")
+        controles = {}
+        for r in app[prefijo + "Corridors"]:
+            guardar(controles, r["corredor"], r)
+        exigir(controles.keys() == filas[b].keys(), "Corredores del Zoom incompletos")
+        for y in (previo, anio):
+            for m in METRICAS:
+                campo = f"{m}_{y}"
+                total = validar_numero(bloques[b][campo], entero=m == "viajes")
+                cuadrar(math.fsum(validar_numero(serie[b, p][m], entero=m == "viajes")
+                                   for p in periodos if p.startswith(y)), total, m)
+                for c, filas_c in filas[b].items():
+                    cuadrar(math.fsum(validar_numero(r[campo], entero=m == "viajes") for r in filas_c.values()),
+                            validar_numero(controles[c][campo], entero=m == "viajes"), m)
+                cuadrar(math.fsum(r[campo] for r in controles.values()), total, m)
+        cuadrar(validar_numero(kpi[f"{prefijo}_ton_{anio}"]), bloques[b][f"toneladas_{anio}"], "toneladas")
+        corredores = {"__all__": zoom((r for r in app["merchandise"] if r["tipo_flujo_bogota"] == b),
+                                      anio, bloques[b])}
+        for c in sorted(controles):
+            corredores[c] = zoom(filas[b][c].values(), anio, controles[c])
+        vistas[b] = {"label": etiqueta, "corridors": corredores}
+    for m in METRICAS:
+        campo = f"{m}_{anio}"
+        cuadrar(math.fsum(r[campo] for r in bloques.values()), validar_numero(kpi[campo], entero=m == "viajes"), m)
+    return {"cut": corte, "trips": int(kpi[f"viajes_{anio}"]),
+            "millions": math.floor(kpi[f"toneladas_{anio}"] / 100_000 + 0.5) / 10, "blocks": vistas}
+
+
+def perfil(pagina, actualizado):
+    """Primeras variantes visibles por departamento. La identidad es el ID SICE."""
+    app = datos_html(pagina, "APP")
+    corte = fecha(app["cutDate"])
+    generado = fecha(app["generatedAt"].split(" ")[0])
+    exigir(corte <= generado <= actualizado and f"con corte del {corte}." in pagina,
+           "Fecha del perfil SICETAC incompatible")
+    exigir('for="depSelect">Departamento origen' in pagina
+           and 'for="routeTypeSelect">Rutas extremas' in pagina
+           and '<option value="topLargas">Más largas</option>' in pagina
+           and "topLargas:'km_total'" in pagina, "Cambió la vista de distancias SICETAC")
+    departamentos, ids = {}, set()
+    for r in app["departamentos"]:
+        dep = texto_corto(r["dep_origen"], 80)
+        exigir(dep == r["dep_origen"] and dep.isupper(), "Departamento inválido")
+        guardar(departamentos, dep, validar_numero(r["rutas"], entero=True, positivo=True))
+    grupos = {"all": [], **{dep: [] for dep in departamentos}}
+    for r in app["rutas"]:
+        ident, dep = r["id_sice"], r["dep_origen"]
+        exigir(re.fullmatch(r"\d{1,10}", ident) and ident not in ids and dep in departamentos,
+               "Identificador u origen de ruta SICETAC inválido")
+        ids.add(ident)
+        fila = [ident, texto_corto(r["nombre"], 180), validar_numero(r["km_total"], positivo=True)]
+        grupos[dep].append(fila)
+        grupos["all"].append(fila)
+    exigir(len(departamentos) == app["summary"]["departamentos"] and departamentos, "Faltan departamentos")
+    departamentos["all"] = validar_numero(app["summary"]["rutas"], entero=True, positivo=True)
+    origenes = {}
+    for dep, lista in grupos.items():
+        exigir(len(lista) == departamentos[dep], "Recuento de rutas SICETAC incompatible")
+        origenes[dep] = {"count": len(lista), "longest": sorted(lista, key=lambda x: -x[2])[:3]}
+    return {"cut": corte, "origins": origenes}
 
 def codigo(valor):
     valor = str(valor)
@@ -507,6 +645,22 @@ def simulador(datos, codigos):
     return diesel
 
 
+def verificar_edicion(ficha, corte, pagina):
+    """Coteja el corte estadístico contra la ficha cuando esta lo declara."""
+    limite = mes_fecha(corte) if "-" in corte else mes(corte)
+    exigir(limite <= mes_fecha(ficha["updated"]), "Corte posterior a la ficha del reporte")
+    declarado = re.search(r"\bcorte estadístico (20\d{4}|[a-z]+ de 20\d\d)\b",
+                          ficha["description"].lower())
+    if declarado:
+        valor = declarado[1]
+        if not valor.isdigit():
+            nombre, anio = valor.split(" de ")
+            valor = anio + f"{MESES.index(nombre) + 1:02}"
+        exigir(mes(valor) == limite, "El corte del catálogo y el de la vista no coinciden")
+    ficha["dataCut"] = corte
+    ficha["sha256"] = hashlib.sha256(pagina.encode()).hexdigest()
+
+
 def extraer(raiz, hoy):
     informes, paginas = catalogo(raiz, hoy)
     score = "reportes/" + informes["score"]["id"] + "/"
@@ -516,7 +670,10 @@ def extraer(raiz, hoy):
     base, sice = indice_nacional(ficha["sice"])
     capital = capitales(datos_html(paginas["cap"], "APP"), base)
     acpm = combustible(datos_html(paginas["acpm"], "APP"))
-    flujos = accesos(datos_html(paginas["access"], "DATA"))
+    flujos = accesos(paginas["access"])
+    rutas = perfil(paginas[PERFIL], informes[PERFIL]["updated"])
+    for clave, hasta in (("access", flujos["cut"]), ("top", corte), (PERFIL, rutas["cut"])):
+        verificar_edicion(informes[clave], hasta, paginas[clave])
     mapa = JSON.decode(leer(raiz, "reportes/" + informes["balance"]["id"] + "/data.json"))
     exigir(mapa == datos_html(paginas["balance"], "DATA"), "El mapa y el JSON municipal no coinciden")
     pueblos, codigos, cargas = municipios(mapa)
@@ -524,14 +681,14 @@ def extraer(raiz, hoy):
     puertos_od = puertos(datos_html(paginas["ports"], "APP"), corte, codigos, top)
     escenario = datos_html(paginas["diesel"], "reportData", etiqueta=True)
     diesel = simulador(escenario, codigos)
-    cortes = [corte, max(sice), max(acpm), max(flujos), max(cargas), mes_fecha(escenario["cut"]),
+    cortes = [corte, max(sice), max(acpm), flujos["cut"], mes_fecha(rutas["cut"]), max(cargas), mes_fecha(escenario["cut"]),
               max(max(serie) for serie in capital.values())]
     exigir(max(cortes) <= mes_fecha(hoy), "Un corte excede la fecha de generación")
     return {
-        "built": hoy, "cut": corte, "base": base,
+        "schema": 2, "built": hoy, "cut": corte, "base": base,
         "fuelDate": fecha(escenario["cut"]), "fuelBase": validar_numero(escenario["price"], positivo=True),
         "reports": informes, "activity": actividad, "sice": sice, "acpm": acpm, "cap": capital,
-        "access": flujos, "top": top, "ports": puertos_od, "diesel": diesel,
+        "access": flujos, "profile": rutas, "top": top, "ports": puertos_od, "diesel": diesel,
         "towns": pueblos, "loads": cargas,
     }
 
@@ -573,7 +730,8 @@ def main():
         "sha256": huella, "fecha": datos["built"], "informes": len(datos["reports"]),
         "informes_con_cifras": len(CLAVES), "rndc": datos["cut"], "indice": max(datos["sice"]),
         "base_indice": datos["base"], "acpm": max(datos["acpm"]), "cargue_3S3": max(datos["loads"]),
-        "capitales": max(max(s) for s in datos["cap"].values()), "accesos": max(datos["access"]),
+        "capitales": max(max(s) for s in datos["cap"].values()), "accesos": datos["access"]["cut"],
+        "perfil_sicetac": datos["profile"]["cut"],
         "escenario_diesel": datos["fuelDate"],
     }, ensure_ascii=False))
 

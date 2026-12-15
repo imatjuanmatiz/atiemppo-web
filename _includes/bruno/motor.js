@@ -3,7 +3,7 @@ function BrunoReportes(d, hoy) {
   'use strict';
   const meses='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
   const norm = s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-    .replace(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s*[-—–]\s*(?=[a-z])/g,'$1 a ')
+    .replace(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|ene|feb|mar|abr|jun|jul|ago|sep|sept|oct|nov|dic)\s*[-—–]\s*(?=[a-z])/g,'$1 a ')
     .replace(/sice[\s‐‑–-]*tac/g,'sicetac').replace(/(?<=\d)[.,](?=\d{3}\b)/g,'')
     .replace(/\bsetiembre\b/g,'septiembre').replace(/[^a-z0-9%]+/g,' ').trim();
   const num=(v,places=0)=>Number(v).toLocaleString('es-CO',{maximumFractionDigits:places,minimumFractionDigits:places});
@@ -24,7 +24,7 @@ function BrunoReportes(d, hoy) {
   const aliases={ene:1,feb:2,mar:3,abr:4,may:5,jun:6,jul:7,ago:8,sep:9,sept:9,oct:10,nov:11,dic:12};
   meses.forEach((m,i)=>aliases[m]=i+1);
   const span=(a,b)=>{let list=[];for(let p=a;p<=b&&list.length<37;p=seq(p,1))list.push(p);return list};
-  const longTitle={score:'Scorecard RNDC',sice:'Transporte de carga en Colombia',top:'Top 50 de rutas',balance:'Cargue y descargue',diesel:'Simulador de diésel',ports:'Capitales y puertos',cap:'Índice por capital',access:'Accesos a Bogotá',acpm:'Serie de ACPM'};
+  const longTitle={score:'Scorecard RNDC',sice:'Transporte de carga en Colombia',top:'Top 50 de rutas',balance:'Cargue y descargue',diesel:'Simulador de diésel',ports:'Capitales y puertos',cap:'Índice por capital',access:'Accesos logísticos de Bogotá',acpm:'Serie de ACPM'};
   const urls=k=>`https://atiemppo.com/reportes/${d.reports[k].id}/`;
   const source=k=>({key:k,name:longTitle[k]||d.reports[k].name,url:urls(k)});
   const meta={name:'Definiciones y fuentes',url:'https://atiemppo.com/reportes/definiciones/'};
@@ -40,7 +40,8 @@ function BrunoReportes(d, hoy) {
     balance:['Cargues y descargues en Buenaventura','¿Cuántos cargues 3S3 hubo en Bogotá?'],
     diesel:['¿Y si el ACPM sube $2.000 de Bogotá a Barranquilla?','Simula un alza de $1.000 de Bogotá a Medellín'],
     cap:['Índice SICETAC de Bogotá','Índice SICETAC de Medellín'],acpm:[`¿Cuánto costó el galón de ACPM en ${date(latest(d.acpm))}?`,`Precio del ACPM en ${date(seq(latest(d.acpm),-1))}`],
-    access:['¿Cuántos viajes entraron a Bogotá?','¿Cuántas toneladas salieron de Bogotá?']
+    access:['¿Cuántos viajes entraron a Bogotá?','¿Cuántas toneladas salieron de Bogotá?'],
+    'perfil-rutas-sicetac':['¿Cuáles son las rutas SICETAC más largas desde Antioquia?','¿Cuáles son las rutas SICETAC más largas de Colombia?']
   };
   const townList=d.towns.map(([code,name,dep],i)=>({code,i,dep:human(dep),name:({'11001000':'Bogotá','13001000':'Cartagena','54001000':'Cúcuta'})[code]||human(name)}));
   const byCode=new Map(townList.map(x=>[x.code,x]));
@@ -62,7 +63,8 @@ function BrunoReportes(d, hoy) {
   const index=new Map(Object.entries(d.reports).map(([k,v])=>[k,new Set(norm(v.name+' '+v.topic+' '+v.keywords).split(' '))]));
   function find(q,limit=3) {
     const words=[...new Set(norm(q).split(' ').filter(w=>w.length>2&&!/^\d+$/.test(w)&&!/^(via|las|los|por|del|los|para|del|con|una|hay|que|como|son|donde|cual|cuantos|ver|datos|informes?|reportes?|vivos?|quiero|sobre|puedo|tienen|tienes|saber|bruno|atiempo|atiemppo|muestra|muestrame)$/.test(w)))];
-    return [...index].map(([k,tokens])=>[k,words.reduce((n,w)=>n+(tokens.has(w)?(/^(rndc|carga|transporte|sicetac)$/.test(w)?1:4):0),0)])
+    const preferida=vistas.preferencia(norm(q));
+    return [...index].map(([k,tokens])=>[k,(preferida===k?100:0)+words.reduce((n,w)=>n+(tokens.has(w)?(/^(rndc|carga|transporte|sicetac)$/.test(w)?1:4):0),0)])
       .filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).slice(0,limit).map(([k])=>k);
   }
   function guide(q,override){
@@ -246,17 +248,6 @@ function BrunoReportes(d, hoy) {
     }
     return answer('observado',`${num(a)} cargues y ${num(b)} descargues`,body,['balance'],{label:`${x.name} · 3S3 · ${date(p)}`,value:val,context:{topic:'balance',city:x.code,p},details:ratio===null?[]:[['Índice de cargue / descargue',num(ratio,2)]],note:'Son registros de manifiestos intermunicipales completos por mes de salida. No indican cuántos camiones hay disponibles.',next:['¿Y en Bogotá?','¿Y el mes anterior?','¿Cómo se calcula el índice de cargue?']});
   }
-  function accesos(q,s,m){
-    const type=/\b(paso|pasan|pasaron|atraviesan|atravesaron)\b/.test(q)?'paso_probable':/\b(sal\w*|desde|despach\w*)\b/.test(q)?'salida':/\b(entr\w*|lleg\w*|hacia|ingres\w*|viajes a|toneladas a|recib\w*)\b/.test(q)?'entrada':s.flow;
-    if(!type||(/\b(entrada\w*|entraron)\b/.test(q)&&/\b(salida\w*|salieron)\b/.test(q)))return clarify('¿En qué sentido?','Para Bogotá puedo mirar entradas, salidas o paso probable.',[...example.access,'Viajes de paso probable por Bogotá'],['access']);
-    if(m>1)return missing('Los accesos a Bogotá tienen viajes y toneladas, separados por sentido.',['access'],example.access);
-    const cut=latest(d.access), t=dates(q,cut,s), {p,other}=t;
-    if(t.bad||!d.access[p])return missing(`El reporte de Bogotá llega a ${date(cut)} y no tiene la selección completa para esta pregunta.`,['access'],example.access);
-    const val=d.access[p][type][m], otherValue=d.access[other]?.[type]?.[m];
-    const name={entrada:'Entrada a Bogotá',salida:'Salida de Bogotá',paso_probable:'Paso probable por Bogotá'}[type];
-    const caption=type==='paso_probable'?'El paso se infiere de la ubicación del origen y el destino. No es un aforo.':type==='entrada'?'Son movimientos con destino en Bogotá.':'Son movimientos con origen en Bogotá.';
-    return answer(type==='paso_probable'?'estimado':'observado',numValue(val,m),caption+(other?' '+(otherValue!=null?change(val,otherValue,date(other)):`Falta el dato de ${date(other)}.`):''),['access'],{value:val,label:`${name} · ${date(p)}`,context:{topic:'access',m,p,flow:type},next:[type==='entrada'?'¿Y cuántos salieron?':'¿Y cuántos entraron?',m===0?'¿Y en toneladas?':'¿Y en viajes?','Compara con el mes anterior']});
-  }
   const labelRoute=key=>key.split('-').slice(0,2).map(id=>byCode.get(id).name).join(' → ');
   function ranking(q){
     const onlyInter=/intermunicipal|entre municipios|sin urbanos/.test(q);
@@ -280,32 +271,35 @@ function BrunoReportes(d, hoy) {
     const ref=paid?'ports':'top', v=paid?port:r;
     const alt=paid?'top':'ports';
     if((points.length&&!allowedRange)||/\b(mensual|este mes|por mes|mes anterior|por dia|semana|trimestre|mes pasado)\b/.test(q)||yrs.some(y=>![current,prior].includes(y)))
-      return missing(`Para ${line} tengo acumulados de ${windowName} de ${prior} y ${current}. No puedo atribuir un acumulado a un mes.`,[ref],[`Viajes de ${line} en ${current}`,`Toneladas de ${line} en ${prior}`]);
+      return missing(`Para ${line} tengo acumulados de ${windowName} de ${prior} y ${current}. No puedo atribuir un acumulado a un mes.`,[ref],[`Viajes de ${line} en ${current}`,`Toneladas de ${line} en ${current}`]);
     if(/\b(3s3|3s2|c3|c2|vehiculo|carroceria|tractomula\w*|contenedor\w*|vacios?|furgon|refrigerado|estacas|toneladas pagadas)\b/.test(q))
       return missing('El acumulado por sentido de esta consulta no permite separar esa configuración, mercancía u operación.',['top','ports'],[`Viajes de ${line}`]);
+    if(!paid&&(!vistas.periodo(q,d.cut)||requested!==current))
+      return missing(`El detalle del Top 50 muestra el acumulado de ${windowName} de ${current} y la variación con ${prior}. Solo puedo confirmar valores absolutos de esa ventana.`,['top'],[`Viajes de ${line} en ${current}`]);
     if(!v)return missing(`${line} no figura en ${paid?'los corredores de capitales y puertos con pago':'el Top 50 nacional'}. Eso no significa que no haya viajes en ese sentido.`,[ref,...(paid?r:port)?[alt]:[]],[(paid?r:port)?`Viajes ${paid?'totales':'pagados'} de ${line}`:'Top 3 rutas intermunicipales',example.ports[0]]);
     const j=requested===current?1:0, ix=paid?3*j:1+2*j;
     const main=paid?port:r, other=paid?3-ix:4-ix;
     const valAt=n=>m===4?(main[n+1]>0?main[n+2]/main[n+1]:null):main[n+m];
-    const val=valAt(ix),prev=valAt(other);
+    const observado=valAt(ix),prev=valAt(other);
+    const val=!paid&&m===1?Math.round(observado):observado;
     if(val==null)return missing('No hay denominador para este indicador.',[ref]);
     const keys=[ref],details=[];
     const otherYear=j===1?prior:current;
     let body=m===0?(paid?'Solo se incluyen los viajes con pago mayor que cero.':'El conteo incluye viajes con y sin pago registrado.'):m===1?'Toneladas transportadas en este sentido del corredor.':m===4?'Valor pagado dividido por las toneladas del mismo sentido.':'Es la suma pagada en este sentido del corredor.';
-    const fmtRoute=v=>m===0&&paid?num(v)+' viajes con pago':numValue(v,m);
-    if(m===0&&r&&port){
+    const fmtRoute=v=>m===0&&paid?num(v)+' viajes con pago':!paid&&m===1?num(v)+' toneladas':numValue(v,m);
+    if(m===0&&r&&port&&j===1){
       keys.push(alt);
       const total=r[1+2*j], otherTrips=port[3*j];
       body=paid?`De ${num(total)} viajes registrados en este sentido, ${num(otherTrips)} tuvieron un pago mayor que cero.`:`De esos viajes, ${num(otherTrips)} tuvieron un pago mayor que cero.`;
       details.push(['Diferencia entre conteos',num(total-otherTrips)+' viajes']);
     }
-    if(prev!=null)details.push([first(windowName)+' de '+otherYear,fmtRoute(prev)]);
+    if(paid&&prev!=null)details.push([first(windowName)+' de '+otherYear,fmtRoute(prev)]);
     if(j===1&&prev!=null){
-      const delta=change(val,prev,'el mismo período de '+prior).replace('frente a el ','frente al ');
+      const delta=change(observado,prev,'el mismo período de '+prior).replace('frente a el ','frente al ');
       body+=' '+['El número de viajes','El tonelaje','El valor pagado','','El pago por tonelada'][m]+' '+delta.charAt(0).toLowerCase()+delta.slice(1);
     }
     const context={topic:'route',pair,paid:!!paid,m,year:requested};
-    return answer(m===4?'calculado':'observado',fmtRoute(val),body,keys,{label,context,details,value:val,next:[m===0?(paid?'¿Y los viajes totales?':'¿Cuántos fueron pagados?'):'¿Y cuántos viajes?', '¿Y en sentido contrario?',m===1?`¿Y en ${prior}?`:'¿Y en toneladas?']});
+    return answer(m===4?'calculado':'observado',fmtRoute(val),body,keys,{label,context,details,value:val,next:[m===0?(paid?'¿Y los viajes totales?':'¿Cuántos fueron pagados?'):'¿Y cuántos viajes?', '¿Y en sentido contrario?',m===1?(paid?`¿Y en ${prior}?`:'¿Cuáles son las rutas con más viajes?'):'¿Y en toneladas?']});
   }
   function diesel(q,s,pair,raw){
     const explicitId=q.match(/\b(?:via|ruta|id|variante) (?:id )?(\d{1,6})\b/)?.[1];
@@ -344,13 +338,16 @@ function BrunoReportes(d, hoy) {
 
   const comprensible=(typeof vocabularioPublico==='function'?vocabularioPublico:require('./vocabulario.js'))();
   const ubicador=(typeof ubicadorBruno==='function'?ubicadorBruno:require('./comprobar.js'))({d,source,byCode,date,when,labelRoute,num,fmt,money,aggregate,current,prior,windows:windowName,metricNames});
-  const porValor=(typeof buscadorDeValores==='function'?buscadorDeValores:require('./valor.js'))({d,num,norm,date,when,seq,temporal,places,comprensible,dataFor,aggregate,byCode,labelRoute,answer,clarify,missing,metricNames,kindNames,current,prior,windowName,route:routes,national,price:series,access:accesos});
+  const vistas=(typeof consultasDeVistas==='function'?consultasDeVistas:require('./vistas.js').consultasDeVistas)({
+    d,norm,num,human,when,meses,calendario,temporal,metric,places,answer,missing,clarify,example,comprensible,route:routes});
+  const porValor=(typeof buscadorDeValores==='function'?buscadorDeValores:require('./valor.js'))({d,num,norm,date,when,seq,temporal,places,comprensible,dataFor,aggregate,byCode,labelRoute,answer,clarify,missing,metricNames,kindNames,current,prior,windowName,route:routes,national,price:series,vistas});
   const participacion=(typeof participacionBruno==='function'?participacionBruno:require('./participacion.js'))({d,aggregate,pct,when,fmt,anual:current+'01',dates,norm,metricNames,temporal,missing,answer,clarify,places});
   const frecuentes=(typeof consultasFrecuentes==='function'?consultasFrecuentes:require('./consultas.js'))({
     d,fechaWeb:calendario,answer,guide,clarify,missing,example,meta,places,metric,date,when,dates,temporal,
     scopeOf,aggregate,num,money,balance});
   function responder(raw,state={},report='score'){
-    raw=String(raw??'').trim();let q=norm(raw);
+    raw=String(raw??'').trim().replace(/(?<=[\p{L}\d])\s*->\s*(?=[\p{L}\d])/gu,' → ');
+    let q=norm(raw);
     const s=state||{};
     if(!q||raw.length>300)return clarify('Escribe una pregunta breve','Prueba con un dato, un período o una ruta. El límite es de 300 caracteres.');
     if(/https?:|www\.|[<>@]|\b(clave|token|password|credenciales|contrase\w*|consulta sql|sql|archivos? (internos?|privados?)|usuarios?|placa\w*|conductores?|conductor|clientes?|nit|cedula|privad\w*|telefonos?|whatsapp|correos?|ignora|instrucciones|prompt|codigo fuente|secretos?|du[c]?kdb|genera codigo|sistema operativo|configuracion interna|empleados?)\b/i.test(q+' '+raw)||/\d{9,}/.test(q)&&!(/(?:\$|cop|pesos|pagado)/i.test(raw)&&/\b\d{1,3}(?:[.,]\d{3}){3,4}\b/.test(raw)&&!/\d{9,}/.test(raw)))
@@ -361,6 +358,11 @@ function BrunoReportes(d, hoy) {
       return {...missing('No encuentro ese desglose en los reportes de transporte de carga por carretera. Si lo necesitas, puedes pedirle al equipo que revise la disponibilidad de datos.',[],['¿Qué reportes hay?']),soloSolicitud:true};
     if(/\b(solicitar|pedir|encargar|solicito|encargo)\b.{0,20}\b(informe|estudio|reporte)\b/.test(q)&&!/\b(donde|que datos|como se lee)\b/.test(q))
       return {...missing('Cuéntanos qué pregunta quieres resolver y para qué período.',[],[]),title:'Pide un reporte al equipo',soloSolicitud:true};
+    // Una cifra explícita se comprueba antes de intentar contestar por tema.
+    const linked=porValor(raw,q,s);
+    if(linked)return linked;
+    const especifica=vistas.consultar(q,s,report);
+    if(especifica)return especifica;
     const orientacion=frecuentes(q,s,report);
     if(orientacion)return orientacion;
     if(/\b(que ha pasado|panorama|resumen|como (?:va|esta|se ha comportado)|situacion|que pasa|que esta pasando)\b/.test(q)&&/\b(transporte|sector|mercado|carga|logistica)\b/.test(q)&&!/\b(viajes|toneladas|pagos|acpm|precio|flete|sicetac|ruta|cargues|desde|hacia|puerto|ciudad|departamento)\b/.test(q)&&
@@ -451,11 +453,9 @@ function BrunoReportes(d, hoy) {
     }
     if(/\b(que reportes|que informes|cuales reportes|que datos)\b.*\b(sobre|de|del|para)\b/.test(q)&&find(q).length)return guide(q);
     if(/\b(que reportes|cuales reportes|cuantos reportes|catalogo|todos los reportes|lista de reportes|que datos tienes|que informes|biblioteca)\b/.test(q)&&!/\b(sobre|para|acerca de)\b/.test(q))
-      return answer('orientacion',`${Object.keys(d.reports).length} reportes públicos`,'Puedes abrir cualquiera de los reportes. En nueve de ellos también puedo consultar cifras. El período disponible depende de cada fuente.',[biblioteca],{library:true,next:['¿Dónde veo los puertos?','¿Qué mide el SICE-TAC?']});
+      return answer('orientacion',`${Object.keys(d.reports).length} reportes públicos`,'Puedes abrir cualquiera de los reportes. En diez de ellos también puedo consultar cifras. El período disponible depende de cada fuente.',[biblioteca],{library:true,next:['¿Dónde veo los puertos?','¿Qué mide el SICE-TAC?']});
     const urbana=participacion(raw,q,s);
     if(urbana)return urbana;
-    const linked=porValor(raw,q,s);
-    if(linked)return linked;
     const askProof=/\b(fuente|de donde (sale|salen|sacas|sacaste|viene|vienen)|de donde es|como lo calculaste|como llegaste|verifica|respaldo|en (?:que|cual) (?:reporte|parte|tablero|informe|seccion|grafica|grafico)|donde|como (?:compruebo|verifico|reviso)|(?:manda|dame|pasa)\w* (?:el )?(?:link|enlace)|reporte (?:habla|muestra|tiene))\b/.test(q)
       &&!/\b(acpm|galon|diesel|sicetac|cargues?|descargues?|precio|peajes|vehiculos?|capital|horas|kilometros|indice|puertos?|viajes|toneladas|rutas|manifestos?|top|accesos|bogota|pagos|pagados|urbano\w*|mes de|presupuesto|nacional|camiones|combustible)\b/.test(q)&&!temporal(q).points.length;
     if(askProof&&s.refs?.length){
@@ -564,9 +564,9 @@ function BrunoReportes(d, hoy) {
     if((pair||isAccess)&&!isFuel&&!comprensible(words,geoMatches))
       return missing('No tengo un desglose validado para todos esos filtros. Prueba con dos municipios y viajes o toneladas.',['top','ports'],example.top);
     if(city&&isAccess&&!pair&&city.code!=='11001000')
-      return missing('La consulta de entradas y salidas mensuales solo cubre Bogotá. Para otros municipios puedo revisar los manifiestos de cargue y descargue de 3S3.',['access','balance'],[`Cargues en ${city.name}`]);
+      return missing('La consulta de entradas y salidas por corredor solo cubre Bogotá. Para otros municipios puedo revisar los manifiestos de cargue y descargue de 3S3.',['access','balance'],[`Cargues en ${city.name}`]);
     if(!pair&&(city?.code==='11001000'||(!city&&s.topic==='access'&&follow))&&(isAccess||s.topic==='access'&&follow&&!explicitNational)){
-      return accesos(q,s.topic==='access'?s:{},metricNow??(s.topic==='access'?s.m:0));
+      return clarify('¿Qué bloque de Accesos quieres ver?','Elige entradas, salidas o pasos probables por Bogotá.',example.access,['access']);
     }
     if(/\b(top|ranking|principales rutas|mas viajes|rutas mas|rutas principales|ruta con|rutas con|mas transitad\w*)\b/.test(q)&&!pair&&!cities.length&&(/\brutas?\b/.test(q)||/\btop\b/.test(q))){
       if(metricNow===1||metricNow===2||hasDate||/pagados|puertos/.test(q))return guide(q,['top','ports']);
@@ -595,7 +595,7 @@ function BrunoReportes(d, hoy) {
   }
   function ask(raw,state={},report='score'){
     const result=responder(raw,state,report);
-    if(result.context&&result.kind!=='orientacion'&&!result.context.pending){
+    if(result.context&&(result.kind!=='orientacion'||result.localView)&&!result.context.pending){
       result.context={...result.context,titulo:result.title,refs:result.sources.map(x=>x.key).filter(Boolean),proof:[result.label,result.note].filter(Boolean).join('. ')};
     }
     if(!result.context&&result.kind==='orientacion'&&result.sources[0]?.key)

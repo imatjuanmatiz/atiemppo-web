@@ -1,6 +1,6 @@
 /* Búsqueda inversa de coincidencias observadas. No deduce un reporte a partir
    de la magnitud ni presenta valores cercanos como idénticos. */
-function buscadorDeValores({d,num,norm,date,when,seq,temporal,places,comprensible,dataFor,aggregate,byCode,labelRoute,answer,clarify,missing,metricNames,kindNames,current,prior,windowName,top,route,national,price,access}) {
+function buscadorDeValores({d,num,norm,date,when,seq,temporal,places,comprensible,dataFor,aggregate,byCode,labelRoute,answer,clarify,missing,metricNames,kindNames,current,prior,windowName,route,national,price,vistas}) {
   let tabla;
   function indexar(){
     const index=new Map();
@@ -22,9 +22,10 @@ function buscadorDeValores({d,num,norm,date,when,seq,temporal,places,comprensibl
       }
     }
     for(const [pair,rec] of Object.entries(d.top)){
-      for(const [j,year] of [[1,prior],[3,current]])for(const m of [0,1]){
+      for(const m of [0,1]){
+        const j=3,year=current;
         const query=`${metricNames[m]} de ${labelRoute(pair)} en ${year}`;
-        add(rec[j+m],m, 'top',query,()=>route(String(year),{},pair,m),'total',{year,m,pair});
+        add(Math.round(rec[j+m]),0, 'top',query,()=>route(String(year),{},pair,m),'total',{year,m,pair});
       }
     }
     for(const [pair,rec] of Object.entries(d.ports)){
@@ -37,12 +38,7 @@ function buscadorDeValores({d,num,norm,date,when,seq,temporal,places,comprensibl
     }
     for(const [p,v] of Object.entries(d.acpm))add(v,0,'acpm','Precio del ACPM en '+date(p),()=>price(date(p),{},'price'),'acpm',{p});
     for(const [p,v] of Object.entries(d.sice))add(v,2,'sice','Índice nacional de '+date(p),()=>price(date(p),{},'index'),'indice',{p});
-    for(const [p,rows] of Object.entries(d.access)){
-      for(const [flow,row] of Object.entries(rows))for(const m of [0,1]){
-        const tag={entrada:'entraron a Bogotá',salida:'salieron de Bogotá',paso_probable:'de paso probable por Bogotá'}[flow];
-        add(row[m],m,'access',metricNames[m]+' '+tag+' en '+date(p),()=>access(date(p),{flow},m),'access',{m,p,flow});
-      }
-    }
+    vistas.indexar(add);
     return index;
   }
   const locator=/\b(donde|en cual|(?:en )?(?:que|cual) (?:reporte|tablero|informe|grafico|parte)|fuente|(?:comprob|comprueb)\w*|verific\w*|encontrar|aparece\w*|buscar|ubicar|busco|me (?:dijeron|dicen|pasaron)|de que reporte|encontre|segun que|respalda\w*|que (?:reporte|informe) (?:habla|tiene|explica|muestra))\b/;
@@ -60,10 +56,11 @@ function buscadorDeValores({d,num,norm,date,when,seq,temporal,places,comprensibl
     if(/^\d{8}$/.test(val)&&byCode.has(val))return null;
     if(/^\d{6}$/.test(val)&&/^(?:20\d{2})(0[1-9]|1[0-2])$/.test(val))return null;
     const n=Number(val.replace(/[.,](?=\d{3}(?:[.,]|$))/g,'').replace(',','.'));
-    const q2=norm(raw.replace(val,' ')), {points,yrs}=temporal(q2),geos=places(q2.split(' '));
-    const palabras=q2.split(' ');
+    const q2=norm(raw.replace(val,' ')), {points,yrs}=temporal(q2);
+    const filtro=vistas.filtroDeCifra(q2);
+    const palabras=filtro.limpio.split(' '), geos=places(palabras);
     const enlaces=/^(?:encontrar|encontramos|encuentras?|encuentro|encontre|vi|mira|mirar|miro|consultar|consulto|dice|verlo|muestran|muestren|muestra|reporta|tiene|habla|hablan|aparecen?|sale|salen|donde|sacaste|sacaron|obtienes?|obtengo|explica|listan|ubic[ao]r?|ubico|busco|hallar|registraron|anotaron|valor|dato|cifra|cantidad|precio|pesos|positivo|combustible|acpm|galon|diesel|indice|sicetac|puntos?|aclarame|tableros?|informes?|publicacion|publicado|publicados|fuentes?|proviene|provienen|vienen|aparecio|mencionan?|respalda|ese|esa|este|esta|estan|esos|esas|enlace|link|incluidos|me|dijeron|dicen|pasaron|salio|(?:comprob|comprueb)\w*|verific\w*|confirm\w*|comprobarlo|evidencia|texto|numeros?|sale|puedo|encontraria|registra|revis\w*|calcularon|reporte|tienen|ve|ven|vemos|veo|serie)$/;
-    if(!comprensible(palabras.map(x=>enlaces.test(x)?'de':x),geos)||/\b(?:por viaje|promedio|sin pago|sin valor|valor cero|manifiestos?|crecimiento|tarifa|proyeccion|pronostico)\b/.test(q2))
+    if(!comprensible(palabras.map((x,i)=>enlaces.test(x)||/^(logisticos|ventana|comparable|acumuladas|destinos|zoom|tipo|tarjeta|salen)$/.test(x)||x==='50'&&palabras[i-1]==='top'?'de':x),geos)||/\b(?:por viaje|promedio|sin pago|sin valor|valor cero|manifiestos?|crecimiento|tarifa|proyeccion|pronostico)\b/.test(q2))
       return missing('No puedo verificar la cifra con todos esos filtros. Prueba con el número, la unidad y el mes o los dos municipios.',[],[`¿Dónde se ven los ${num(d.activity.inter[d.cut][0])} viajes?`]);
     const exactPay=/\b(pagados|con pago|con valor positivo|pagadas|con valor pagado)\b/.test(q2);
     const cities=geos.map(t=>new Set(t.options.map(c=>c.code)));
@@ -71,7 +68,10 @@ function buscadorDeValores({d,num,norm,date,when,seq,temporal,places,comprensibl
     const sortedYear=yrs.at(-1);
     if(!tabla)tabla=indexar();
     const rows=(tabla.get(n)||[]).filter(r=>{
-      if(unit!==null&&r.m!==unit||exactPay&&r.key!=='ports')return false;
+      if(unit!==null&&r.m!==unit||exactPay&&!['ports','access'].includes(r.key))return false;
+      if(r.key==='access'&&!vistas.coincide(r,q2))return false;
+      if(filtro.key&&r.key!==filtro.key)return false;
+      if(r.key==='top'&&!vistas.periodo(q2,d.cut))return false;
       if(/\b(sicetac|indice|puntos)\b/.test(q2)&&r.scope!=='indice')return false;
       if(/\b(diesel|combustible|acpm|galon)\b/.test(q2)&&r.key!=='acpm')return false;
       if(/\b(intermunicipales?|entre municipios)\b/.test(q2)&&r.scope!=='inter')return false;

@@ -6,7 +6,7 @@ function orientacionBruno(motor,datos,post=fetch) {
   const memoria=new Map();
   const activo=k=>typeof k==='string' && Object.hasOwn(etiquetas,k) && Object.hasOwn(datos.reports,k);
   function decidir(q,r) {
-    if(motor.soloCatalogo || r.soloSolicitud || r.library || r.verifiedValue || r.showProof ||
+    if(motor.soloCatalogo || r.localView || r.soloSolicitud || r.library || r.verifiedValue || r.showProof ||
        r.choices || !['aclarar','orientacion','sin_dato'].includes(r.kind))return '';
     if(r.sources[0]?.key&&datos.reports[r.sources[0].key]?.soloFicha)return '';
     const t=preparar(q.replace(/\b(cruza|cruzan|cruzo|cruce|cruzamos|cruzando)\b/gi,'cruzar')

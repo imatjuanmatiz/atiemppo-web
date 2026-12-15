@@ -43,6 +43,7 @@ jobs:
           python3 -IB scripts/bruno/extraer.py --root . --out "$RUNNER_TEMP/datos.json"
           node tests/bruno/edicion.cjs "$RUNNER_TEMP/datos.json"
           node tests/bruno/orientacion.cjs "$RUNNER_TEMP/datos.json"
+          node tests/bruno/vistas.cjs "$RUNNER_TEMP/datos.json"
       - name: Publicar exclusivamente el JSON en su rama de datos
         env:
           GH_TOKEN: ${{ github.token }}

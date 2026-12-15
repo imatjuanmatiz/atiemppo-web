@@ -9,9 +9,10 @@ function ubicadorBruno({d,source,byCode,date,when,labelRoute,num,fmt,money,aggre
       if(k==='top'&&s.pair&&d.top[s.pair]){
         const [o,z]=s.pair.split('-'),r=d.top[s.pair];
         const y=s.year||current;
+        if(y!==current)return fila(k);
         const i=y===current?3:1;
         const v=s.m===1?r[i+1]:r[i];
-        return fila(k,`Escribe «${ciudad(o)}», selecciona el puesto ${r[0]} hacia ${ciudad(z)} y revisa ${y}. En ese sentido figuran ${fmt(v,s.m===1?1:0)} ${s.m===1?'toneladas':'viajes en total'}.`);
+        return fila(k,`Busca «${s.pair}» y selecciona la fila ${r[0]}, ${ciudad(o)} → ${ciudad(z)}. En ${windows} de ${y} figuran ${num(v)} ${s.m===1?'toneladas':'viajes en total'}.`);
       }
       if(k==='ports'&&s.pair&&d.ports[s.pair]){
         const rev=s.pair.split('-').reverse().join('-'),r=d.ports[s.pair],v=d.ports[rev];
@@ -40,10 +41,17 @@ function ubicadorBruno({d,source,byCode,date,when,labelRoute,num,fmt,money,aggre
         return fila(k,x?`En «Caso Bogotá → Barranquilla» busca el alza de ${money(s.delta)} por galón para C3S3, estacas, ruta 93 y ocho horas.${extra}`:
           `En «Alza por galón» elige ${money(s.delta)}. En el comparador de rutas selecciona ${labelRoute(s.pair)}, ${s.vehicle} y ${s.body==='furgon'?'furgón':s.body}.${s.variant?' Revisa la vía '+s.variant+'.':''}${extra}`,x?'rutas':'zonas');
       }
-      if(k==='access'&&s.flow){
-        const [id,title]={entrada:['entradas','Orígenes a Bogotá por corredor'],salida:['salidas','Bogotá a destinos por corredor'],paso_probable:['bizagras','Bizagras logísticas']}[s.flow];
-        return fila(k,`Consulta «${title}». La vista presenta corredores acumulados. Bruno obtiene ${metricNames[s.m]} de ${date(s.p)} de la serie mensual integrada en el mismo reporte.`,id);
+      if(k==='access'&&s.topic==='access'&&s.p===d.access.cut){
+        const anio=s.p.slice(0,4);
+        if(s.view==='kpis')return fila(k,`Revisa «${s.m?'Carga modelada':'Viajes'} ${anio}» en las tarjetas del inicio. La ventana comparable abarca ${when(s.a,s.p)}.`,'kpis');
+        const bloque=d.access.blocks[s.flow];
+        if(s.view==='zoom'&&bloque&&Object.hasOwn(bloque.corridors,s.corridor)){
+          const corredor=s.corridor==='__all__'?'Todos los corredores':s.corridor;
+          return fila(k,`En «Zoom al tipo de carga» selecciona Bloque «${bloque.label}», Corredor «${corredor}» y Métrica «${s.m?'Toneladas':'Viajes'}». Revisa «Total ${metricNames[s.m]} ${anio}» para ${when(s.a,s.p)}.`,'tipo-carga');
+        }
       }
+      if(k==='perfil-rutas-sicetac'&&s.topic==='profile'&&Object.hasOwn(d.profile.origins,s.dep))
+        return fila(k,`Selecciona «${s.dep==='all'?'Todos':s.dep}» en Departamento origen y «Más largas» en Rutas extremas. Deja Buscar ruta vacío. Comprueba el ID y los kilómetros en la tabla.`,'depSelect');
       return fila(k);
     });
   }
@@ -58,6 +66,12 @@ function ubicadorBruno({d,source,byCode,date,when,labelRoute,num,fmt,money,aggre
       return r;
     }
     r.recorrido=referencias(s,keys);
+    // La tarjeta y la referencia abrible comparten corte, archivo y sección.
+    r.sources=r.sources.map(src=>{
+      const ficha=d.reports[src.key], destino=r.recorrido.find(x=>x.key===src.key);
+      if(!ficha?.dataCut||!destino)return src;
+      return {...src,url:destino.url,cut:ficha.dataCut,updated:ficha.updated,sha256:ficha.sha256};
+    });
     if(s.topic==='national'&&keys.includes('score'))r.recorrido.push({
       key:'score',url:source('score').url+'report.md',name:'Serie mensual observada',help:`En la tabla del mismo nombre busca ${when(s.a,s.p)}. Los números corresponden a movimientos intermunicipales.`});
     return r;
