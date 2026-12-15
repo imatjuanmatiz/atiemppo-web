@@ -22,7 +22,7 @@
     label.textContent = 'Abriendo a Bruno…';
     b.setAttribute('aria-busy', 'true');
     const script = document.createElement('script');
-    script.src = '/assets/js/bruno-reportes.js?v=5';
+    script.src = '/assets/js/bruno-reportes.js?v=6';
     script.onerror = error;
     script.onload = () => {
       if (typeof window.iniciarBrunoReportes !== 'function') return error();

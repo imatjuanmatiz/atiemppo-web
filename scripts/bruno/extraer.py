@@ -11,12 +11,18 @@ import math
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from collections import Counter
 from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+
+# -I excluye el directorio del script. Solo se importa el módulo de este checkout.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import metadatos
 
 
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
@@ -141,7 +147,31 @@ class Anclas(HTMLParser):
                 self.ids[valor] += 1
 
 
+def verificar_muestra(raiz, slug, pagina, ficha, entrada, tabla):
+    """Autoriza solo la tabla de esta edición. Un cambio deja disponible la guía."""
+    if (not tabla or tabla.get('id') != slug or tabla.get('name') != ficha['name']
+            or ficha['updated'] != tabla.get('updated')):
+        return False
+    if metadatos.huella({k: v for k, v in tabla.items() if k != 'digest'}) != tabla.get('digest'):
+        return False
+    archivos = tabla.get('files', {})
+    if 'index.html' not in archivos:
+        return False
+    for nombre, sha in archivos.items():
+        if not re.fullmatch(r'[a-zA-Z0-9_-]+\.(?:html|js|json|md)', nombre):
+            return False
+        archivo = raiz / 'reportes' / slug / nombre
+        if (not archivo.is_file() or archivo.resolve() != archivo or archivo.stat().st_size > 100_000_000
+                or hashlib.sha256(archivo.read_bytes()).hexdigest() != sha):
+            return False
+    if pagina.count('id="' + tabla['anchor'] + '"') != 1:
+        return False
+    ficha.update(tableDigest=tabla['digest'], description=entrada['description'])
+    return True
+
+
 def catalogo(raiz, hoy):
+    muestras = {}
     fuentes = JSON.decode(CONFIG.read_text(encoding="utf-8"))
     entradas = yaml_catalogo(leer(raiz, "_data/reportes.yml", 512_000))
     guia = leer(raiz, "reportes/definiciones/report.md", 1_000_000)
@@ -173,6 +203,8 @@ def catalogo(raiz, hoy):
         anclas.feed(pagina)
         anclas.close()
         for ancla in regla["anclas"]:
+            if ancla == regla.get("ancla_muestra"):
+                continue  # Si la tabla cambia, solo caduca esa muestra. La guía tiene otra ancla.
             exigir(anclas.ids[ancla] == 1, f"Ancla ausente o repetida: {slug}#{ancla}")
         if clave in CLAVES:
             paginas[clave] = pagina
@@ -187,12 +219,22 @@ def catalogo(raiz, hoy):
             "id": slug, "name": entrada["title"], "topic": entrada["theme"], "help": ayuda,
             "keywords": regla["terminos"], "updated": actualizada,
         })
-        if clave in {"access", "top", PERFIL}:
-            informes[clave]["description"] = entrada["description"]
+        ficha = informes[clave]
+        ficha["description"] = entrada["description"]
+        archivos = metadatos.firmas(raiz, clave, slug)
+        ficha["metadata"] = metadatos.metadata(clave, ficha, anclas.ids, pagina, archivos, regla["anclas"])
+        if clave not in CLAVES:
+            try:
+                tabla = metadatos.muestra(raiz, clave, pagina, ficha, anclas.ids, datos_html, JSON, leer)
+                exigir(tabla["anchor"] in regla["anclas"] and
+                       verificar_muestra(raiz, slug, pagina, ficha, entrada, tabla), "Fuente no verificada")
+                muestras[clave] = tabla
+            except (OSError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as error:
+                print(f"::warning::Muestra de {slug} en revisión. Se conserva la orientación. {error}")
     exigir({r["id"] for r in informes.values()} == set(fuentes),
            "Se retiró un reporte del catálogo. Revisar sus enlaces y datos antes de publicar")
     exigir(set(paginas) == CLAVES, "Falta un reporte con cifras")
-    return informes, paginas
+    return informes, paginas, muestras
 
 
 def datos_html(pagina, nombre, *, etiqueta=False):
@@ -662,13 +704,26 @@ def verificar_edicion(ficha, corte, pagina):
 
 
 def extraer(raiz, hoy):
-    informes, paginas = catalogo(raiz, hoy)
+    informes, paginas, muestras = catalogo(raiz, hoy)
     score = "reportes/" + informes["score"]["id"] + "/"
     ficha = datos_html(paginas["sice"], "scorecard-data", etiqueta=True)
     corte, actividad = nacional(leer(raiz, score + "report.md"), ficha["rndc"],
                                JSON.decode(leer(raiz, score + "scorecard_data.json", 100_000_000)))
     base, sice = indice_nacional(ficha["sice"])
-    capital = capitales(datos_html(paginas["cap"], "APP"), base)
+    app_capitales = datos_html(paginas["cap"], "APP")
+    capital = capitales(app_capitales, base)
+    # El selector Base tiene series distintas. Nunca se rebasa el índice a mano.
+    bases = {}
+    for etiqueta in sorted({r["base"] for r in app_capitales["series"]}):
+        patron = re.fullmatch(r"([A-Za-z]{3})-(\d\d)=100", etiqueta)
+        if not patron or f"<option>{etiqueta}</option>" not in paginas["cap"]:
+            continue
+        p = periodo(patron[1] + " 20" + patron[2])
+        if p != base:
+            try:
+                bases[p] = capitales(app_capitales, p)
+            except (ValueError, KeyError, TypeError):
+                print(f"::warning::Base alternativa {p} no verificada")
     acpm = combustible(datos_html(paginas["acpm"], "APP"))
     flujos = accesos(paginas["access"])
     rutas = perfil(paginas[PERFIL], informes[PERFIL]["updated"])
@@ -678,19 +733,24 @@ def extraer(raiz, hoy):
     exigir(mapa == datos_html(paginas["balance"], "DATA"), "El mapa y el JSON municipal no coinciden")
     pueblos, codigos, cargas = municipios(mapa)
     top = ranking(paginas["top"], corte, codigos)
-    puertos_od = puertos(datos_html(paginas["ports"], "APP"), corte, codigos, top)
+    app_puertos = datos_html(paginas["ports"], "APP")
+    puertos_od = puertos(app_puertos, corte, codigos, top)
+    # puertos() ya cotejó el acumulado de la tabla con meses e ida y regreso.
+    totales = {r["capital_code"] + "-" + r["puerto_code"]:
+               [validar_numero(r["toneladas_" + y]) for y in [str(int(corte[:4])-1), corte[:4]]]
+               for r in app_puertos["top"]}
     escenario = datos_html(paginas["diesel"], "reportData", etiqueta=True)
     diesel = simulador(escenario, codigos)
     cortes = [corte, max(sice), max(acpm), flujos["cut"], mes_fecha(rutas["cut"]), max(cargas), mes_fecha(escenario["cut"]),
               max(max(serie) for serie in capital.values())]
     exigir(max(cortes) <= mes_fecha(hoy), "Un corte excede la fecha de generación")
-    return {
+    return metadatos.completar({
         "schema": 2, "built": hoy, "cut": corte, "base": base,
         "fuelDate": fecha(escenario["cut"]), "fuelBase": validar_numero(escenario["price"], positivo=True),
         "reports": informes, "activity": actividad, "sice": sice, "acpm": acpm, "cap": capital,
         "access": flujos, "profile": rutas, "top": top, "ports": puertos_od, "diesel": diesel,
-        "towns": pueblos, "loads": cargas,
-    }
+        "towns": pueblos, "loads": cargas, "capBases": bases, "portTons": totales,
+    }, muestras)
 
 
 def escribir(destino, datos):
@@ -729,6 +789,7 @@ def main():
     print(json.dumps({
         "sha256": huella, "fecha": datos["built"], "informes": len(datos["reports"]),
         "informes_con_cifras": len(CLAVES), "rndc": datos["cut"], "indice": max(datos["sice"]),
+        "informes_con_muestra": sum("tableDigest" in r for r in datos["reports"].values()),
         "base_indice": datos["base"], "acpm": max(datos["acpm"]), "cargue_3S3": max(datos["loads"]),
         "capitales": max(max(s) for s in datos["cap"].values()), "accesos": datos["access"]["cut"],
         "perfil_sicetac": datos["profile"]["cut"],

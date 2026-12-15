@@ -81,6 +81,9 @@ function temasDeVistas(){
     return ids;
   }
   function preferencia(q){
+    if(/\b(?:rutas?|variantes?)\b/.test(q)&&/\bsicetac\b/.test(q)&&
+       /\b(?:catalogo|cuantas rutas|numero de rutas|cantidad de rutas)\b/.test(q)&&
+       !/\b(?:costos?|horas|indice|presupuesto|combustible|acpm|diesel|vehiculo|top 50)\b/.test(q))return perfil;
     if(esPerfil.test(q)||(masLargas.test(q)||otroExtremo.test(q))&&/\b(rutas?|trayectos?|sicetac|corredores?)\b/.test(q))return perfil;
     if(esTop.test(q))return 'top';
     if(/\bsicetac\b/.test(q)&&/\brutas?\b/.test(q)&&/\b(departamento|origen|salen|desde|distancia|kilometros)\b/.test(q)&&
@@ -183,7 +186,9 @@ function consultasDeVistas({d,norm,num,human,when,meses,calendario,temporal,metr
     const nombre=metric(limpio);
     const local=esZoom.test(q)||/\b(ventana|comparable|kpi|tarjetas?|bloques?|bizagras?|accesos?)\b/.test(q);
     const sigue=previo&&/^(y |ahora |solo |tambien |para |en |con |por |compara|del |que mercancias|cuales)/.test(q);
-    const coincide=explicito||tieneCiudad&&(flujo.length||local)||
+    // Un corredor nombrado también permite guiar cuando no dicen «Bogotá».
+    const porCorredor=flujo.length&&nombre!==null&&opciones(limpio,corredores).some(x=>norm(x)!=='indeterminado');
+    const coincide=explicito||porCorredor||tieneCiudad&&(flujo.length||local)||
       activo&&(local||flujo.length||sigue||merc||nombre!==null&&(!s.topic||previo));
     if(!coincide)return null;
     if(!explicito&&(/\b(sicetac|nacional\w*|pais|colombia|scorecard|indice|cargues?|descargues?|manifiestos?|diesel|acpm|precios?|costos?|flete\w*|puertos?|combustible|horas|top|ranking)\b/.test(q)||
@@ -269,6 +274,11 @@ function consultasDeVistas({d,norm,num,human,when,meses,calendario,temporal,metr
     const km=x=>x.toLocaleString('es-CO',{maximumFractionDigits:2})+' km';
     const titulo=rows.length===1?'Ruta más larga':'Rutas más largas';
     const pasos=`Elige Departamento origen «${nombre}» y Rutas extremas «Más largas». Deja «Buscar ruta» vacío.`;
+    if(contar&&dep==='all')return answer('observado',num(grupo.count)+' rutas SICETAC',
+      'Es el total de identificadores con composición vial disponible en el catálogo nacional.',[perfil],{
+      value:grupo.count,unit:'rutas',label:`Todos los departamentos · Corte del ${fechaCorte}`,
+      note:'Cada ID identifica una variante vial. Puede haber varias para el mismo origen y destino.',
+      context:{topic:'profile',dep,view:'kpiRutas'},next:['¿Y las más largas?']});
     if(contar)return answer('observado',num(grupo.count)+' rutas SICETAC',pasos,[perfil],{
       value:grupo.count,unit:'rutas',label:`Departamento origen «${nombre}» · Corte del ${fechaCorte}`,
       note:'Se cuentan todos los ID que coinciden, aunque la tabla muestre solo las primeras filas.',

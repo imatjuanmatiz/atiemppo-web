@@ -40,7 +40,7 @@
 {% endif %}
 {% assign featured_url = featured.url | relative_url %}
 
-<div class="report-wrap" data-report-explorer>
+<div class="report-wrap" data-report-explorer data-bruno-edicion="{{ site.time | date: '%s' }}">
   <section class="report-viewer" id="explorar-reporte" aria-labelledby="report-viewer-title">
     <div class="report-viewer-heading">
       <div class="report-viewer-select" hidden data-report-controls>
@@ -121,5 +121,5 @@
 </div>
 {% if include.lang == 'es' %}
 <link href="/assets/css/bruno-reportes.css?v=1" rel="stylesheet">
-<script src="/assets/js/abrir-bruno.js?v=5" defer></script>
+<script src="/assets/js/abrir-bruno.js?v=6" defer></script>
 {% endif %}

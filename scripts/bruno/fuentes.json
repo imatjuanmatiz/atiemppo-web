@@ -79,6 +79,7 @@
   "perfil-rutas-sicetac": {
     "clave": "perfil-rutas-sicetac",
     "anclas": [
+      "kpiRutas",
       "routeSearch",
       "depSelect",
       "routeTypeSelect",
@@ -90,9 +91,11 @@
   "indice-sicetac-vehiculo-km": {
     "clave": "indice-sicetac-vehiculo-km",
     "anclas": [
-      "comparison"
+      "comparison",
+      "matrixTable"
     ],
-    "terminos": "indice vehiculo kilometros configuracion rangos matriz bandas"
+    "terminos": "indice vehiculo kilometros configuracion rangos matriz bandas",
+    "ancla_muestra": "matrixTable"
   },
   "fichas-analisis-transporte-bogota": {
     "clave": "fichas-analisis-transporte-bogota",
@@ -104,50 +107,64 @@
   "bogota-region-sicetac": {
     "clave": "bogota-region-sicetac",
     "anclas": [
-      "configRegional"
+      "configRegional",
+      "matrixTable"
     ],
-    "terminos": "region bogota regional nodos cercanos"
+    "terminos": "region bogota regional nodos cercanos",
+    "ancla_muestra": "matrixTable"
   },
   "evolucion-sicetac-dic25-jul26": {
     "clave": "evolucion-sicetac-dic25-jul26",
     "anclas": [
-      "citySelect"
+      "citySelect",
+      "cityMatrix"
     ],
-    "terminos": "evolucion nacional cambio promedio balanceado panel movilizacion hora logistica"
+    "terminos": "evolucion nacional cambio promedio balanceado panel movilizacion hora logistica",
+    "ancla_muestra": "cityMatrix"
   },
   "valle-centro-impacto-sicetac": {
     "clave": "valle-centro-impacto-sicetac",
     "anclas": [
-      "search"
+      "search",
+      "vehicleMatrix"
     ],
-    "terminos": "valle centro cauca variacion"
+    "terminos": "valle centro cauca variacion",
+    "ancla_muestra": "vehicleMatrix"
   },
   "sensibilidad-presupuesto-sicetac": {
     "clave": "sensibilidad-presupuesto-sicetac",
     "anclas": [
-      "config"
+      "config",
+      "tbody"
     ],
-    "terminos": "presupuesto sensibilidad peajes costos fijos ictc distancia bandas"
+    "terminos": "presupuesto sensibilidad peajes costos fijos ictc distancia bandas",
+    "ancla_muestra": "tbody"
   },
   "sensibilidad-presupuesto-sicetac-v2": {
     "clave": "sensibilidad-presupuesto-sicetac-v2",
     "anclas": [
-      "config"
+      "config",
+      "tbody"
     ],
-    "terminos": "presupuesto sensibilidad ejecutiva v2"
+    "terminos": "presupuesto sensibilidad ejecutiva v2",
+    "ancla_muestra": "tbody"
   },
   "sicetac-horas": {
     "clave": "sicetac-horas",
     "anclas": [
-      "rankingSelect"
+      "rankingSelect",
+      "routeBody"
     ],
-    "terminos": "horas simulacion horas mensuales disponibles"
+    "terminos": "horas simulacion horas mensuales disponibles",
+    "ancla_muestra": "routeBody"
   },
   "impacto-horas-operativas-288-230": {
     "clave": "impacto-horas-operativas-288-230",
     "anclas": [
-      "vehicle"
+      "vehicle",
+      "matrix"
     ],
-    "terminos": "reduccion capacidad operativas 288 230 238 jornada"
+    "terminos": "reduccion capacidad operativas 288 230 238 jornada",
+    "ancla_muestra": "matrix"
   }
 }

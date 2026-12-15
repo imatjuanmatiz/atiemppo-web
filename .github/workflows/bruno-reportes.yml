@@ -4,6 +4,10 @@ on:
     branches: [main]
     paths:
       - '_data/reportes.yml'
+      - '_includes/report-explorer.html'
+      - 'assets/js/abrir-bruno.js'
+      - 'assets/js/bruno-reportes.js'
+      - 'assets/datos/bruno.json'
       - 'reportes/**'
       - 'scripts/bruno/**'
       - '_includes/bruno/**'
@@ -34,7 +38,7 @@ jobs:
             scripts/bruno/
             tests/bruno/
           sparse-checkout-cone-mode: false
-      - name: Validar y extraer solo los agregados autorizados
+      - name: Regenerar los metadatos, validar las vistas y extraer los agregados públicos
         id: extraer
         continue-on-error: true
         run: |
@@ -44,6 +48,8 @@ jobs:
           node tests/bruno/edicion.cjs "$RUNNER_TEMP/datos.json"
           node tests/bruno/orientacion.cjs "$RUNNER_TEMP/datos.json"
           node tests/bruno/vistas.cjs "$RUNNER_TEMP/datos.json"
+          node tests/bruno/muestras.cjs "$RUNNER_TEMP/datos.json"
+          node tests/bruno/actualizacion.cjs "$RUNNER_TEMP/datos.json"
       - name: Publicar exclusivamente el JSON en su rama de datos
         env:
           GH_TOKEN: ${{ github.token }}

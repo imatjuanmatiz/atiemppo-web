@@ -43,6 +43,8 @@ function BrunoReportes(d, hoy) {
     access:['¿Cuántos viajes entraron a Bogotá?','¿Cuántas toneladas salieron de Bogotá?'],
     'perfil-rutas-sicetac':['¿Cuáles son las rutas SICETAC más largas desde Antioquia?','¿Cuáles son las rutas SICETAC más largas de Colombia?']
   };
+  const muestras=(typeof muestrasDeBruno==='function'?muestrasDeBruno:require('./muestras.js'))({
+    d,norm,answer,missing,example,source,meses,date,when,first});
   const townList=d.towns.map(([code,name,dep],i)=>({code,i,dep:human(dep),name:({'11001000':'Bogotá','13001000':'Cartagena','54001000':'Cúcuta'})[code]||human(name)}));
   const byCode=new Map(townList.map(x=>[x.code,x]));
   const geo=new Map();
@@ -215,19 +217,30 @@ function BrunoReportes(d, hoy) {
 
   function series(q,s,topic,place){
     const k=topic==='price'?'acpm':place?'cap':'sice';
-    const table=k==='acpm'?d.acpm:k==='cap'?d.cap[norm(place.name).toUpperCase()]:d.sice;
+    let base=k==='cap'&&s.city?s.base||d.base:d.base;
+    if(k!=='acpm'&&/\bbase\b/.test(q)){
+      const seleccion=/\b(?:con )?base (?:100 )?(?:en )?([a-z]+) (?:de )?(20\d\d)\b/.exec(q);
+      const mes=seleccion&&aliases[seleccion[1]], elegida=mes&&seleccion[2]+String(mes).padStart(2,'0');
+      if(!elegida||(q.match(/\bbase\b/g)||[]).length!==1||
+         elegida!==d.base&&(k!=='cap'||!Object.hasOwn(d.capBases||{},elegida)))
+        return missing('Esa base no está confirmada para esta serie. Selecciona una de las bases que ofrece el reporte.',[k],example[k]);
+      base=elegida;
+      q=q.replace(seleccion[0],'').trim();
+    }
+    const referencia=base===d.base?d.cap:d.capBases?.[base];
+    const table=k==='acpm'?d.acpm:k==='cap'?referencia?.[norm(place.name).toUpperCase()]:d.sice;
     if(!table)return missing(`${place.name} no figura en la serie de capitales de origen de esta consulta.`,['cap'],example.cap);
     const cut=latest(table), t=dates(q,cut,s),{p,other}=t;
     if(t.bad||(!t.explicit&&!s.p&&/\b(que ano|promedio anual)\b/.test(q)))return clarify('¿Qué mes necesitas?','Los índices y los precios tienen cortes mensuales.',example[k],[k]);
     if(!table[p]||(/\bhoy|precio actual|en este momento\b/.test(q)&&calendario!==cut))
       return missing(`La serie de ${k==='acpm'?'precios observados del ACPM':'índices'} llega a ${date(cut)}. No hay un registro que confirme el dato solicitado.`,[k],example[k]);
     const v=table[p], before=other||seq(p,-1), v0=table[before];
-    const context={topic,p,city:place?.code};
+    const context={topic,p,city:place?.code,...(place?{base,baseLabel:first(meses[+base.slice(4)-1].slice(0,3))+'-'+base.slice(2,4)+'=100'}:{})};
     const details=v0!=null&&before!==p?[[first(date(before)),k==='acpm'?money(v0)+' COP/galón':num(v0,2)+' puntos']]:[];
     const changeText=v0!=null&&before!==p?change(v,v0,date(before),k==='acpm'?'%':'pt'):other&&v0==null?`Falta el registro de ${date(before)} para comparar.`:'';
     if(k==='acpm')return answer('observado',money(v)+' COP/galón',`Es la referencia del ACPM que recoge la serie de ATIEMPPO. ${changeText}`,[k],{value:v,context,details,label:first(date(p)),note:p===cut&&p!==calendario?'Es el último mes publicado de esta serie. El precio de hoy en una estación puede ser distinto.':'El precio de una estación puede ser distinto.',next:['Compara con el mes anterior',example.diesel[0]]});
     const text=place?`Movilización de referencia para rutas que salen de ${place.name}.`:'Canasta nacional de rutas comparables en 3S3 cargado, carga general, estacas y cero horas logísticas.';
-    return answer('indice',num(v,2)+' puntos',`${text} ${changeText}`,[k],{label:`${place?place.name:'Colombia'} · ${date(p)}`,details,value:v,context,note:`Base 100 en ${date(d.base)}. Es una referencia de costos. El flete pagado se consulta en el RNDC.`,next:[place?'¿Y el SICE-TAC nacional?':'¿Y para Bogotá?', 'Compara con el mes anterior','¿Qué es el SICE-TAC?']});
+    return answer('indice',num(v,2)+' puntos',`${text} ${changeText}`,[k],{label:`${place?place.name:'Colombia'} · ${date(p)}`,details,value:v,context,note:`Base 100 en ${date(base)}. Es una referencia de costos. El flete pagado se consulta en el RNDC.`,next:[place?'¿Y el SICE-TAC nacional?':'¿Y para Bogotá?', 'Compara con el mes anterior','¿Qué es el SICE-TAC?']});
   }
   function balance(q,s,x){
     if(!x)return clarify('¿En qué municipio?','Puedo consultar cargues y descargues de manifiestos intermunicipales completos para 3S3.',example.balance,['balance'],{topic:'balance',pending:true,q});
@@ -358,6 +371,8 @@ function BrunoReportes(d, hoy) {
       return {...missing('No encuentro ese desglose en los reportes de transporte de carga por carretera. Si lo necesitas, puedes pedirle al equipo que revise la disponibilidad de datos.',[],['¿Qué reportes hay?']),soloSolicitud:true};
     if(/\b(solicitar|pedir|encargar|solicito|encargo)\b.{0,20}\b(informe|estudio|reporte)\b/.test(q)&&!/\b(donde|que datos|como se lee)\b/.test(q))
       return {...missing('Cuéntanos qué pregunta quieres resolver y para qué período.',[],[]),title:'Pide un reporte al equipo',soloSolicitud:true};
+    const celda=muestras.consultar(raw,s,report);
+    if(celda)return celda;
     // Una cifra explícita se comprueba antes de intentar contestar por tema.
     const linked=porValor(raw,q,s);
     if(linked)return linked;
@@ -453,7 +468,7 @@ function BrunoReportes(d, hoy) {
     }
     if(/\b(que reportes|que informes|cuales reportes|que datos)\b.*\b(sobre|de|del|para)\b/.test(q)&&find(q).length)return guide(q);
     if(/\b(que reportes|cuales reportes|cuantos reportes|catalogo|todos los reportes|lista de reportes|que datos tienes|que informes|biblioteca)\b/.test(q)&&!/\b(sobre|para|acerca de)\b/.test(q))
-      return answer('orientacion',`${Object.keys(d.reports).length} reportes públicos`,'Puedes abrir cualquiera de los reportes. En diez de ellos también puedo consultar cifras. El período disponible depende de cada fuente.',[biblioteca],{library:true,next:['¿Dónde veo los puertos?','¿Qué mide el SICE-TAC?']});
+      return answer('orientacion',`${Object.keys(d.reports).length} reportes públicos`,`Puedes abrir cualquiera de los reportes. En diez de ellos puedo consultar series o agregados.${muestras.activas.size?' En otros '+muestras.activas.size+' puedo mostrar ejemplos de filas verificadas.':''} El período depende de la fuente.`,[biblioteca],{library:true,next:['¿Dónde veo los puertos?','¿Qué mide el SICE-TAC?']});
     const urbana=participacion(raw,q,s);
     if(urbana)return urbana;
     const askProof=/\b(fuente|de donde (sale|salen|sacas|sacaste|viene|vienen)|de donde es|como lo calculaste|como llegaste|verifica|respaldo|en (?:que|cual) (?:reporte|parte|tablero|informe|seccion|grafica|grafico)|donde|como (?:compruebo|verifico|reviso)|(?:manda|dame|pasa)\w* (?:el )?(?:link|enlace)|reporte (?:habla|muestra|tiene))\b/.test(q)
@@ -557,9 +572,24 @@ function BrunoReportes(d, hoy) {
     if(/\b(horas|presupuesto\w*|montan\w*|distancia\w*|terreno|kilometros?|kilometraje|perfil|red vial|credito|bogota region|corredores portuarios|valle del cauca|comparativo historico)\b/.test(q))return guide(q);
     if(isSice||s.topic==='index'&&follow&&!cities[1]&&metricNow==null&&!isAccess&&!scope){
       if(pair||/\b(2s2|c2|c3|turbo|dobletroque|refrigerado|furgon|tarifa)\b/.test(q))return guide(q,['indice-sicetac-vehiculo-km','cap']);
-      if(/\b(base enero|enero de 2025 base|base ene|ene 25)\b/.test(q))return missing(`Aquí uso como base ${date(d.base)}. Consulta las demás bases en el reporte de capitales.`,['cap'],example.cap);
       if(/\b(capitales|por ciudad)\b/.test(q)&&!city)return clarify('¿Cuál capital de origen?',`Escribe una ciudad para revisar el índice con base en ${date(d.base)}.`,example.cap,['cap'],{topic:'index',pending:true});
       return series(q,s.topic==='index'?s:{},'index',explicitNational?null:city);
+    }
+    if(pair&&/\b(?:ambos sentidos|los dos sentidos|ida y vuelta)\b/.test(q)&&metricNow===1){
+      const inverso=pair.split('-').reverse().join('-');
+      const fila=d.portTons?.[pair]||d.portTons?.[inverso];
+      const {yrs,points}=temporal(q), y=yrs[0]||current;
+      const parTexto=cities.map(x=>norm(x.name)).join(' y ');
+      const pregunta=q.replace('entre '+parTexto+' ','entre # ');
+      const medidas=/^(?:cuantas )?toneladas (?:se (?:movieron|movilizaron|transportaron) )?entre # (?:en )?(?:ambos sentidos|los dos sentidos|ida y vuelta)(?: en 20\d\d)?$/;
+      if(!fila||!medidas.test(pregunta)||
+         points.length||yrs.length>1||![current,prior].includes(y))
+        return missing('El informe de puertos presenta la suma de ambos sentidos por corredor y ventana comparable. No puedo confirmar esa combinación.',['ports'],example.ports);
+      const valor=fila[y===prior?0:1];
+      if(!Number.isFinite(valor)||valor<0)return missing('No tengo el total validado para ese corredor.',['ports'],example.ports);
+      return answer('observado',num(valor)+' toneladas','El corredor suma ida y regreso en los viajes con pago positivo del reporte de capitales y puertos.',['ports'],{
+        value:Math.round(valor),unit:'toneladas',localView:true,label:cities.map(x=>x.name).join(' ↔ ')+' · '+windowName+' de '+y,
+        context:{topic:'route',pair,paid:true,both:true,m:1,year:y},next:['Viajes pagados de '+cities.map(x=>x.name).join(' a ')]});
     }
     if((pair||isAccess)&&!isFuel&&!comprensible(words,geoMatches))
       return missing('No tengo un desglose validado para todos esos filtros. Prueba con dos municipios y viajes o toneladas.',['top','ports'],example.top);
@@ -600,6 +630,7 @@ function BrunoReportes(d, hoy) {
     }
     if(!result.context&&result.kind==='orientacion'&&result.sources[0]?.key)
       result.context={refs:result.sources.map(x=>x.key).filter(Boolean),titulo:result.title,proof:result.body};
+    if(result.context?.topic==='sample'&&result.recorrido)return result;
     return ubicador.adjuntar(result);
   }
   function orientar(keys){
@@ -607,6 +638,6 @@ function BrunoReportes(d, hoy) {
     if(r.sources[0]?.key)r.context={refs:keys,titulo:r.title,proof:r.body};
     return ubicador.adjuntar({...r,showProof:true});
   }
-  return {ask,find,orientar,source,dates,date,when,shortDate,months:meses,example,suggestions,aggregate,fmt,num,change,metricNames,kindNames,latest,seq,current,prior,urls,reportKey:slug=>Object.keys(d.reports).find(k=>d.reports[k].id===slug)};
+  return {ask,find,orientar,source,dates,date,when,shortDate,months:meses,example,muestras:muestras.activas,suggestions,aggregate,fmt,num,change,metricNames,kindNames,latest,seq,current,prior,urls,reportKey:slug=>Object.keys(d.reports).find(k=>d.reports[k].id===slug)};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=BrunoReportes;

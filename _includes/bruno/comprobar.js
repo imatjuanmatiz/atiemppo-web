@@ -32,7 +32,7 @@ function ubicadorBruno({d,source,byCode,date,when,labelRoute,num,fmt,money,aggre
         return fila(k,`Deja «Todas las mercancías». En «Movimientos» ${sel}. Abre ${indic} y ubica ${when(s.a,s.p)} en la serie mensual.${s.m===4?' Divide los pesos entre las toneladas del mismo período.':''}`,'actividad');
       }
       if(k==='sice'&&s.topic==='index')return fila(k,`En «Índice medio SICE-TAC» ubica ${date(s.p)} en la gráfica. La base es ${date(d.base)} igual a 100. Los filtros del RNDC no cambian esta serie.`,'indice');
-      if(k==='cap'&&s.city&&s.p)return fila(k,`En «Capital» elige ${ciudad(s.city)}. Selecciona «Dic-${d.base.slice(2,4)}=100» y busca ${date(s.p)} en «Serie de índice por capital».`);
+      if(k==='cap'&&s.city&&s.p)return fila(k,`En «Capital» elige ${ciudad(s.city)}. Selecciona «${s.baseLabel||('Dic-'+d.base.slice(2,4)+'=100')}» y busca ${date(s.p)} en «Serie de índice por capital».`);
       if(k==='balance'&&s.city&&s.p)return fila(k,`En «Explora la serie» elige 3S3, ${date(s.p)} y «Todos los municipios». En «Territorio para la serie» busca ${ciudad(s.city)} (${byCode.get(s.city).dep}). Compara los cargues y descargues.`);
       if(k==='acpm'&&s.p)return fila(k,`En «Serie nominal del ACPM» consulta el punto de ${date(s.p)}. Las etiquetas de incrementos muestran el cambio, aparte del precio del galón.`);
       if(k==='diesel'&&s.pair&&s.vehicle){
@@ -50,6 +50,8 @@ function ubicadorBruno({d,source,byCode,date,when,labelRoute,num,fmt,money,aggre
           return fila(k,`En «Zoom al tipo de carga» selecciona Bloque «${bloque.label}», Corredor «${corredor}» y Métrica «${s.m?'Toneladas':'Viajes'}». Revisa «Total ${metricNames[s.m]} ${anio}» para ${when(s.a,s.p)}.`,'tipo-carga');
         }
       }
+      if(k==='perfil-rutas-sicetac'&&s.topic==='profile'&&s.view==='kpiRutas'&&s.dep==='all')
+        return fila(k,'En la parte superior del Perfil, consulta la tarjeta «Rutas SICETAC» con todos los departamentos.','kpiRutas');
       if(k==='perfil-rutas-sicetac'&&s.topic==='profile'&&Object.hasOwn(d.profile.origins,s.dep))
         return fila(k,`Selecciona «${s.dep==='all'?'Todos':s.dep}» en Departamento origen y «Más largas» en Rutas extremas. Deja Buscar ruta vacío. Comprueba el ID y los kilómetros en la tabla.`,'depSelect');
       return fila(k);
@@ -69,7 +71,11 @@ function ubicadorBruno({d,source,byCode,date,when,labelRoute,num,fmt,money,aggre
     // La tarjeta y la referencia abrible comparten corte, archivo y sección.
     r.sources=r.sources.map(src=>{
       const ficha=d.reports[src.key], destino=r.recorrido.find(x=>x.key===src.key);
-      if(!ficha?.dataCut||!destino)return src;
+      if(!ficha||!destino)return src;
+      if(!ficha.dataCut&&ficha.metadata?.status==='series')
+        return {...src,url:destino.url,cut:ficha.metadata.period,updated:ficha.updated,
+                sha256:ficha.metadata.files['index.html'],artefactos:ficha.metadata.files,metadatos:ficha.metadata.proof};
+      if(!ficha.dataCut)return src;
       return {...src,url:destino.url,cut:ficha.dataCut,updated:ficha.updated,sha256:ficha.sha256};
     });
     if(s.topic==='national'&&keys.includes('score'))r.recorrido.push({

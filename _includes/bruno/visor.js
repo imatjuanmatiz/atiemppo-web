@@ -38,7 +38,7 @@ function vistaDeReporte(destino,estado,d) {
     const metrica=['viajes','toneladas','valores',null,'valores'][s.m??0];
     if(!metrica)return null;
     return {...ficha,campos:[['corridorSelect',[a+' - '+b,b+' - '+a]],['trendMetricSelect',[metrica]]],
-      aviso:'El corredor suma ambos sentidos. Bruno desglosa el sentido consultado.'};
+      aviso:s.both?'El corredor suma ida y regreso.':'El corredor suma ambos sentidos. Bruno desglosa el sentido consultado.'};
   }
   if(key==='top'&&d.top?.[s.pair]&&objetivo==='q'&&/^\d{8}-\d{8}$/.test(s.pair))
     return {...ficha,par:s.pair,viajes:d.top[s.pair][3],toneladas:Math.round(d.top[s.pair][4]),anio:d.cut.slice(0,4),
@@ -47,7 +47,7 @@ function vistaDeReporte(destino,estado,d) {
     return {...ficha,campos:[['config',['3S3']],['month',[s.p]],['level',['todos']],['location',[s.city]]],
       aviso:'Consulta los manifiestos 3S3 del municipio y el mes seleccionados.'};
   if(key==='cap'&&s.city&&s.topic==='index'&&objetivo==='citySelect'&&ciudad(s.city))
-    return {...ficha,campos:[['citySelect',[ciudad(s.city)]],['baseSelect',['Dic-'+d.base.slice(2,4)+'=100']]],
+    return {...ficha,campos:[['citySelect',[ciudad(s.city)]],['baseSelect',[s.baseLabel||('Dic-'+d.base.slice(2,4)+'=100')]]],
       aviso:'Capital de origen y base del índice seleccionadas.'};
   if(key==='sice'&&objetivo==='actividad'&&s.topic==='national'&&
       ['all','urban','inter'].includes(s.scope)&&Number.isInteger(s.m)&&s.m>=0&&s.m<=4&&

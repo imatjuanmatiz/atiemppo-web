@@ -1,0 +1,400 @@
+{
+  "access": {
+    "source": "Mintransporte · RNDC · cálculos ATIEMPPO",
+    "grain": "bloque y corredor probable",
+    "direction": "entradas, salidas y bisagras de Bogotá",
+    "unit": "millones t (1 decimal), viajes enteros y % (1 decimal) · toneladas o viajes enteros",
+    "views": [
+      "kpis",
+      "tipo-carga"
+    ],
+    "controls": [
+      "paretoBlock",
+      "paretoCorr",
+      "paretoMetric",
+      "salidaControlsCorr",
+      "salidaControlsSearch",
+      "entradaControlsCorr",
+      "entradaControlsSearch",
+      "bizagraControlsCorr",
+      "bizagraControlsSearch"
+    ]
+  },
+  "bogota-region-sicetac": {
+    "source": "Mintransporte · SICE-TAC · cálculos ATIEMPPO",
+    "grain": "rango de km y terreno",
+    "direction": "Bogotá → país",
+    "unit": "rutas, COP, índice y COP/km",
+    "views": [
+      "matrixTable"
+    ],
+    "controls": [
+      "configRegional",
+      "configScatter",
+      "terrainScatter",
+      "configMap",
+      "configMatrix"
+    ],
+    "anchor": "matrixTable",
+    "filters": {
+      "configMap": "3S3",
+      "configMatrix": "3S3",
+      "configRegional": "3S3",
+      "configScatter": "3S3",
+      "terrainScatter": "Todos"
+    },
+    "headers": [
+      "RANGO KM",
+      "TIPO VÍA",
+      "RUTAS",
+      "COSTO PROMEDIO",
+      "ÍNDICE PROMEDIO",
+      "COSTO/KM"
+    ]
+  },
+  "ports": {
+    "source": "Mintransporte · RNDC · cálculos ATIEMPPO",
+    "grain": "corredor capital y puerto",
+    "direction": "ambos sentidos sumados",
+    "unit": "viajes, t, millones COP y %",
+    "views": [
+      "corridorSelect"
+    ],
+    "controls": [
+      "metricSelect",
+      "corridorSelect",
+      "trendMetricSelect",
+      "heatMetricSelect",
+      "searchInput"
+    ]
+  },
+  "evolucion-sicetac-dic25-jul26": {
+    "source": "Mintransporte · SICE-TAC · cálculos ATIEMPPO",
+    "grain": "capital",
+    "direction": "salidas de cada capital",
+    "unit": "rutas, índice, puntos y %",
+    "views": [
+      "cityMatrix"
+    ],
+    "controls": [
+      "citySelect",
+      "distanceLoadType",
+      "routePeriod",
+      "routeMetric",
+      "routeRange"
+    ],
+    "anchor": "cityMatrix",
+    "filters": {
+      "citySelect": "BOGOTA",
+      "distanceLoadType": "General",
+      "routeMetric": "pct",
+      "routePeriod": "acum",
+      "routeRange": "ALL"
+    },
+    "headers": []
+  },
+  "fichas-analisis-transporte-bogota": {
+    "source": "Mintransporte · RNDC · cálculos ATIEMPPO",
+    "grain": "ruta y producto principal",
+    "direction": "hacia Bogotá",
+    "unit": "viajes, t y %",
+    "views": [
+      "territorio-11001000"
+    ],
+    "controls": [],
+    "anchor": "territorio-11001000",
+    "filters": {},
+    "headers": []
+  },
+  "diesel": {
+    "source": "Mintransporte · SICE-TAC · cálculos ATIEMPPO",
+    "grain": "destino en escenario de diésel",
+    "direction": "zona de origen hacia zona destino",
+    "unit": "pares OD, %, COP/viaje",
+    "views": [
+      "zoneDetail"
+    ],
+    "controls": [
+      "origin",
+      "vehicle",
+      "body",
+      "change",
+      "metric",
+      "routeOrigin",
+      "routeDestination",
+      "query",
+      "order",
+      "cityOrigin",
+      "cityVehicle",
+      "cityBody",
+      "marketOrigin"
+    ]
+  },
+  "impacto-horas-operativas-288-230": {
+    "source": "Mintransporte · SICE-TAC y RNDC · cálculos ATIEMPPO",
+    "grain": "vehículo y banda de distancia",
+    "direction": "288 a 230 horas mensuales",
+    "unit": "% simulado, rutas y km",
+    "views": [
+      "matrix"
+    ],
+    "controls": [
+      "vehicle",
+      "category",
+      "metric",
+      "search"
+    ],
+    "anchor": "matrix",
+    "filters": {
+      "category": "all",
+      "metric": "pct",
+      "search": "",
+      "vehicle": "all"
+    },
+    "headers": []
+  },
+  "balance": {
+    "source": "Mintransporte · RNDC manifiestos completos · cálculos ATIEMPPO",
+    "grain": "manifiestos por municipio, mes y configuración",
+    "direction": "origen dividido por destino",
+    "unit": "manifiestos e índice",
+    "views": [
+      "corte-textual"
+    ],
+    "controls": [
+      "config",
+      "month",
+      "level",
+      "location",
+      "territorySearch"
+    ]
+  },
+  "cap": {
+    "source": "Mintransporte · SICE-TAC · cálculos ATIEMPPO",
+    "grain": "capital",
+    "direction": "salidas de la capital",
+    "unit": "índice base 100 y %",
+    "views": [
+      "citySelect"
+    ],
+    "controls": [
+      "citySelect",
+      "baseSelect",
+      "sortSelect"
+    ]
+  },
+  "indice-sicetac-vehiculo-km": {
+    "source": "Mintransporte · SICE-TAC · cálculos ATIEMPPO",
+    "grain": "vehículo y banda de distancia, 2 h",
+    "direction": "orígenes capitales",
+    "unit": "%, rutas y km",
+    "views": [
+      "matrixTable"
+    ],
+    "controls": [
+      "comparison",
+      "hours",
+      "config",
+      "metric",
+      "search"
+    ],
+    "anchor": "matrixTable",
+    "filters": {
+      "comparison": "ultimo_mes",
+      "config": "3S3",
+      "hours": "2",
+      "metric": "pct",
+      "search": ""
+    },
+    "headers": []
+  },
+  "perfil-rutas-sicetac": {
+    "source": "Mintransporte · SICE-TAC · cálculos ATIEMPPO",
+    "grain": "variante vial por ID",
+    "direction": "origen → destino",
+    "unit": "km y % de terreno · variantes enteras",
+    "views": [
+      "depSelect",
+      "routeCount",
+      "kpiRutas"
+    ],
+    "controls": [
+      "depSelect",
+      "rankSelect",
+      "routeTypeSelect",
+      "routeSearch"
+    ]
+  },
+  "score": {
+    "source": "Mintransporte · RNDC · cálculos ATIEMPPO",
+    "grain": "agregados de actividad por mes y cobertura",
+    "direction": "intermunicipal o total según la serie",
+    "unit": "viajes, t y COP",
+    "views": [
+      "routes"
+    ],
+    "controls": [
+      "month",
+      "config",
+      "nature",
+      "container",
+      "urban"
+    ]
+  },
+  "sice": {
+    "source": "Mintransporte · RNDC y SICE-TAC · cálculos ATIEMPPO",
+    "grain": "índice nacional y corredores",
+    "direction": "origen → destino",
+    "unit": "índice base 100, %, viajes, t y millones COP",
+    "views": [
+      "corredores"
+    ],
+    "controls": [
+      "product-search",
+      "product",
+      "scope",
+      "department-select",
+      "matchOnly",
+      "catalog-search"
+    ]
+  },
+  "acpm": {
+    "source": "Mintransporte · SICE-TAC y ACPM · cálculos ATIEMPPO",
+    "grain": "configuración vehicular",
+    "direction": "variación temporal",
+    "unit": "COP/galón y %",
+    "views": [
+      "acpmNominalChart"
+    ],
+    "controls": [
+      "configSelect",
+      "sortSelect",
+      "searchInput"
+    ]
+  },
+  "sensibilidad-presupuesto-sicetac": {
+    "source": "Mintransporte · RNDC y SICE-TAC · cálculos ATIEMPPO",
+    "grain": "ruta por banda, cinco por banda",
+    "direction": "origen → destino",
+    "unit": "viajes, t, km, COP/viaje H8 y % simulado",
+    "views": [
+      "config"
+    ],
+    "controls": [
+      "config",
+      "scenario"
+    ],
+    "anchor": "tbody",
+    "filters": {
+      "config": "2",
+      "scenario": "combinado_1000"
+    },
+    "headers": []
+  },
+  "sensibilidad-presupuesto-sicetac-v2": {
+    "source": "Mintransporte · RNDC y SICE-TAC · cálculos ATIEMPPO",
+    "grain": "ruta por banda, dos por banda",
+    "direction": "origen → destino",
+    "unit": "viajes, t, km, COP/viaje H8 y % simulado",
+    "views": [
+      "config"
+    ],
+    "controls": [
+      "config",
+      "scenario"
+    ],
+    "anchor": "tbody",
+    "filters": {
+      "config": "2",
+      "scenario": "combinado_1000"
+    },
+    "headers": []
+  },
+  "sicetac-horas": {
+    "source": "Mintransporte · SICE-TAC y RNDC · cálculos ATIEMPPO",
+    "grain": "ruta y vehículo, 230 frente a 288 horas mensuales",
+    "direction": "origen → destino",
+    "unit": "km, viajes, COP y % simulado",
+    "views": [
+      "rankingSelect"
+    ],
+    "controls": [
+      "rankingSelect",
+      "scenarioSelect",
+      "metricSelect",
+      "rangeSelect",
+      "vehicleSelect",
+      "heatScenarioSelect",
+      "routeSearch",
+      "routeScenarioSelect",
+      "routeSort",
+      "routeLimit"
+    ],
+    "anchor": "routeBody",
+    "filters": {
+      "heatScenarioSelect": "230",
+      "metricSelect": "delta_pct_promedio_vs_288",
+      "rangeSelect": "all",
+      "rankingSelect": "top100_viajes_pagados",
+      "routeLimit": "25",
+      "routeScenarioSelect": "230",
+      "routeSearch": "",
+      "routeSort": "impacto_total_potencial_abs",
+      "scenarioSelect": "230",
+      "vehicleSelect": "all"
+    },
+    "headers": [
+      "RANK",
+      "RUTA",
+      "VEHÍCULO",
+      "RANGO",
+      "KM",
+      "VIAJES",
+      "TOTAL VIAJE",
+      "DELTA $",
+      "DELTA %",
+      "IMPACTO POTENCIAL",
+      "DELTA / 100 KM"
+    ]
+  },
+  "top": {
+    "source": "Mintransporte · RNDC · cálculos ATIEMPPO",
+    "grain": "ruta DANE de ocho dígitos por extremo",
+    "direction": "origen → destino",
+    "unit": "viajes y toneladas enteras",
+    "views": [
+      "q"
+    ],
+    "controls": [
+      "q"
+    ]
+  },
+  "valle-centro-impacto-sicetac": {
+    "source": "Mintransporte · SICE-TAC · cálculos ATIEMPPO",
+    "grain": "configuración en escenario de dos horas",
+    "direction": "Valle del Cauca → centro",
+    "unit": "rutas, % y conteo sobre 30 %",
+    "views": [
+      "search"
+    ],
+    "controls": [
+      "vehicle",
+      "origin",
+      "search"
+    ],
+    "anchor": "vehicleMatrix",
+    "filters": {
+      "origin": "all",
+      "search": "",
+      "vehicle": "3S3"
+    },
+    "headers": [
+      "VEH.",
+      "RUTAS",
+      "PROM.",
+      "MED.",
+      "MÁX.",
+      ">30%"
+    ]
+  }
+}

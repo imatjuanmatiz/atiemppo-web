@@ -19,6 +19,9 @@ function catalogoActual(doc) {
     if (!slug || !/^\d{4}-\d\d-\d\d$/.test(updated) || catalogo.has(slug)) continue;
     catalogo.set(slug,{id:slug,name:link.dataset.title,help:link.dataset.description,description:link.dataset.description,updated});
   }
+  // Una publicación nueva no reutiliza la URL en caché de la edición anterior.
+  const revision=doc.querySelector?.('[data-bruno-edicion]')?.dataset.brunoEdicion;
+  if(/^\d{10}$/.test(revision||''))catalogo.revision=revision;
   return catalogo;
 }
 function coincideEdicion(d,catalogo) {
@@ -37,18 +40,59 @@ function coincideEdicion(d,catalogo) {
       !Object.keys(revisados).every(k=>Object.hasOwn(d.reports,k))) return false;
   for (const [key,r] of Object.entries(d.reports)) {
     if (!/^[a-z0-9-]+$/.test(key) || !catalogo.has(r.id) || catalogo.get(r.id).updated!==r.updated ||
-        (r.dataCut&&catalogo.get(r.id).description!==r.description)||
+        (!r.metadata||r.metadata.status==='series'&&(catalogo.get(r.id).description!==r.description||
+          catalogo.get(r.id).name!==r.name))||
         (clavesFijas[key]||key)!==r.id || !['name','topic','keywords','help'].every(p=>typeof r[p]==='string')) return false;
   }
   return Object.keys(clavesFijas).every(k=>Object.hasOwn(d.reports,k));
 }
+// Integridad de la edición, no autenticación. Solo se usan rutas del catálogo
+// y se sirve texto. Una celda, filtro o período alterado invalida su tabla.
+function canonico(x){
+  if(Array.isArray(x))return x.map(canonico);
+  if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonico(x[k])]));
+  return x;
+}
+async function firmaDe(x){
+  const bytes=new TextEncoder().encode(JSON.stringify(canonico(x)));
+  const bin=await globalThis.crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(bin),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function verificarTablas(d,catalogo){
+  const p=d.samples;
+  if(p?.version!==1||!p.tables||typeof p.tables!=='object')return false;
+  const registros=Object.entries(d.reports);
+  if(!globalThis.crypto?.subtle){
+    for(const [,r] of registros)delete r.tableDigest;
+    return true;
+  }
+  const indice=Object.fromEntries(registros.map(([k,r])=>[k,r.metadata.proof]));
+  if(p.index!==await firmaDe(indice))return false;
+  const resultados=await Promise.all(registros.map(async([k,r])=>{
+    const {proof,...metadata}=r.metadata;
+    const ficha=catalogo.get(r.id);
+    const correcta=proof===await firmaDe({...r,metadata});
+    if(metadata.status==='series')return correcta;
+    try{
+      const {digest,...tabla}=p.tables[k]||{};
+      if(!correcta||metadata.status!=='sample'||!r.tableDigest||digest!==r.tableDigest||
+         ficha.description!==r.description||ficha.name!==r.name||digest!==await firmaDe(tabla)||
+         tabla.period!==metadata.period||tabla.files['index.html']!==metadata.files['index.html']||
+         !/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(tabla.anchor))delete r.tableDigest;
+    }catch{delete r.tableDigest}
+    return true;
+  }));
+  return resultados.every(Boolean);
+}
 async function cargarEdicion(catalogo, leer=fetch) {
   const lugares=[
-    'https://raw.githubusercontent.com/imatjuanmatiz/atiemppo-web/bruno-datos-publicos/datos.json',
+    'https://raw.githubusercontent.com/imatjuanmatiz/atiemppo-web/bruno-datos-publicos/datos.json'+
+      (catalogo.revision?'?web='+catalogo.revision:''),
     '/assets/datos/bruno.json'
   ];
   // En un servidor de desarrollo se prueba únicamente el extracto de ese checkout.
   if(typeof location!=='undefined'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname))lugares.shift();
+  const desarrollo=lugares.length===1;
   async function datos(url) {
     const control=new AbortController();
     const reloj=setTimeout(()=>control.abort(),3500);
@@ -63,6 +107,11 @@ async function cargarEdicion(catalogo, leer=fetch) {
       try{
         d=JSON.parse(raw);
         if(d?.estado==="en_revision" || !coincideEdicion(d,catalogo))return null;
+        if(!desarrollo&&url.startsWith('/')&&catalogo.revision){
+          const compilada=new Date(+catalogo.revision*1000-5*3600000).toISOString().slice(0,10);
+          if(d.built<compilada)return null;
+        }
+        if(!await verificarTablas(d,catalogo))return null;
       }catch{return null}
       // Toda ficha nueva se muestra y se puede buscar sin autorización para leer
       // sus cifras ni enviar su contenido a servicios de interpretación.
