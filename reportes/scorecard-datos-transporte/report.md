@@ -30,7 +30,7 @@ Los movimientos urbanos (origen = destino) ya aparecen en meses anteriores, pero
 | Viajes | 12.191.658 | 14.321.057 | 11.883.475 | 12.029.001 |
 | Valor por tonelada (COP/t) | 148.865 | 143.329 | 144.999 | 145.558 |
 
-En el acumulado 2026, los urbanos representan 10,4% de las toneladas y 17,5% de los viajes. La diferencia entre las columnas permite separar el crecimiento real de los corredores intermunicipales del efecto de incorporar actividad urbana.
+En el acumulado 2026, los movimientos urbanos representan 9,4 % de las toneladas y 14,9 % de los viajes del total de movimientos registrados. La diferencia entre las columnas permite separar el crecimiento real de los corredores intermunicipales del efecto de incorporar actividad urbana.
 
 ### Señal mensual del componente urbano en 2026
 
@@ -97,21 +97,21 @@ La tabla excluye los movimientos urbanos (origen = destino); el dashboard permit
 
 ## SICETAC 3S3 H8: cohorte fija de 100 rutas
 
-La serie usa las 100 rutas 3S3 intermunicipales con mayor tonelaje acumulado 2025–2026. El índice tiene enero de 2026 = 100 y el porcentaje muestra el aumento acumulado del costo de referencia por tonelada.
+La serie usa las 100 rutas 3S3 intermunicipales con mayor tonelaje acumulado 2025–2026. El índice tiene enero de 2026 = 100 y el porcentaje muestra el aumento acumulado del costo de referencia por tonelada. Los meses sin observación de esta cohorte se muestran como no disponibles, no como cero.
 
 | Mes 2026 | COP/t SICETAC | Índice | Aumento acumulado | Cobertura de toneladas |
 |---|---:|---:|---:|---:|
-| ene 2026 | 108.468 | 100,0 | +0.0% | 100,0% |
-| feb 2026 | 120.973 | 111,5 | +11.5% | 100,0% |
-| mar 2026 | 113.919 | 105,0 | +5.0% | 100,0% |
-| abr 2026 | 121.363 | 111,9 | +11.9% | 100,0% |
-| may 2026 | 119.392 | 110,1 | +10.1% | 100,0% |
-| jun 2026 | 121.016 | 111,6 | +11.6% | 100,0% |
-| jul 2026 | 124.958 | 115,2 | +15.2% | 100,0% |
-| ago 2026 | 127.525 | 117,6 | +17.6% | 100,0% |
-| sep 2026 | 0 | 0,0 | -100.0% | —% |
-| oct 2026 | 0 | 0,0 | -100.0% | —% |
-| nov 2026 | 0 | 0,0 | -100.0% | —% |
+| ene 2026 | 108.468 | 100,0 | +0.0% | 100,0 % |
+| feb 2026 | 120.973 | 111,5 | +11.5% | 100,0 % |
+| mar 2026 | 113.919 | 105,0 | +5.0% | 100,0 % |
+| abr 2026 | 121.363 | 111,9 | +11.9% | 100,0 % |
+| may 2026 | 119.392 | 110,1 | +10.1% | 100,0 % |
+| jun 2026 | 121.016 | 111,6 | +11.6% | 100,0 % |
+| jul 2026 | 124.958 | 115,2 | +15.2% | 100,0 % |
+| ago 2026 | 127.525 | 117,6 | +17.6% | 100,0 % |
+| sep 2026 | 128.858 | 118,8 | +18.8% | 100,0 % |
+| oct 2026 | 125.027 | 115,3 | +15.3% | 100,0 % |
+| nov 2026 | 124.255 | 114,6 | +14.6% | 100,0 % |
 
 ## Índice portuario 3S3
 
