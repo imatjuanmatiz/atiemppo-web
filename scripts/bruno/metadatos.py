@@ -183,7 +183,7 @@ def matriz(clave, pagina, datos):
         comprobar('value="pct">Aumento %' in pagina)
     else:
         inicio = mes(datos["national"]["base_table"].rsplit("_", 1)[1])
-        fin = fecha(datos["normativa"]["fecha_vigencia"][:10])
+        fin = fecha(datos.get("costDate", datos["normativa"]["fecha_vigencia"][:10]))
         comprobar(datos["national"]["cost_table"].endswith("_" + fin) and datos["baseHours"] == 288
                   and datos["currentHours"] == 230 and 'value="pct">Impacto %' in pagina)
         periodo = f"muestra {inicio} · costos {fin}"
@@ -265,6 +265,12 @@ def horas_ruta(pagina, datos, archivos):
     sellado = archivos["index.html"] == "689271b0769c00580c3cb4982616743946ded83db87b6f6892f4997fd272f63e"
     fechas = (["202605"] if sellado else []) + [fin]
     periodo = ("muestra 202605 · " if sellado else "") + "costos " + fin
+    if "samplePeriod" in datos:
+        muestra_rndc = mes(datos["samplePeriod"])
+        comprobar(f"Muestra RNDC {MESES[int(muestra_rndc[4:])-1]} de {muestra_rndc[:4]}" in pagina
+                  and muestra_rndc <= fin[:6], "Muestra de horas incompatible")
+        fechas = [muestra_rndc, fin]
+        periodo = f"muestra {muestra_rndc} · costos {fin}"
     ranking = "top100_viajes_pagados"
     comprobar(any(x["ranking"] == ranking and x["base"] == 288 and x["escenario_comparado"] == 230
                   for x in datos["summary"]) and "impacto_total_potencial_abs" in pagina)
@@ -367,6 +373,12 @@ def completar(datos, tablas):
                 "balance": max(datos["loads"]), "acpm": min(datos["acpm"]) + "–" + max(datos["acpm"]),
                 "perfil-rutas-sicetac": fecha(datos["profile"]["cut"]),
                 "diesel": fecha(datos["fuelDate"]) + " · escenario H8"}
+    # Separar la referencia puntual cuando le falta el mes anterior.
+    serie = sorted(datos["acpm"])
+    ultimo = serie[-1]
+    anterior = str(int(ultimo) - (89 if ultimo.endswith("01") else 1))
+    if len(serie) > 1 and anterior not in serie and ultimo == fecha(datos["fuelDate"])[:6]:
+        periodos["acpm"] = f"{serie[0]}–{serie[-2]} · referencia SICE-TAC {ultimo}"
     for clave, ficha in datos["reports"].items():
         meta = ficha["metadata"]
         if clave in periodos:
