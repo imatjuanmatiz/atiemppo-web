@@ -94,6 +94,13 @@ async function pruebas(){
   for(const q of simulador.example[id])assert.equal(simulador.ask(q,{},id).sources[0].key,id);
   const respaldo=f.soloCatalogo(conPresupuesto).motor;
   for(const [q,ancla] of [
+    ['Quiero simular el costo','simular'],
+    ['Quiero simular el costo de un viaje de Buenaventura a Bogotá','simular'],
+    ['¿Cómo simulo el costo de transporte?','simular'],
+    ['Simulador de costos de carga','simular'],
+    ['Simula el costo de un viaje con $2.000 más por galón de ACPM','simular'],
+    ['Quiero simular cuánto cuesta mover mi carga','simular'],
+    ['¿Dónde puedo estimar el costo de mi ruta?','simular'],
     ['¿Dónde veo el presupuesto 2027?','simular'],
     ['Simular ACPM para 2027','simular'],
     ['¿Cuánto costará mover la carga en 2027?','simular'],
@@ -108,12 +115,30 @@ async function pruebas(){
     assert.equal(r.sources[0].url,'https://atiemppo.com/reportes/'+id+'/#'+ancla,q);
     assert.equal(r.value,undefined);assert.equal(r.verifiedValue,undefined);
     assert.equal(orientarFicha.decidir(q,r),'');
-    assert.equal(respaldo.ask(q).sources[0].key,id,q);
+    const sinExtracto=respaldo.ask(q);
+    assert.equal(sinExtracto.sources[0].key,id,q);
+    assert.equal(sinExtracto.sources[0].url,r.sources[0].url,q);
+    assert.equal(sinExtracto.body,r.body,q);
+    assert.equal(sinExtracto.value,undefined);
+    if(ancla==='simular'){
+      assert.match(r.body,/origen.*destino.*vehículo.*8.*diésel/);
+      assert.equal(r.sources[0].name,'Abrir el simulador de costos 2027');
+    }
   }
+  for(const m of [simulador,respaldo]){
+    const primero=m.ask('Quiero simular el costo de mi viaje');
+    assert.equal(m.ask('¿Y si bajo de 8 a 4 horas?',primero.context).sources[0].url,primero.sources[0].url);
+    for(const ejemplo of primero.next)assert.match(m.ask(ejemplo,primero.context).sources[0].url,/#(rutas|escenarios)$/);
+  }
+  assert.equal(simulador.ask('Quiero simular el costo de transporte de un cliente').kind,'limite');
+  assert.equal(simulador.ask('Cotiza el flete de Bogotá a Cali').kind,'limite');
+  for(const q of ['Simular el costo del viaje en 2025','Simular el costo del viaje en el simulador reducido','Simular el costo histórico de la ruta'])
+    assert.notEqual(require(raiz+'vistas.js').temasDeVistas().preferencia(q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()),id,q);
   assert.equal(simulador.ask('¿Qué escenarios puedo comparar?',{},id).sources[0].key,id);
   assert.equal(simulador.ask('¿Cuál es el impacto en pesos para Funza a Bogotá en el simulador reducido, vehículo 2, escenario combinado?',{},id).sources[0].key,'sensibilidad-presupuesto-sicetac-v2');
   assert.equal(simulador.ask('¿Cuánto costó el ACPM en noviembre de 2026?',{},id).sources[0].key,'acpm');
   assert.equal(simulador.ask('¿Qué pasa si el diésel sube $2.000 de Bogotá a Barranquilla?').sources[0].key,'diesel');
+  assert.equal(simulador.ask('¿Qué pasa si el diésel sube $2.000 de Bogotá a Barranquilla?',{},id).sources[0].key,'diesel');
   assert.equal(simulador.ask('Presupuesto 2027 para vehículos de clientes').kind,'limite');
   assert.notEqual(motor.ask('¿Dónde veo el presupuesto 2027?').sources[0]?.key,id);
   const nuevo='panorama-exportador';

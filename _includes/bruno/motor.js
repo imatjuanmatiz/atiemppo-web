@@ -45,7 +45,7 @@ function BrunoReportes(d, hoy) {
     'perfil-rutas-sicetac':['¿Cuáles son las rutas SICETAC más largas desde Antioquia?','¿Cuáles son las rutas SICETAC más largas de Colombia?']
   };
   if(d.reports[presupuesto]?.soloFicha)example[presupuesto]=[
-    '¿Cómo simulo el diésel y las horas logísticas?', '¿Dónde están las 100 rutas del presupuesto 2027?'
+    '¿Cómo simulo el costo de mi viaje?', '¿Dónde están las 100 rutas del presupuesto 2027?'
   ];
   const muestras=(typeof muestrasDeBruno==='function'?muestrasDeBruno:require('./muestras.js'))({
     d,norm,answer,missing,example,source,meses,date,when,first});
@@ -375,18 +375,9 @@ function BrunoReportes(d, hoy) {
       return {...missing('No encuentro ese desglose en los reportes de transporte de carga por carretera. Si lo necesitas, puedes pedirle al equipo que revise la disponibilidad de datos.',[],['¿Qué reportes hay?']),soloSolicitud:true};
     if(/\b(solicitar|pedir|encargar|solicito|encargo)\b.{0,20}\b(informe|estudio|reporte)\b/.test(q)&&!/\b(donde|que datos|como se lee)\b/.test(q))
       return {...missing('Cuéntanos qué pregunta quieres resolver y para qué período.',[],[]),title:'Pide un reporte al equipo',soloSolicitud:true};
-    const enPresupuesto=report===presupuesto||s.refs?.[0]===presupuesto;
-    if(d.reports[presupuesto]?.soloFicha&&(vistas.preferencia(q)===presupuesto||
-       enPresupuesto&&!/\b(?:20[1-9]\d|historico|observado|indice|precio actual|v1|v2|reducido|combinado|288|230)\b/.test(q)&&
-       (/\b(escenarios|top 100|100 rutas|supuestos?|sube el (?:acpm|diesel))\b/.test(q)||
-        /\b(simul\w*|ajust\w*|cambi\w*)\b/.test(q)&&/\b(acpm|diesel|horas logist\w*)\b/.test(q)))){
-      const r=guide(q,[presupuesto]);
-      const seccion=/\b(metodo|metodologia|de donde sale|como se calcul\w*)\b/.test(q)?'metodo':
-        /\b(100 rutas|top 100|bandas?|rangos? de distancia)\b/.test(q)?'rutas':
-        /\b(escenarios|comparar|comparo)\b/.test(q)?'escenarios':'simular';
-      r.sources[0].url+='#'+seccion;
-      r.note='Elige origen, destino y vehículo. Ajusta las horas logísticas y el aumento del diésel por galón para ver el costo estimado. La simulación no es una tarifa oficial.';
-      return r;
+    if(d.reports[presupuesto]?.soloFicha){
+      const guia=vistas.guiaPresupuesto(q,source(presupuesto),report===presupuesto||s.refs?.[0]===presupuesto);
+      if(guia)return guia;
     }
     const celda=muestras.consultar(raw,s,report);
     if(celda)return celda;

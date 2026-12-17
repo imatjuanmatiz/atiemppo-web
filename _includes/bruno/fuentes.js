@@ -145,6 +145,11 @@ function soloCatalogo(catalogo) {
       .filter(p=>p[1]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(p=>p[0]);
   };
   function ask(q,s,actual) {
+    const presupuesto='presupuesto-transporte-2027';
+    if(reports[presupuesto]){
+      const guia=temas.guiaPresupuesto(norm(q),source(presupuesto),actual===presupuesto||s?.refs?.[0]===presupuesto);
+      if(guia)return guia;
+    }
     const show=/^(que reportes hay|ver temas|catalogo)$/.test(norm(q));
     const keys=show?[]:/este reporte/.test(norm(q))&&reports[actual]?[actual]:find(q);
     const k=keys[0], pasos=typeof seccionesPublicas!=='undefined'?seccionesPublicas:require('./secciones.json');

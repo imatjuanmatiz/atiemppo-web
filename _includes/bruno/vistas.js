@@ -80,11 +80,20 @@ function temasDeVistas(){
     if(/\b(pasos?|pasan|pasaron|atraviesan|atravesaron|bi[sz]agras?)\b/.test(q))ids.push('paso_probable_bogota');
     return ids;
   }
+  const presupuesto='presupuesto-transporte-2027';
+  const otraConsulta=/\b(20(?!00|27)\d\d|historico\w*|observad\w*|indice|precio actual|v1|v2|reducido|combinado|288|230|cotiza\w*|tarifa oficial|pago\w*|pagado\w*)\b/;
   function preferencia(q){
+    // Simular el costo de una ruta es distinto de consultar un pago o el alza aislada del ACPM.
+    const costo=/\b(costos?|costes?|costar\w*|cuesta\w*|fletes?)\b/.test(q);
+    const trayecto=/\b(viajes?|trayectos?|rutas?|transporte|mover (?:la |mi )?carga)\b/.test(q);
+    if(!otraConsulta.test(q)&&(
+       /\bsimul\w*\b/.test(q)&&(costo||trayecto&&!/\b(diesel|acpm|galon)\b/.test(q))||
+       /\b(estim\w*|proyect\w*|calcul\w*)\b/.test(q)&&/\bcostos?\b/.test(q)&&(trayecto||/\bcarga\b/.test(q))
+    ))return presupuesto;
     // La proyección 2027 es una ficha de navegación, separada del diésel a H8
     // y de las series históricas del ACPM. También aplica en modo solo catálogo.
     if(/\b(diesel|acpm)\b/.test(q)&&/\bhoras logist\w*\b/.test(q)&&
-       /\b(simul\w*|ajust\w*|escenarios?|presupuest\w*)\b/.test(q)&&!/\b20(?!27)\d\d\b/.test(q))
+       /\b(simul\w*|ajust\w*|escenarios?|presupuest\w*)\b/.test(q)&&!otraConsulta.test(q))
       return 'presupuesto-transporte-2027';
     if(/\b2027\b/.test(q)&&(
        /\bpresupuest\w*\b/.test(q)||
@@ -104,12 +113,33 @@ function temasDeVistas(){
     if(esAcceso.test(q)||/\bbogota\b/.test(q)&&(esZoom.test(q)||mercancias.test(q)&&sentidos(q).length))return 'access';
     return '';
   }
-  return {perfil,esZoom,esAcceso,esTop,masLargas,otroExtremo,mercancias,guia,sentidos,preferencia};
+  // Misma guía con el extracto verificado o solo con el catálogo. El costo se calcula en el reporte.
+  function guiaPresupuesto(q,fuente,contexto){
+    const sigue=contexto&&!otraConsulta.test(q)&&(
+      /\b(escenarios|top 100|100 rutas|supuestos?|[0-8] ?(?:h|horas?)|como (?:lo )?simulo)\b/.test(q)||
+      /\bsube el (?:acpm|diesel)$/.test(q)||
+      /\b(ajust\w*|cambi\w*|simulo|simular)\b/.test(q)&&/\b(acpm|diesel|horas logist\w*)\b/.test(q));
+    if(preferencia(q)!==presupuesto&&!sigue)return null;
+    const seccion=/\b(metodo|metodologia|de donde sale|como se calcul\w*|supuestos?)\b/.test(q)?'metodo':
+      /\b(100 rutas|top 100|bandas?|rangos? de distancia)\b/.test(q)?'rutas':
+      /\b(escenarios|comparar|comparo)\b/.test(q)?'escenarios':'simular';
+    const [name,body]={
+      simular:['Abrir el simulador de costos 2027','Elige el origen, el destino, la variante de la ruta y el vehículo. Ajusta las horas de espera, cargue y descargue (hasta 8 en total) y el aumento del diésel por galón.'],
+      escenarios:['Comparar escenarios','Elige tu ruta y vehículo. En la tabla, cruza la fila del aumento del diésel con la columna de horas logísticas. Selecciona un costo para probar esa combinación.'],
+      rutas:['Ver las 100 rutas','Selecciona las 100 rutas nacionales o un rango de distancia. Busca el origen o el destino y elige una ruta para llevarla al simulador.'],
+      metodo:['Ver los supuestos del cálculo','Revisa cómo se ajustan el componente laboral, los demás costos fijos, los variables por kilómetro y los peajes. El aumento del diésel se aplica por separado.']
+    }[seccion];
+    const note=seccion==='simular'?'El simulador te muestra el costo estimado por viaje. Para ver cuánto ahorrarías, deja fijo el diésel y cambia solo las horas.':'Los resultados son estimaciones para presupuestar.';
+    return {kind:'orientacion',title:'Presupuesto de transporte 2027',body,note,
+      sources:[{...fuente,name,url:fuente.url+'#'+seccion}],context:{refs:[presupuesto]},
+      next:seccion==='simular'?['¿Cómo comparo los escenarios de diésel de 2027?','¿Dónde están las 100 rutas del presupuesto 2027?']:['Quiero simular el costo de mi viaje']};
+  }
+  return {perfil,esZoom,esAcceso,esTop,masLargas,otroExtremo,mercancias,guia,sentidos,preferencia,guiaPresupuesto};
 }
 
 function consultasDeVistas({d,norm,num,human,when,meses,calendario,temporal,metric,places,
                             answer,missing,clarify,example,comprensible,route}) {
-  const {perfil,esZoom,esAcceso,esTop,masLargas,otroExtremo,mercancias,guia,sentidos,preferencia}=temasDeVistas();
+  const {perfil,esZoom,esAcceso,esTop,masLargas,otroExtremo,mercancias,guia,sentidos,preferencia,guiaPresupuesto}=temasDeVistas();
   const {blocks,cut}=d.access;
   const ventana=p=>when(p.slice(0,4)+'01',p);
   const unidades=['viajes','toneladas'];
@@ -363,6 +393,6 @@ function consultasDeVistas({d,norm,num,human,when,meses,calendario,temporal,metr
     return direcciones.every(x=>x===r.flow)&&seleccion.every(c=>c===r.corridor)&&
       (!/\btodos los corredores\b/.test(q)||r.corridor===toda);
   }
-  return {consultar,preferencia,indexar,coincide,periodo,filtroDeCifra};
+  return {consultar,preferencia,guiaPresupuesto,indexar,coincide,periodo,filtroDeCifra};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={consultasDeVistas,vistasCoherentes,temasDeVistas};

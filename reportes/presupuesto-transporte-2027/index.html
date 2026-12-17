@@ -98,6 +98,8 @@ input[type=range]::-moz-range-thumb{background:var(--teal);border:3px solid whit
  .portal span{display:none}
 }
 @media(max-width:350px){.portal a{font-size:12px}}
+#preguntaBruno{font-size:14px;font-weight:600;padding:7px 0;white-space:nowrap;margin-left:auto}
+@media(max-width:810px){#preguntaBruno{margin-left:0;font-size:13px}}
 @media print{.portal{display:none}}
 </style></head>
 <body>
@@ -134,7 +136,8 @@ input[type=range]::-moz-range-thumb{background:var(--teal);border:3px solid whit
 <header><div class="kicker">Presupuesto 2027 &nbsp; · &nbsp; Colombia &nbsp; / &nbsp; 17 dic 2026</div>
 <h1>¿Cuánto costará mover la carga en 2027?</h1>
 <p>Elige una ruta y un vehículo. Mueve las horas logísticas y el precio del diésel para ver el efecto por viaje.</p>
-<div class="row quick"><small>Prueba un caso</small><button data-case="0">Funza → Bogotá · C2</button><button data-case="1">Buenaventura → Bogotá · 3S3</button><button data-case="2">Barranquilla → Cartagena · C3</button></div>
+<div class="row quick"><small>Prueba un caso</small><button data-case="0">Funza → Bogotá · C2</button><button data-case="1">Buenaventura → Bogotá · 3S3</button><button data-case="2">Barranquilla → Cartagena · C3</button>
+<a id="preguntaBruno" href="https://atiemppo.com/reportes/#bruno" target="_blank" rel="noopener" hidden>Pregúntale a Bruno <span aria-hidden="true">↗</span></a></div>
 </header>
 <noscript>Activa JavaScript para calcular los escenarios en tu navegador.</noscript>
 <div class="main" id="simular">
@@ -222,6 +225,8 @@ input[type=range]::-moz-range-thumb{background:var(--teal);border:3px solid whit
 <script>
 'use strict';
 const $=id=>document.getElementById(id),D=JSON.parse($('catalog').textContent),P=D.p;
+// El catálogo ya incluye su propio botón de Bruno encima de la vista previa.
+$('preguntaBruno').hidden=window.self!==window.top;
 const formats=[0,1,2,3].map(n=>new Intl.NumberFormat('es-CO',{minimumFractionDigits:n,maximumFractionDigits:n}));
 const fmt=(v,n=0)=>formats[n].format(v),money=v=>'$'+fmt(v),pct=v=>'+'+fmt(v,2)+' %',hours=v=>fmt(v,v%1?1:0)+' h';
 const txt=(k,v)=>$(k).textContent=v,clean=s=>String(s).toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
