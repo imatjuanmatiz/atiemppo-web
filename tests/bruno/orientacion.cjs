@@ -83,6 +83,39 @@ async function pruebas(){
   }
   const f=require(raiz+'fuentes.js');
   const catalogo=new Map(Object.values(d.reports).map(x=>[x.id,x]));
+  // La tarjeta pública ofrece navegación, sin atribuirle las cifras del
+  // simulador anterior ni pedir una clasificación remota de la pregunta.
+  const id='presupuesto-transporte-2027', conPresupuesto=new Map(catalogo);
+  conPresupuesto.set(id,{id,name:'Presupuesto de transporte 2027 · Diésel y horas logísticas',
+    help:'Simula el costo de transporte según el vehículo, las horas y el diésel.',updated:d.built});
+  const datos=await f.cargarEdicion(conPresupuesto,async()=>Response.json(d));
+  assert(datos.reports[id].soloFicha);
+  const simulador=require(raiz+'motor.js')(datos,d.built),orientarFicha=orientar(simulador,datos);
+  for(const q of simulador.example[id])assert.equal(simulador.ask(q,{},id).sources[0].key,id);
+  const respaldo=f.soloCatalogo(conPresupuesto).motor;
+  for(const [q,ancla] of [
+    ['¿Dónde veo el presupuesto 2027?','simular'],
+    ['Simular ACPM para 2027','simular'],
+    ['¿Cuánto costará mover la carga en 2027?','simular'],
+    ['¿Qué pasa si el diésel sube $2.000 de Bogotá a Barranquilla en 2027?','simular'],
+    ['¿Cómo simulo el diésel y las horas logísticas?','simular'],
+    ['¿Cómo se calcula el presupuesto de transporte 2027?','metodo'],
+    ['¿Cómo comparo los escenarios de diésel de 2027?','escenarios'],
+    ['¿Dónde están las 100 rutas del presupuesto 2027?','rutas']
+  ]){
+    const r=simulador.ask(q);
+    assert.equal(r.kind,'orientacion',q);
+    assert.equal(r.sources[0].url,'https://atiemppo.com/reportes/'+id+'/#'+ancla,q);
+    assert.equal(r.value,undefined);assert.equal(r.verifiedValue,undefined);
+    assert.equal(orientarFicha.decidir(q,r),'');
+    assert.equal(respaldo.ask(q).sources[0].key,id,q);
+  }
+  assert.equal(simulador.ask('¿Qué escenarios puedo comparar?',{},id).sources[0].key,id);
+  assert.equal(simulador.ask('¿Cuál es el impacto en pesos para Funza a Bogotá en el simulador reducido, vehículo 2, escenario combinado?',{},id).sources[0].key,'sensibilidad-presupuesto-sicetac-v2');
+  assert.equal(simulador.ask('¿Cuánto costó el ACPM en noviembre de 2026?',{},id).sources[0].key,'acpm');
+  assert.equal(simulador.ask('¿Qué pasa si el diésel sube $2.000 de Bogotá a Barranquilla?').sources[0].key,'diesel');
+  assert.equal(simulador.ask('Presupuesto 2027 para vehículos de clientes').kind,'limite');
+  assert.notEqual(motor.ask('¿Dónde veo el presupuesto 2027?').sources[0]?.key,id);
   const nuevo='panorama-exportador';
   catalogo.set(nuevo,{name:'Panorama exportador',help:'Evolución aduanera',id:nuevo,updated:d.built});
   const conFicha=await f.cargarEdicion(catalogo,async()=>Response.json(d));

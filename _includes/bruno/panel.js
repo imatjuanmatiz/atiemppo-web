@@ -67,7 +67,7 @@ function montarBruno({host,datos,motor,plantilla,estilos,alCerrar,alResponder,co
       ['¿Y si el diésel sube $2.000 por galón?','¿Qué pasa si el diésel sube $2.000 por galón?'],
       pagados?[`¿Dónde veo los ${motor.num(pagados)} viajes con pago?`]:['¿En qué reporte encuentro los puertos?']
     ] :picks?[["¿Qué muestra este reporte?"],...picks.slice(0,2).map(x=>[x,x]),['¿Qué otros reportes hay?','¿Qué reportes hay?']]:[['¿Qué muestra este reporte?','¿Qué muestra este reporte?'],['Ver otros reportes','¿Qué reportes hay?']];
-    if(!motor.soloCatalogo && !motor.muestras?.has(lastReport) && !['score','access','perfil-rutas-sicetac','top'].includes(lastReport) && pagados){
+    if(!motor.soloCatalogo && !motor.muestras?.has(lastReport) && !['score','access','perfil-rutas-sicetac','top','presupuesto-transporte-2027'].includes(lastReport) && pagados){
       const pregunta=`¿Dónde veo los ${motor.num(pagados)} viajes con pago?`;
       if(quick.length===4)quick.splice(2,1,[pregunta]);
       else quick.splice(quick.length-1,0,[pregunta]);

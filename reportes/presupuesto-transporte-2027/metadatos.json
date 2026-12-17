@@ -1,0 +1,208 @@
+{
+  "slug": "presupuesto-transporte-2027",
+  "title": "¿Cuánto costará mover la carga en 2027?",
+  "version": 3,
+  "updated_at": "2026-12-17",
+  "data_cut": "2026-12-01",
+  "rndc_start": "202601",
+  "rndc_cut": "202611",
+  "forecast_year": 2027,
+  "type": "sicetac_proyeccion_presupuesto",
+  "status": "publicado",
+  "artifact_sha256": "fe512d5fa9535173c0de94ab9b1c1812f89b8da30822542ad2fc8613a59907a0",
+  "sha256": {
+    "100-rutas-nacionales.csv": "308fb5d1234a4e77da4293c948dcf17f7605f4d25a90b004e4a2c9651691f799",
+    "500-rutas-por-distancia.csv": "957bc6c3340a96ba24a445fb2b9621093d3107f1d28a4ff2ef17c562e110e6cd",
+    "index.html": "fe512d5fa9535173c0de94ab9b1c1812f89b8da30822542ad2fc8613a59907a0",
+    "report.md": "51510a1eca3ff9b518fc18907297a6e6b78678ae60244c8f7558a00eb3160134"
+  },
+  "descarga": {
+    "tipo": "formulario",
+    "ancla": "#pdf-gerencial",
+    "sha256": "83d3ba7deaa6dee08ea49578bd4d22d50944db55180f8ea8375ead7f5c7fb3a5",
+    "requiere": [
+      "nombre",
+      "correo",
+      "autorización de tratamiento para la solicitud"
+    ],
+    "opcionales": [
+      "empresa",
+      "contacto comercial"
+    ],
+    "archivo_publico": false
+  },
+  "fuente": "Mintransporte · SICE-TAC y RNDC. Cálculos ATIEMPPO.",
+  "unidad": "COP por viaje, redondeado al peso. Variaciones porcentuales frente a diciembre con las mismas horas.",
+  "terminos": [
+    "ACPM",
+    "diésel",
+    "horas logísticas",
+    "costos de transporte",
+    "salario",
+    "presupuesto 2027",
+    "peajes"
+  ],
+  "alcance": "Carga general en estacas, vehículo cargado. Simulación de presupuesto, sujeta a cambios oficiales.",
+  "parametros": {
+    "base_acpm_cop_galon": 11616,
+    "aumentos_cop_galon": [
+      0,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+    ],
+    "laboral_pct": 11.1,
+    "ipc_estimado_pct": 6.79,
+    "referencia_salario": "https://www.presidencia.gov.co/prensa/Paginas/Salario-minimo-para-2027-aumenta-10-1-revela-presidente-Abelardo-De-La-Espriella-20261215.aspx",
+    "referencia_ipc": "https://forbes.co/economia-y-finanzas/analistas-esperan-que-el-banco-de-la-republica-mantenga-la-tasa-en-1225-en-diciembre",
+    "horas_logisticas": 8,
+    "capacidad_horas_mes": 230,
+    "limitacion": "Para C2 y livianos se omite el incremento de la caseta Unisabana en 230 variantes."
+  },
+  "secciones": [
+    {
+      "ancla": "#simular",
+      "nombre": "Costo por viaje",
+      "defecto": "Buenaventura → Bogotá, ID 154, 3S3, 8 h y +1.000 COP/galón",
+      "filtros": [
+        "origen",
+        "destino",
+        "variante",
+        "vehículo",
+        "horas",
+        "ACPM",
+        "laboral",
+        "IPC",
+        "variables por km",
+        "peajes",
+        "viajes previstos"
+      ],
+      "pasos": [
+        "Elegir origen y destino en el sentido del viaje.",
+        "Seleccionar variante y vehículo.",
+        "Ajustar horas logísticas de 0 a 24 y diésel de 0 a 5.000 COP por galón."
+      ]
+    },
+    {
+      "ancla": "#escenarios",
+      "nombre": "Sensibilidad",
+      "pasos": [
+        "Escoger un caso en el simulador.",
+        "Seleccionar el costo en la fila del incremento y la columna de horas."
+      ]
+    },
+    {
+      "ancla": "#rutas",
+      "nombre": "Ranking por viajes RNDC",
+      "pasos": [
+        "Seleccionar las 100 nacionales o un rango.",
+        "Filtrar por ciudad o ID y elegir el par."
+      ],
+      "ranking": "Viajes de enero a noviembre con códigos distintos. Un par por sentido, menor ID para distancia. Desempate por kilos y DANE.",
+      "criterio": "Los viajes se repiten en las nueve configuraciones de cada par. Sumar una sola vez. El top nacional está contenido en las 500 rutas.",
+      "bandas": [
+        "Hasta 50 km",
+        "Más de 50 a 100 km",
+        "Más de 100 a 200 km",
+        "Más de 200 a 300 km",
+        "Más de 300 km"
+      ],
+      "vehiculos": [
+        "C2",
+        "C2L1",
+        "C2L2",
+        "C2L3",
+        "C3",
+        "2S2",
+        "2S3",
+        "3S2",
+        "3S3"
+      ],
+      "datos": [
+        "500-rutas-por-distancia.csv",
+        "100-rutas-nacionales.csv"
+      ]
+    },
+    {
+      "ancla": "#conecta",
+      "nombre": "Servicios y comunidad de ATIEMPPO",
+      "pagina_pdf": 4,
+      "enlaces": [
+        {
+          "id": "sicetac",
+          "titulo": "Usa SICETAC al Instante",
+          "descripcion": "Conoce las rutas por WhatsApp",
+          "url": "https://wa.me/573134503694?text=Hola%2C%20quiero%20consultar%20SICETAC%20al%20Instante.%20Mi%20ruta%20es%3A"
+        },
+        {
+          "id": "comunidad",
+          "titulo": "Únete a nuestra comunidad de Datos e IA",
+          "descripcion": "ATICA en WhatsApp",
+          "url": "https://chat.whatsapp.com/KMImAUgKOzjEwMPquCDtvO"
+        },
+        {
+          "id": "boletin",
+          "titulo": "Únete a El Dato Logístico",
+          "descripcion": "Recibe los análisis en tu correo",
+          "url": "https://www.eldatologistico.com/subscribe"
+        }
+      ]
+    },
+    {
+      "ancla": "#metodo",
+      "nombre": "Alcance y fuentes"
+    }
+  ],
+  "resumen_pdf_h8": {
+    "operacion": "Promedio simple de cambios individuales, 90.855 combinaciones de 10.095 variantes y nueve vehículos.",
+    "pagina": 1,
+    "aumento_medio_pct": [
+      5.89,
+      6.89,
+      7.9,
+      9.91,
+      11.92,
+      13.93,
+      15.94
+    ],
+    "variantes": 10095,
+    "pares": 8852
+  },
+  "pruebas_lectura": [
+    {
+      "id": 11016,
+      "vehiculo": "C2",
+      "ruta": "Funza → Bogotá",
+      "base_h8": 565614,
+      "proyeccion_h8": [
+        608869,
+        610419,
+        611969,
+        615069,
+        618169,
+        621270,
+        624370
+      ]
+    },
+    {
+      "id": 154,
+      "vehiculo": "3S3",
+      "ruta": "Buenaventura → Bogotá",
+      "base_h8": 4807591,
+      "proyeccion_h8": [
+        5060366,
+        5117402,
+        5174438,
+        5288511,
+        5402583,
+        5516655,
+        5630727
+      ]
+    }
+  ],
+  "url": "https://atiemppo.com/reportes/presupuesto-transporte-2027/",
+  "text_url": "https://atiemppo.com/reportes/presupuesto-transporte-2027/report.md"
+}

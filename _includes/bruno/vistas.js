@@ -81,6 +81,17 @@ function temasDeVistas(){
     return ids;
   }
   function preferencia(q){
+    // La proyección 2027 es una ficha de navegación, separada del diésel a H8
+    // y de las series históricas del ACPM. También aplica en modo solo catálogo.
+    if(/\b(diesel|acpm)\b/.test(q)&&/\bhoras logist\w*\b/.test(q)&&
+       /\b(simul\w*|ajust\w*|escenarios?|presupuest\w*)\b/.test(q)&&!/\b20(?!27)\d\d\b/.test(q))
+      return 'presupuesto-transporte-2027';
+    if(/\b2027\b/.test(q)&&(
+       /\bpresupuest\w*\b/.test(q)||
+       /\b(simul\w*|escenarios?|proyect\w*|estim\w*|sube|subiera|alza|impacto|costara\w*|costaria\w*)\b/.test(q)&&
+       /\b(diesel|acpm|galon|horas logist\w*|carga|transport\w*|fletes?|rutas?|viajes?|sicetac)\b/.test(q)||
+       /\bcostos? (?:de |del )?transporte\b/.test(q)&&!/\b(indice|historico|observado)\b/.test(q)
+    ))return 'presupuesto-transporte-2027';
     if(/\b(?:rutas?|variantes?)\b/.test(q)&&/\bsicetac\b/.test(q)&&
        /\b(?:catalogo|cuantas rutas|numero de rutas|cantidad de rutas)\b/.test(q)&&
        !/\b(?:costos?|horas|indice|presupuesto|combustible|acpm|diesel|vehiculo|top 50)\b/.test(q))return perfil;
