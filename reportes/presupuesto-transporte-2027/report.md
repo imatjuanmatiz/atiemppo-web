@@ -23,11 +23,13 @@ Valores en COP por viaje para carga general en estacas, vehículo cargado. En di
 ## ¿Cómo reproducir un escenario?
 
 1. Elige origen y destino en el sentido del viaje. Selecciona la variante y el vehículo.
-2. Ajusta de 0 a 24 horas logísticas y el aumento del diésel de $0 a $5.000 por galón.
+2. Ajusta de 0 a 8 horas logísticas totales en pasos de media hora y el aumento del diésel de $0 a $5.000 por galón.
 3. [Compara las combinaciones de horas y combustible](https://atiemppo.com/reportes/presupuesto-transporte-2027/#escenarios). La referencia de diciembre usa las mismas horas que el escenario elegido.
 4. Para consultar los recorridos más frecuentes, escoge el ranking nacional o una de las cinco bandas de distancia. Cada límite superior se incluye en su banda.
 
 ## Alcance y fuentes
+
+El simulador limita a 8 horas la suma de espera, cargue y descargue por viaje. Para el pago al titular del vehículo, el umbral de 8 horas se evalúa por separado para cargue y descargue, incluyendo la espera de cada actividad. La simulación no liquida excedentes. Consulta el [artículo 15 del Decreto 1017 de 2025](https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=264276) y la [pregunta 17 de Mintransporte](https://plc.mintransporte.gov.co/SiceTAC/Preguntas-frecuentes).
 
 SICE-TAC de Mintransporte del 1 de diciembre de 2026. Se modelan 10.095 variantes, 8.852 pares dirigidos y nueve configuraciones. El ajuste del 11,1 % sobre el componente laboral se basa en el [anuncio de salario y auxilio para 2027](https://www.presidencia.gov.co/prensa/Paginas/Salario-minimo-para-2027-aumenta-10-1-revela-presidente-Abelardo-De-La-Espriella-20261215.aspx). El [IPC estimado para el cierre de 2026](https://forbes.co/economia-y-finanzas/analistas-esperan-que-el-banco-de-la-republica-mantenga-la-tasa-en-1225-en-diciembre) de 6,79 % se aplica al resto de costos fijos, los variables por kilómetro y los peajes. El diésel se ajusta por separado. Para C2 y livianos se omite el incremento de la caseta Unisabana en 230 variantes. Son estimaciones presupuestales de ATIEMPPO sujetas a cambios en los parámetros oficiales.
 

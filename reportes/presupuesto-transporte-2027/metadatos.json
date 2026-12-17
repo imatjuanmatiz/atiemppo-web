@@ -1,7 +1,7 @@
 {
   "slug": "presupuesto-transporte-2027",
   "title": "¿Cuánto costará mover la carga en 2027?",
-  "version": 3,
+  "version": 4,
   "updated_at": "2026-12-17",
   "data_cut": "2026-12-01",
   "rndc_start": "202601",
@@ -9,12 +9,12 @@
   "forecast_year": 2027,
   "type": "sicetac_proyeccion_presupuesto",
   "status": "publicado",
-  "artifact_sha256": "fe512d5fa9535173c0de94ab9b1c1812f89b8da30822542ad2fc8613a59907a0",
+  "artifact_sha256": "b50893c1b0553f6e36a6340c60437def87eaac5012619139186abc97bce1ce47",
   "sha256": {
     "100-rutas-nacionales.csv": "308fb5d1234a4e77da4293c948dcf17f7605f4d25a90b004e4a2c9651691f799",
     "500-rutas-por-distancia.csv": "957bc6c3340a96ba24a445fb2b9621093d3107f1d28a4ff2ef17c562e110e6cd",
-    "index.html": "fe512d5fa9535173c0de94ab9b1c1812f89b8da30822542ad2fc8613a59907a0",
-    "report.md": "51510a1eca3ff9b518fc18907297a6e6b78678ae60244c8f7558a00eb3160134"
+    "index.html": "b50893c1b0553f6e36a6340c60437def87eaac5012619139186abc97bce1ce47",
+    "report.md": "b74af6ff4c1fd73a2a54dc78fd878a2accb352114fcc71f07042f2f98554d517"
   },
   "descarga": {
     "tipo": "formulario",
@@ -60,6 +60,20 @@
     "referencia_ipc": "https://forbes.co/economia-y-finanzas/analistas-esperan-que-el-banco-de-la-republica-mantenga-la-tasa-en-1225-en-diciembre",
     "horas_logisticas": 8,
     "capacidad_horas_mes": 230,
+    "rango_horas_logisticas": {
+      "minimo": 0,
+      "maximo": 8,
+      "paso": 0.5,
+      "accesos": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "alcance": "Tope de la simulación para la suma de tiempos de espera, cargue y descargue. No liquida excedentes por actividad.",
+      "referencia": "https://plc.mintransporte.gov.co/SiceTAC/Preguntas-frecuentes"
+    },
     "limitacion": "Para C2 y livianos se omite el incremento de la caseta Unisabana en 230 variantes."
   },
   "secciones": [
@@ -83,7 +97,7 @@
       "pasos": [
         "Elegir origen y destino en el sentido del viaje.",
         "Seleccionar variante y vehículo.",
-        "Ajustar horas logísticas de 0 a 24 y diésel de 0 a 5.000 COP por galón."
+        "Ajustar de 0 a 8 horas logísticas totales en pasos de media hora y el aumento del diésel de 0 a 5.000 COP por galón."
       ]
     },
     {

@@ -30,7 +30,8 @@ input[type=range]::-moz-range-thumb{background:var(--teal);border:3px solid whit
 @media screen and (max-width:810px){
  .mobilecost{position:sticky;top:0;z-index:5;background:var(--ink);margin:0 -3px 14px;padding:9px 13px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;color:#fff;gap:10px;box-shadow:0 4px 13px #0e304121}
  .mobilecost b{font-size:21px;letter-spacing:-.025em}.mobilecost span{font-size:13px;color:var(--aqua);font-weight:600}.pan{display:block;font-size:12px;color:var(--teal);margin:8px 0}
- #hp{display:grid;grid-template-columns:repeat(4,1fr)}
+ #hp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #hp button{min-width:0}
  .scenario .scroll td:first-child,.scenario .scroll th:first-child{position:sticky;left:0;background:#f2f6f7;box-shadow:1px 0 #d6e2e6}
  .scenario .scroll tr.sel td:first-child{background:#d4efe8}
  header .kicker{font-size:10.5px;letter-spacing:.065em}
@@ -124,8 +125,8 @@ input[type=range]::-moz-range-thumb{background:var(--teal);border:3px solid whit
 </div>
 <details class="infra small"><summary id="road"></summary><p id="path"></p><p id="trips"></p></details>
 <div class="control"><div class="between"><label for="hours">Horas logísticas</label><output class="bigval" id="hout" for="hours"></output></div>
-<input type="range" id="hours" min="0" max="24" step=".5" value="8">
-<div class="chips" id="hp"></div><p class="sub">Tiempo de espera, cargue y descargue adicional al recorrido.</p><p id="hoursDelta"></p></div>
+<input type="range" id="hours" min="0" max="8" step=".5" value="8" aria-describedby="hourScope">
+<div class="chips" id="hp"></div><p class="sub" id="hourScope">Espera, cargue y descargue. Simula hasta 8 h en total.</p><p id="hoursDelta"></p></div>
 <div class="control"><div class="between"><label for="diesel">Aumento del diésel</label><output class="bigval" id="dout" for="diesel"></output></div>
 <input type="range" id="diesel" min="0" max="5000" step="50" value="1000">
 <div class="chips diesel" id="dp"></div><p class="sub" id="price"></p></div>
@@ -150,7 +151,7 @@ input[type=range]::-moz-range-thumb{background:var(--teal);border:3px solid whit
 <div class="between"><span id="ref"></span><strong id="base"></strong></div>
 </section>
 <section class="card split">
-<div class="metrics"><div><small>Una hora adicional</small><strong id="marginal"></strong><small>por viaje en 2027</small></div><div><small>Solo por el diésel</small><strong id="fuelPart" style="color:var(--coral)"></strong><small id="fuelDesc"></small></div></div>
+<div class="metrics"><div><small>Hora logística</small><strong id="marginal"></strong><small>por viaje en 2027</small></div><div><small>Solo por el diésel</small><strong id="fuelPart" style="color:var(--coral)"></strong><small id="fuelDesc"></small></div></div>
 <div class="breaks"><h3>¿De dónde sale el aumento?</h3><div id="bars" style="margin-top:12px"></div></div>
 <p class="note" id="action"></p><p class="note warn" id="tollWarning" hidden></p>
 <p class="sub" id="budget"></p>
@@ -177,6 +178,7 @@ input[type=range]::-moz-range-thumb{background:var(--teal);border:3px solid whit
 <div class="method"><div class="grid2"><div>
 <h3>Del costo de diciembre al presupuesto</h3>
 <p>Usamos SICE-TAC del 1 de diciembre de 2026 para carga general, vehículo cargado y carrocería de estacas. Cada escenario parte del costo de movilización más las horas logísticas elegidas por el valor hora de diciembre. Se conservan la distancia y el tiempo de recorrido.</p>
+<p><b>Horas logísticas.</b> El simulador admite hasta 8 horas en total para espera, cargue y descargue. Este límite acota la proyección. Para el pago al titular del vehículo, la norma cuenta por separado las 8 horas de cargue y las 8 de descargue, cada una con su espera. El simulador no liquida excedentes. Consulta el <a href="https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=264276" target="_blank" rel="noopener">artículo 15 del Decreto 1017 de 2025</a> y la <a href="https://plc.mintransporte.gov.co/SiceTAC/Preguntas-frecuentes" target="_blank" rel="noopener">pregunta 17 de Mintransporte</a>.</p>
 <p>El <a href="https://www.presidencia.gov.co/prensa/Paginas/Salario-minimo-para-2027-aumenta-10-1-revela-presidente-Abelardo-De-La-Espriella-20261215.aspx" target="_blank" rel="noopener">anuncio salarial para 2027</a> sitúa el salario en $1.927.746 y el auxilio en $294.254. El ingreso conjunto pasa de $2.000.000 a $2.222.000. El 11,1 % aproxima la variación del componente laboral de $3.594.933 al mes. El salario básico aumenta 10,1 % y el auxilio, 18,13 %.</p>
 <p>Se resta ese componente de los fijos antes de aplicar el IPC estimado de <a href="https://forbes.co/economia-y-finanzas/analistas-esperan-que-el-banco-de-la-republica-mantenga-la-tasa-en-1225-en-diciembre" target="_blank" rel="noopener">6,79 % para el cierre de 2026, encuesta Citi</a>. Se distribuyen los ajustes de fijos entre 230 horas mensuales y se multiplican por las horas de recorrido más las logísticas. Los variables por km, incluidos imprevistos, y los peajes también suben con el IPC por defecto.</p>
 <p>El aumento del ACPM se multiplica por los galones estimados según el terreno y el rendimiento del vehículo. Este rubro queda fuera del IPC. Cada incremento directo incorpora una sola vez el factor de otros costos e ICA de diciembre, 1,199824.</p></div>
@@ -277,7 +279,8 @@ function combo(id,first){
 combo('orig',true);combo('dest',false);
 $('swap').onclick=()=>selectRoute(roads.get(current.d+current.o)[0]);
 $('via').onchange=()=>selectRoute(byId.get(+$('via').value));
-for(const [id,slider,values] of [['hp','hours',[0,2,4,6,8,12,16,24]],['dp','diesel',D.steps]]){
+const hourChoices=[0,2,4,6,8];
+for(const [id,slider,values] of [['hp','hours',hourChoices],['dp','diesel',D.steps]]){
  for(const n of values){
   const btn=document.createElement('button');btn.dataset.value=n;
   btn.textContent=slider==='hours'?hours(n):n?'+'+fmt(n):'$0';
@@ -323,7 +326,7 @@ function update(){
  matrix();ranking()
 }
 function matrix(){
- const r=current,hs=[...new Set([S.h,4,8,12])],ds=[...new Set([...D.steps,S.d])].sort((a,b)=>a-b);
+ const r=current,hs=[...new Set([S.h,4,6,8])],ds=[...new Set([...D.steps,S.d])].sort((a,b)=>a-b);
  txt('context',title(r)+' · '+D.labels[S.i]+' · ID '+r.id+' · '+hours(S.h)+' logísticas seleccionadas');
  let body='<thead><tr><th>Alza / galón</th>'+hs.map(h=>'<th class="'+(h===S.h?'sel':'')+'">Costo · '+hours(h)+'</th>').join('')+'<th>Variación · '+hours(S.h)+'</th><th>Solo diésel</th><th>Precio / galón</th></tr></thead><tbody>';
  matrixData=[];
