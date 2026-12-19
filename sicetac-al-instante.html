@@ -11,14 +11,14 @@ translations:
 {% include analytics.html %}
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>SICETAC al Instante: valor en plaza y SICETAC | ATIEMPPO</title>
-<meta name="description" content="Consulta al instante el valor en plaza y el valor SICETAC de tu ruta, con peajes y horas logísticas, en la web o por WhatsApp."/>
+<title>SICETAC al Instante: calcula el valor de tu ruta | ATIEMPPO</title>
+<meta name="description" content="Calcula o consulta el valor SICETAC y el valor en plaza de tu ruta, con peajes y horas logísticas, en la web o por WhatsApp."/>
 <meta name="llms-txt" content="https://atiemppo.com/llms.txt"/>
 <!-- WebMCP origin trial de Chrome 149-156 para https://atiemppo.com; expira el 2026-11-16. -->
 <meta http-equiv="origin-trial" content="AtIH/DqXUriQ6Mw8YRpy7aLqHNKkxJYiA3Bddku26h0o718LguAckUbyFmz9xDg+fVfy0thedeTGLAA6Gz5jxg8AAABMeyJvcmlnaW4iOiJodHRwczovL2F0aWVtcHBvLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxNzk0ODczNjAwfQ=="/>
 <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt"/>
-<meta property="og:title" content="SICETAC al Instante: valor en plaza y SICETAC | ATIEMPPO"/>
-<meta property="og:description" content="Consulta al instante el valor en plaza y el valor SICETAC de tu ruta, con peajes y horas logísticas, en la web o por WhatsApp."/>
+<meta property="og:title" content="SICETAC al Instante: calcula el valor de tu ruta | ATIEMPPO"/>
+<meta property="og:description" content="Calcula o consulta el valor SICETAC y el valor en plaza de tu ruta, con peajes y horas logísticas, en la web o por WhatsApp."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://atiemppo.com/sicetac-al-instante/"/>
 <meta property="og:locale" content="es_CO"/>
@@ -229,8 +229,8 @@ footer{background:var(--navy-d);color:#cdd8e6;padding:40px 28px}
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "@id": "https://atiemppo.com/sicetac-al-instante/#webapp",
-  "name": "SICETAC al Instante: valor en plaza y SICETAC | ATIEMPPO",
-  "description": "Consulta al instante el valor en plaza y el valor SICETAC de tu ruta, con peajes y horas logísticas, en la web o por WhatsApp.",
+  "name": "SICETAC al Instante: calcula el valor de tu ruta | ATIEMPPO",
+  "description": "Calcula o consulta el valor SICETAC y el valor en plaza de tu ruta, con peajes y horas logísticas, en la web o por WhatsApp.",
   "url": "https://sicealinstante.vercel.app/",
   "inLanguage": "es",
   "applicationCategory": "BusinessApplication",
@@ -261,6 +261,7 @@ footer{background:var(--navy-d);color:#cdd8e6;padding:40px 28px}
           <div class="stat"><div class="n">Peajes</div><div class="l">total y detalle</div></div>
         </div>
       </div>
+      <div>
       <div class="product-panel" aria-label="Ejemplo de consulta SICETAC al Instante">
         <p class="example-note">Ejemplo de respuesta · valores ilustrativos. Consulta el período y las referencias disponibles en la aplicación.</p>
         <div class="dots" aria-hidden="true"></div>
@@ -286,10 +287,20 @@ footer{background:var(--navy-d);color:#cdd8e6;padding:40px 28px}
           </div>
         </div>
       </div>
+      <p class="learn-next">¿Quieres hacer este análisis con tus propios datos? Mira el curso <a href="/cursos/agentes-de-ia/">Agentes de IA para procesos reales</a>.</p>
+      </div>
     </div>
     <aside class="learn-next" aria-label="Cursos de datos e IA">
       <p class="lead">¿Trabajas con estos datos todos los días? Aprende a analizarlos con IA. <a href="/cursos/">Cursos de datos e IA</a></p>
     </aside>
+    <section class="learn-next" aria-labelledby="siguiente-paso-instante">
+      <h2 id="siguiente-paso-instante">Siguiente paso</h2>
+      <ul>
+        <li><a href="/sesion-personalizada/">Entrenamiento en IA para ejecutivos y directivos</a></li>
+        <li><a href="/consultoria/">Consultoría acelerada con IA</a></li>
+        <li><a href="/workshop/">Workshop de IA para equipos</a></li>
+      </ul>
+    </section>
   </section>
 
   <section class="section" id="modelo">
