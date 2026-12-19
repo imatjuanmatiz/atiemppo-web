@@ -1,7 +1,7 @@
 {
   "slug": "presupuesto-transporte-2027",
   "title": "¿Cuánto costará mover la carga en 2027?",
-  "version": 7,
+  "version": 8,
   "updated_at": "2026-12-19",
   "data_cut": "2026-12-01",
   "rndc_start": "202601",
@@ -9,12 +9,12 @@
   "forecast_year": 2027,
   "type": "sicetac_proyeccion_presupuesto",
   "status": "publicado",
-  "artifact_sha256": "8367663b20057f8707b38324bcedeed294139046e13c19b49e2474f7fe3d92ec",
+  "artifact_sha256": "5b9277d58c11da0b23a1243f62f50c691b6196d70469460b50ab89e7a4b75f9b",
   "sha256": {
     "100-rutas-nacionales.csv": "e1be4d4f17ffdae31f89a37090151febb89d91ace64272d47299506f75e69203",
     "500-rutas-por-distancia.csv": "fa3c114978557945cc1ab094e34ec1f4c5964d2d49424c1c39cb6fc7c3ac704a",
-    "index.html": "8367663b20057f8707b38324bcedeed294139046e13c19b49e2474f7fe3d92ec",
-    "report.md": "33d6e41a755dd7b1e1ba539132f66718d2a840c48014f9af824a86bd739bf0a3"
+    "index.html": "5b9277d58c11da0b23a1243f62f50c691b6196d70469460b50ab89e7a4b75f9b",
+    "report.md": "db9c087b45b992c3f9c52a474ec1598ffe8e25b62d04c11e6c879376cc2bd3d9"
   },
   "descarga": {
     "tipo": "formulario",
@@ -68,7 +68,8 @@
       "proyeccion": "Hora base + (aumento laboral mensual + aumento de los demás fijos mensuales) × factor / horas mensuales.",
       "factor": 1.199824,
       "laboral_base_cop_mes": 3594933,
-      "comparacion": "Se comparan las mismas horas. El ahorro se calcula con el valor de cada año antes de redondear al peso. Los subtotales ya forman parte del viaje."
+      "comparacion": "Se comparan las mismas horas. El ahorro se calcula con el valor de cada año antes de redondear al peso. Los subtotales ya forman parte del viaje.",
+      "tiempo_ahorrado": "Minutos y horas decimales entre paréntesis. Para compensar el alza del diésel se divide el sobrecosto por viaje entre el valor de la hora de 2027. Cada unidad se redondea por separado."
     },
     "rango_horas_logisticas": {
       "minimo": 0,

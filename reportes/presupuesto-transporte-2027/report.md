@@ -31,6 +31,8 @@ La hora de 2027 suma a la de diciembre el aumento mensual del componente laboral
 
 Con ocho horas en el 3S3, el tiempo logístico pasa de $719.120 a $774.414. Estos subtotales ya están incluidos en el viaje. Cada ahorro se calcula con el valor de la hora del año correspondiente y se redondea al peso al final.
 
+Al pasar de ocho a cuatro horas ahorras 240 minutos (4 h) por viaje. Para saber cuánto tiempo tendrías que ahorrar para compensar solo el alza del diésel, divide el sobrecosto del combustible por el valor de la hora de 2027. El simulador muestra los minutos y, entre paréntesis, las horas decimales.
+
 ## ¿Cómo reproducir un escenario?
 
 1. Elige origen y destino en el sentido del viaje. Selecciona la variante y el vehículo.

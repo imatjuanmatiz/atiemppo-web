@@ -245,6 +245,15 @@ const $=id=>document.getElementById(id),D=JSON.parse($('catalog').textContent),P
 $('preguntaBruno').hidden=window.self!==window.top;
 const formats=[0,1,2,3].map(n=>new Intl.NumberFormat('es-CO',{minimumFractionDigits:n,maximumFractionDigits:n}));
 const fmt=(v,n=0)=>formats[n].format(v),money=v=>'$'+fmt(v),pct=v=>'+'+fmt(v,2)+' %',hours=v=>fmt(v,v%1?1:0)+' h';
+const timeMinutes=new Intl.NumberFormat('es-CO',{maximumFractionDigits:1});
+const timeHours=new Intl.NumberFormat('es-CO',{maximumFractionDigits:2});
+function savedTime(h){
+ // Convertir antes de redondear conserva la precisión de ambas unidades.
+ const m=h*60;
+ const mins=m>0&&m<.05?'menos de 0,1':timeMinutes.format(m);
+ const hrs=h>0&&h<.005?'menos de 0,01':timeHours.format(h);
+ return mins+(mins==='1'?' minuto':' minutos')+' ('+hrs+' h)';
+}
 const txt=(k,v)=>$(k).textContent=v,clean=s=>String(s).toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const opts=(id,pairs,v)=>{$(id).replaceChildren(...pairs.map(([k,label])=>new Option(label,k)));$(id).value=v};
 const roads=new Map(),byId=new Map(),origins=new Map(),collator=new Intl.Collator('es',{sensitivity:'base'});
@@ -361,7 +370,7 @@ function update(){
  txt('desc',D.labels[i]+'  ·  '+fmt(r.km,2)+' km  ·  '+hours(h)+' logísticas  ·  ID '+r.id);
  txt('mTotal',money(a.total));txt('mPct',pct(a.pct));
  const toHours=h===8?4:h,saved=8-toHours;
- txt('hoursDelta','Bajar de 8 a '+hours(toHours)+' ahorraría '+money(saved*a.baseHour)+' por viaje en dic. 2026 y '+money(saved*a.perHour)+' en 2027.');
+ txt('hoursDelta','Al pasar de 8 a '+hours(toHours)+' ahorras '+savedTime(saved)+' por viaje. Eso equivale a '+money(saved*a.baseHour)+' en dic. 2026 y '+money(saved*a.perHour)+' en 2027.');
  txt('cost',money(a.total));txt('change',pct(a.pct));txt('diff','+'+money(a.diff)+' por viaje');
  txt('ref','Diciembre de 2026 · '+hours(h)+' logísticas');txt('base',money(a.base));
  txt('baseHour',money(a.baseHour));txt('marginal',money(a.perHour));
@@ -372,8 +381,10 @@ function update(){
  const partLabels=['Laboral','Otros fijos','Variables por km','Peajes','Diésel'];
  const max=Math.max(...a.parts,1);
  $('bars').innerHTML=a.parts.map((p,j)=>'<div class="bar"><span>'+partLabels[j]+'</span><i aria-hidden="true"><span style="width:'+p/max*100+'%"></span></i><b>+'+money(p)+'</b></div>').join('');
- let minutes=a.fuel/a.perHour*60;
- txt('action',!d?'Con el diésel al precio de diciembre, el resto de los ajustes suma '+money(a.diff)+' por viaje.':minutes>h*60?'El alza del diésel equivale a '+fmt(minutes,1)+' minutos de operación. Supera el tiempo logístico elegido.': 'Ahorrar '+(minutes<.05?'menos de 0,1':fmt(minutes,1))+' minutos de espera por viaje compensaría el alza del diésel.');
+ const requiredHours=a.fuel/a.perHour;
+ txt('action',!d?'Con el diésel al precio de diciembre, el resto de los ajustes suma '+money(a.diff)+' por viaje.':
+   requiredHours>h?'Para compensar el alza del diésel tendrías que ahorrar '+savedTime(requiredHours)+' por viaje. Supera el tiempo logístico elegido.':
+   'Ahorrar '+savedTime(requiredHours)+' por viaje compensaría el alza del diésel.');
  $('tollWarning').hidden=!!r.t&&!unknown(r,i);
  txt('tollWarning',r.t?'Unisabana no tiene tarifa positiva aplicable a este vehículo. Se omite el aumento de esa caseta.':'Ruta sin casetas listadas en el archivo de diciembre. El ajuste por peajes es $0.');
  txt('budget',S.vol>1?'Para '+fmt(S.vol)+' viajes iguales, presupuesta '+money(a.total*S.vol)+', un aumento de '+money(a.diff*S.vol)+'.':'Carga general · Estacas · Vehículo cargado · Proyección de ATIEMPPO.');
