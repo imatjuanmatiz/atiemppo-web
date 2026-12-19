@@ -1,20 +1,20 @@
 {
   "slug": "presupuesto-transporte-2027",
   "title": "¿Cuánto costará mover la carga en 2027?",
-  "version": 6,
-  "updated_at": "2026-12-17",
+  "version": 7,
+  "updated_at": "2026-12-19",
   "data_cut": "2026-12-01",
   "rndc_start": "202601",
   "rndc_cut": "202611",
   "forecast_year": 2027,
   "type": "sicetac_proyeccion_presupuesto",
   "status": "publicado",
-  "artifact_sha256": "c833d5cfe59f097d4d2b5792d88551dc507c4e5a3829e6291ab4451b0e72098d",
+  "artifact_sha256": "8367663b20057f8707b38324bcedeed294139046e13c19b49e2474f7fe3d92ec",
   "sha256": {
-    "100-rutas-nacionales.csv": "308fb5d1234a4e77da4293c948dcf17f7605f4d25a90b004e4a2c9651691f799",
-    "500-rutas-por-distancia.csv": "957bc6c3340a96ba24a445fb2b9621093d3107f1d28a4ff2ef17c562e110e6cd",
-    "index.html": "c833d5cfe59f097d4d2b5792d88551dc507c4e5a3829e6291ab4451b0e72098d",
-    "report.md": "b74af6ff4c1fd73a2a54dc78fd878a2accb352114fcc71f07042f2f98554d517"
+    "100-rutas-nacionales.csv": "e1be4d4f17ffdae31f89a37090151febb89d91ace64272d47299506f75e69203",
+    "500-rutas-por-distancia.csv": "fa3c114978557945cc1ab094e34ec1f4c5964d2d49424c1c39cb6fc7c3ac704a",
+    "index.html": "8367663b20057f8707b38324bcedeed294139046e13c19b49e2474f7fe3d92ec",
+    "report.md": "33d6e41a755dd7b1e1ba539132f66718d2a840c48014f9af824a86bd739bf0a3"
   },
   "descarga": {
     "tipo": "formulario",
@@ -37,6 +37,8 @@
     "ACPM",
     "diésel",
     "horas logísticas",
+    "hora logística actual y esperada",
+    "ahorro de tiempo",
     "costos de transporte",
     "salario",
     "presupuesto 2027",
@@ -60,6 +62,14 @@
     "referencia_ipc": "https://forbes.co/economia-y-finanzas/analistas-esperan-que-el-banco-de-la-republica-mantenga-la-tasa-en-1225-en-diciembre",
     "horas_logisticas": 8,
     "capacidad_horas_mes": 230,
+    "hora_logistica": {
+      "unidad": "COP por hora",
+      "base": "Valor hora SICE-TAC de diciembre de 2026 por vehículo.",
+      "proyeccion": "Hora base + (aumento laboral mensual + aumento de los demás fijos mensuales) × factor / horas mensuales.",
+      "factor": 1.199824,
+      "laboral_base_cop_mes": 3594933,
+      "comparacion": "Se comparan las mismas horas. El ahorro se calcula con el valor de cada año antes de redondear al peso. Los subtotales ya forman parte del viaje."
+    },
     "rango_horas_logisticas": {
       "minimo": 0,
       "maximo": 8,
@@ -97,7 +107,8 @@
       "pasos": [
         "Elegir origen y destino en el sentido del viaje.",
         "Seleccionar variante y vehículo.",
-        "Ajustar de 0 a 8 horas logísticas totales en pasos de media hora y el aumento del diésel de 0 a 5.000 COP por galón."
+        "Ajustar de 0 a 8 horas logísticas totales en pasos de media hora y el aumento del diésel de 0 a 5.000 COP por galón.",
+        "En Hora logística, comparar el valor actual y el esperado. Cambiar el IPC o el componente laboral en Supuestos para recalcular la hora de 2027."
       ]
     },
     {
@@ -199,7 +210,15 @@
         618169,
         621270,
         624370
-      ]
+      ],
+      "hora_2027_cop": 61220,
+      "hora_dic26_cop": 56571,
+      "aumento_hora_cop": 4649,
+      "variacion_hora_pct": 8.2187,
+      "logistica_dic26_cop": 452568,
+      "logistica_2027_cop": 489763,
+      "ahorro_8_a_4_dic26_cop": 226284,
+      "ahorro_8_a_4_2027_cop": 244882
     },
     {
       "id": 154,
@@ -214,7 +233,15 @@
         5402583,
         5516655,
         5630727
-      ]
+      ],
+      "hora_2027_cop": 96802,
+      "hora_dic26_cop": 89890,
+      "aumento_hora_cop": 6912,
+      "variacion_hora_pct": 7.6891,
+      "logistica_dic26_cop": 719120,
+      "logistica_2027_cop": 774414,
+      "ahorro_8_a_4_dic26_cop": 359560,
+      "ahorro_8_a_4_2027_cop": 387207
     }
   ],
   "url": "https://atiemppo.com/reportes/presupuesto-transporte-2027/",

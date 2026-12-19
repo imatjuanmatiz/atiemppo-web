@@ -27,6 +27,13 @@ input[type=range]::-moz-range-thumb{background:var(--teal);border:3px solid whit
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{background:white;font-size:12px}.actions,.quick,.tabletools,.chips,.reset,.ranked,.foot,button,.options,input[type=range],#rutas,#metodo{display:none}header{padding:5px 0}.card,.dark{box-shadow:none;break-inside:avoid;print-color-adjust:exact;padding:13px}.main{grid-template-columns:1fr 1fr}.wrap{width:100%}.scroll{overflow:visible}.scroll td,.scroll th{padding:5px;font-size:11px}.scroll td button,.scroll th button{display:inline}.move{grid-template-columns:1fr 1fr}h1{font-size:25px}.dark .cost{font-size:36px}.bar{font-size:12px}.scenario{break-before:page}.control{padding-top:7px;margin-top:9px}}
 .mobilecost,.pan{display:none}#hoursDelta{font-size:13px;margin-top:7px;color:var(--teal);font-weight:600}.mobilecost[hidden]{display:none}
+.hourly,.fuel-line{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.hourly{margin-bottom:12px}
+#hourChange,#marginal{color:var(--teal)}
+#hourChange{font-size:14px;font-weight:650}
+.fuel-line{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;font-size:14px}
+#fuelPart{font-size:18px;color:var(--coral)}
+.metrics small:last-child{margin-top:2px}
 @media screen and (max-width:810px){
  .mobilecost{position:sticky;top:0;z-index:5;background:var(--ink);margin:0 -3px 14px;padding:9px 13px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;color:#fff;gap:10px;box-shadow:0 4px 13px #0e304121}
  .mobilecost b{font-size:21px;letter-spacing:-.025em}.mobilecost span{font-size:13px;color:var(--aqua);font-weight:600}.pan{display:block;font-size:12px;color:var(--teal);margin:8px 0}
@@ -133,7 +140,7 @@ input[type=range]::-moz-range-thumb{background:var(--teal);border:3px solid whit
 <a id="savePDF" download="El-Dato-Logistico-Presupuesto-2027.pdf">Volver a descargar el PDF ↓</a></div>
 </dialog>
 <main class="wrap">
-<header><div class="kicker">Presupuesto 2027 &nbsp; · &nbsp; Colombia &nbsp; / &nbsp; 17 dic 2026</div>
+<header><div class="kicker">Presupuesto 2027 &nbsp; · &nbsp; Colombia &nbsp; / &nbsp; 19 dic 2026</div>
 <h1>¿Cuánto costará mover la carga en 2027?</h1>
 <p>Elige una ruta y un vehículo. Mueve las horas logísticas y el precio del diésel para ver el efecto por viaje.</p>
 <div class="row quick"><small>Prueba un caso</small><button data-case="0">Funza → Bogotá · C2</button><button data-case="1">Buenaventura → Bogotá · 3S3</button><button data-case="2">Barranquilla → Cartagena · C3</button>
@@ -181,7 +188,14 @@ input[type=range]::-moz-range-thumb{background:var(--teal);border:3px solid whit
 <div class="between"><span id="ref"></span><strong id="base"></strong></div>
 </section>
 <section class="card split">
-<div class="metrics"><div><small>Hora logística</small><strong id="marginal"></strong><small>por viaje en 2027</small></div><div><small>Solo por el diésel</small><strong id="fuelPart" style="color:var(--coral)"></strong><small id="fuelDesc"></small></div></div>
+<div id="hourComparison" role="group" aria-labelledby="hourTitle">
+<div class="hourly"><h3 id="hourTitle">Hora logística</h3><span id="hourChange"></span></div>
+<div class="metrics">
+<div><small>Actual · dic. 2026</small><strong id="baseHour"></strong><small id="baseHoursCost"></small></div>
+<div><small>Esperada · 2027</small><strong id="marginal"></strong><small id="expectedHoursCost"></small></div>
+</div>
+</div>
+<div class="fuel-line"><span>Solo por el diésel <small id="fuelDesc"></small></span><strong id="fuelPart"></strong></div>
 <div class="breaks"><h3>¿De dónde sale el aumento?</h3><div id="bars" style="margin-top:12px"></div></div>
 <p class="note" id="action"></p><p class="note warn" id="tollWarning" hidden></p>
 <p class="sub" id="budget"></p>
@@ -207,7 +221,9 @@ input[type=range]::-moz-range-thumb{background:var(--teal);border:3px solid whit
 <div class="kicker">Alcance y fuentes</div><h2 style="margin-top:6px">Cómo se construyó la estimación</h2>
 <div class="method"><div class="grid2"><div>
 <h3>Del costo de diciembre al presupuesto</h3>
-<p>Usamos SICE-TAC del 1 de diciembre de 2026 para carga general, vehículo cargado y carrocería de estacas. Cada escenario parte del costo de movilización más las horas logísticas elegidas por el valor hora de diciembre. Se conservan la distancia y el tiempo de recorrido.</p>
+<p>Usamos SICE-TAC del 1 de diciembre de 2026 para carga general, vehículo cargado y carrocería de estacas. Comparamos el viaje con las mismas horas logísticas en ambos años. La distancia y el tiempo de recorrido se mantienen.</p>
+<p><b>Valor de la hora.</b> La hora actual es la de diciembre de 2026 para el vehículo elegido. Para estimar la de 2027 sumamos el aumento mensual del componente laboral y de los demás costos fijos, dividido entre 230 horas y multiplicado por 1,199824. El diésel, los peajes y los variables por kilómetro cambian el costo del viaje, pero no el valor de la hora.</p>
+<p>El costo de las horas seleccionadas ya está incluido en cada total. Para comparar el ahorro por reducir tiempos, multiplicamos las horas que se ahorran por el valor de la hora de cada año. Redondeamos al peso al final de cada cálculo.</p>
 <p><b>Horas logísticas.</b> El simulador admite hasta 8 horas en total para espera, cargue y descargue. Este límite acota la proyección. Para el pago al titular del vehículo, la norma cuenta por separado las 8 horas de cargue y las 8 de descargue, cada una con su espera. El simulador no liquida excedentes. Consulta el <a href="https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=264276" target="_blank" rel="noopener">artículo 15 del Decreto 1017 de 2025</a> y la <a href="https://plc.mintransporte.gov.co/SiceTAC/Preguntas-frecuentes" target="_blank" rel="noopener">pregunta 17 de Mintransporte</a>.</p>
 <p>El <a href="https://www.presidencia.gov.co/prensa/Paginas/Salario-minimo-para-2027-aumenta-10-1-revela-presidente-Abelardo-De-La-Espriella-20261215.aspx" target="_blank" rel="noopener">anuncio salarial para 2027</a> sitúa el salario en $1.927.746 y el auxilio en $294.254. El ingreso conjunto pasa de $2.000.000 a $2.222.000. El 11,1 % aproxima la variación del componente laboral de $3.594.933 al mes. El salario básico aumenta 10,1 % y el auxilio, 18,13 %.</p>
 <p>Se resta ese componente de los fijos antes de aplicar el IPC estimado de <a href="https://forbes.co/economia-y-finanzas/analistas-esperan-que-el-banco-de-la-republica-mantenga-la-tasa-en-1225-en-diciembre" target="_blank" rel="noopener">6,79 % para el cierre de 2026, encuesta Citi</a>. Se distribuyen los ajustes de fijos entre 230 horas mensuales y se multiplican por las horas de recorrido más las logísticas. Los variables por km, incluidos imprevistos, y los peajes también suben con el IPC por defecto.</p>
@@ -252,8 +268,10 @@ const value=(r,s,h=s.h,d=s.d)=>{
  const k=(travel+h)/P.hours,base=h8+(h-8)*hour;
  const parts=[P.labor*s.lab*k,(f-P.labor)*s.ipc*k,variable*s.vr,toll*s.toll,gal*d].map(x=>x*P.factor);
  const diff=parts.reduce((a,b)=>a+b,0),total=base+diff;
- const perHour=hour+(P.labor*s.lab+(f-P.labor)*s.ipc)*P.factor/P.hours;
- return {base,parts,diff,total,pct:100*diff/base,perHour,gal,travel,fuel:parts[4]}
+ // La variación horaria ya está en las dos partidas de fijos del viaje.
+ const hourDelta=(P.labor*s.lab+(f-P.labor)*s.ipc)*P.factor/P.hours;
+ const perHour=hour+hourDelta;
+ return {base,parts,diff,total,pct:100*diff/base,baseHour:hour,perHour,hourDelta,hourPct:100*hourDelta/hour,gal,travel,fuel:parts[4]}
 };
 function routeLabel(r,j){
  const via=r.road.match(/\bV[IÍ]A\s+(.+)$/i);
@@ -342,11 +360,15 @@ function update(){
  txt('hout',hours(h));txt('dout','+'+money(d)+'/gal');txt('routeName',title(r));
  txt('desc',D.labels[i]+'  ·  '+fmt(r.km,2)+' km  ·  '+hours(h)+' logísticas  ·  ID '+r.id);
  txt('mTotal',money(a.total));txt('mPct',pct(a.pct));
- const effect=(h-8)*a.perHour;
- txt('hoursDelta',effect?money(Math.abs(effect))+(effect<0?' menos':' más')+' por viaje frente a 8 h con el mismo diésel.':'Bajar de 8 a 4 h ahorraría '+money(4*a.perHour)+' por viaje.');
+ const toHours=h===8?4:h,saved=8-toHours;
+ txt('hoursDelta','Bajar de 8 a '+hours(toHours)+' ahorraría '+money(saved*a.baseHour)+' por viaje en dic. 2026 y '+money(saved*a.perHour)+' en 2027.');
  txt('cost',money(a.total));txt('change',pct(a.pct));txt('diff','+'+money(a.diff)+' por viaje');
  txt('ref','Diciembre de 2026 · '+hours(h)+' logísticas');txt('base',money(a.base));
- txt('marginal',money(a.perHour));txt('fuelPart','+'+money(a.fuel));txt('fuelDesc',fmt(a.gal,2)+' gal por viaje');
+ txt('baseHour',money(a.baseHour));txt('marginal',money(a.perHour));
+ txt('hourChange','+'+money(a.hourDelta)+' por hora ('+pct(a.hourPct)+')');
+ txt('baseHoursCost',hours(h)+' · '+money(h*a.baseHour));
+ txt('expectedHoursCost',hours(h)+' · '+money(h*a.perHour));
+ txt('fuelPart','+'+money(a.fuel));txt('fuelDesc','· '+fmt(a.gal,2)+' gal por viaje');
  const partLabels=['Laboral','Otros fijos','Variables por km','Peajes','Diésel'];
  const max=Math.max(...a.parts,1);
  $('bars').innerHTML=a.parts.map((p,j)=>'<div class="bar"><span>'+partLabels[j]+'</span><i aria-hidden="true"><span style="width:'+p/max*100+'%"></span></i><b>+'+money(p)+'</b></div>').join('');
@@ -399,8 +421,10 @@ $('rank').onclick=e=>{
 for(const id of ['hours','diesel','cfg','lab','toll','ipc','mode','variable','volume'])$(id).addEventListener('input',update);
 for(const id of ['band','search'])$(id).addEventListener('input',()=>{ranking();$('rank').parentElement.parentElement.scrollTop=0});
 function download(data,name){
- const header=['id_sicetac','origen','departamento_origen','destino','departamento_destino','km','viajes_par_ene_nov26_no_sumar_entre_escenarios','vehiculo','horas_logisticas','aumento_galon','precio_galon','laboral_pct','ipc_pct','variables_pct','peajes_pct','dic26_cop','adicional_laboral','adicional_otros_fijos','adicional_variables','adicional_peajes','adicional_diesel','proy_2027_cop','variacion_pct','costo_hora_2027','estado_peaje'];
- const cells=data.map(([r,h,d,v])=>[r.id,...D.loc[r.o],...D.loc[r.d],r.km,r.n||'',D.labels[S.i],h,d,P.acpm+d,...[S.lab,S.ipc,S.vr,S.toll].map(x=>+(x*100).toFixed(2)),Math.round(v.base),...v.parts.map(Math.round),Math.round(v.total),+v.pct.toFixed(4),Math.round(v.perHour),unknown(r,S.i)?'Revisar Unisabana':r.t?'Con casetas':'Sin casetas listadas']);
+ const header=['id_sicetac','origen','departamento_origen','destino','departamento_destino','km','viajes_par_ene_nov26_no_sumar_entre_escenarios','vehiculo','horas_logisticas','aumento_galon','precio_galon','laboral_pct','ipc_pct','variables_pct','peajes_pct','dic26_cop','adicional_laboral','adicional_otros_fijos','adicional_variables','adicional_peajes','adicional_diesel','proy_2027_cop','variacion_pct','costo_hora_2027','estado_peaje',
+   'hora_dic26_cop','aumento_hora_cop','variacion_hora_pct','logistica_dic26_cop','logistica_2027_cop'];
+ const cells=data.map(([r,h,d,v])=>[r.id,...D.loc[r.o],...D.loc[r.d],r.km,r.n||'',D.labels[S.i],h,d,P.acpm+d,...[S.lab,S.ipc,S.vr,S.toll].map(x=>+(x*100).toFixed(2)),Math.round(v.base),...v.parts.map(Math.round),Math.round(v.total),+v.pct.toFixed(4),Math.round(v.perHour),unknown(r,S.i)?'Revisar Unisabana':r.t?'Con casetas':'Sin casetas listadas',
+   v.baseHour,Math.round(v.hourDelta),+v.hourPct.toFixed(4),Math.round(h*v.baseHour),Math.round(h*v.perHour)]);
  const content=[header,...cells].map(row=>row.map(v=>typeof v==='number'?String(v).replace('.',','):'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8'}));
  a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)

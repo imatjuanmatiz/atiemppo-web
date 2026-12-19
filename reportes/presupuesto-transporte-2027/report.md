@@ -2,7 +2,7 @@
 
 [Simular un viaje](https://atiemppo.com/reportes/presupuesto-transporte-2027/#simular) · [Consultar las rutas](https://atiemppo.com/reportes/presupuesto-transporte-2027/#rutas) · [Solicitar el PDF gerencial](https://atiemppo.com/reportes/presupuesto-transporte-2027/#pdf-gerencial)
 
-El Dato Logístico · ATIEMPPO · 17 de diciembre de 2026
+El Dato Logístico · ATIEMPPO · Publicado el 17 de diciembre de 2026 · Actualizado el 19 de diciembre de 2026
 
 ## ¿Cómo cambia el costo por viaje?
 
@@ -19,6 +19,17 @@ Con ocho horas logísticas, la variación media frente a diciembre de 2026 es de
 | +$5.000 | 15,94 % | $624.370 | $5.630.727 |
 
 Valores en COP por viaje para carga general en estacas, vehículo cargado. En diciembre de 2026 los recorridos costaban $565.614 (ID 11016) y $4.807.591 (ID 154), respectivamente. Con el mismo incremento de $1.000 por galón, reducir de ocho a cuatro horas logísticas en Buenaventura → Bogotá lleva la proyección de $5.174.438 a $4.787.232.
+
+## ¿Cuánto vale una hora logística?
+
+| Ruta y vehículo | Hora actual, dic. 2026 | Hora esperada, 2027 | Aumento por hora | Variación | Ahorro de 8 a 4 h, dic. 2026 | Ahorro de 8 a 4 h, 2027 |
+|---|---:|---:|---:|---:|---:|---:|
+| Funza → Bogotá · C2 | $56.571 | $61.220 | +$4.649 | +8,22 % | $226.284 | $244.882 |
+| Buenaventura → Bogotá · 3S3 | $89.890 | $96.802 | +$6.912 | +7,69 % | $359.560 | $387.207 |
+
+La hora de 2027 suma a la de diciembre el aumento mensual del componente laboral y de los demás costos fijos, dividido entre 230 horas y multiplicado por 1,199824. El cambio de precio del diésel afecta el viaje y deja intacta la hora logística.
+
+Con ocho horas en el 3S3, el tiempo logístico pasa de $719.120 a $774.414. Estos subtotales ya están incluidos en el viaje. Cada ahorro se calcula con el valor de la hora del año correspondiente y se redondea al peso al final.
 
 ## ¿Cómo reproducir un escenario?
 
