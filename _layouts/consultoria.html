@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="/assets/css/site-foundation.css?v=20261021">
   <link rel="stylesheet" href="/assets/css/home-2026.css">
   <link rel="stylesheet" href="/assets/css/home-2027.css?v=20261209">
-  <link rel="stylesheet" href="/assets/css/consultoria.css?v=20261212">
+  <link rel="stylesheet" href="/assets/css/consultoria.css?v=20261214">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,6 +78,7 @@
     <section class="container consult-hero" aria-labelledby="consult-hero-title">
       <div>
         <h1 id="consult-hero-title"><span class="consult-label">{{ page.service }} {{ page.specialty }}</span> {{ page.question }}</h1>
+        {% if page.definition %}<p class="consult-definition">{{ page.definition }}</p>{% endif %}
         <p class="consult-intro">{{ page.intro }}</p>
         <div class="consult-actions">
           <a class="h27-btn h27-btn--primary" href="#preguntas">{{ page.explore }} ↓</a>
