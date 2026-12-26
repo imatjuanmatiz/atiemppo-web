@@ -44,9 +44,12 @@ def guardar(tabla, clave, valor):
 
 
 def objeto(pares):
-    resultado = {}
-    for clave, valor in pares:
-        guardar(resultado, clave, valor)
+    resultado = dict(pares)
+    if len(resultado) != len(pares):
+        # Solo recorremos los pares en Python para identificar la primera clave repetida.
+        vistos = {}
+        for clave, valor in pares:
+            guardar(vistos, clave, valor)
     return resultado
 
 
@@ -55,6 +58,27 @@ def invalido(token):
 
 
 JSON = json.JSONDecoder(object_pairs_hook=objeto, parse_constant=invalido)
+
+
+def series_scorecard(texto):
+    """Valida el JSON completo y conserva solo las dos series que coteja nacional()."""
+    campos = ("monthly", "monthly_movements")
+
+    def seleccionar(pares):
+        # El decodificador entrega los hijos antes que la raíz. Soltar cada ruta
+        # en este punto evita acumular los diccionarios de detalle en sus listas.
+        fila = objeto(pares)
+        if "mes" in fila or ("monthly" in fila and "monthly_movements" in fila):
+            return fila
+        return None
+
+    datos = json.loads(texto, object_pairs_hook=seleccionar, parse_constant=invalido)
+    exigir(isinstance(datos, dict) and all(isinstance(datos.get(c), list) for c in campos),
+           "Faltan series mensuales del Scorecard")
+    for campo in campos:
+        exigir(all(isinstance(fila, dict) and "mes" in fila for fila in datos[campo]),
+               f"Fila mensual sin mes en {campo}")
+    return {campo: datos[campo] for campo in campos}
 
 
 def validar_numero(valor, *, entero=False, positivo=False):
@@ -706,10 +730,12 @@ def verificar_edicion(ficha, corte, pagina):
 def extraer(raiz, hoy):
     informes, paginas, muestras = catalogo(raiz, hoy)
     score = "reportes/" + informes["score"]["id"] + "/"
-    ficha = datos_html(paginas["sice"], "scorecard-data", etiqueta=True)
-    corte, actividad = nacional(leer(raiz, score + "report.md"), ficha["rndc"],
-                               JSON.decode(leer(raiz, score + "scorecard_data.json", 100_000_000)))
+    # Evitar que los dos Scorecards completos coincidan en memoria.
+    serie = series_scorecard(leer(raiz, score + "scorecard_data.json", 100_000_000))
+    ficha = datos_html(paginas.pop("sice"), "scorecard-data", etiqueta=True)
+    corte, actividad = nacional(leer(raiz, score + "report.md"), ficha["rndc"], serie)
     base, sice = indice_nacional(ficha["sice"])
+    del ficha
     app_capitales = datos_html(paginas["cap"], "APP")
     capital = capitales(app_capitales, base)
     # El selector Base tiene series distintas. Nunca se rebasa el índice a mano.
