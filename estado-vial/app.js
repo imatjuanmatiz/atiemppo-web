@@ -5,6 +5,8 @@
   // Llave publicable (pública por diseño): solo puede ejecutar la función de lectura del estado vial.
   var KEY = 'sb_publishable_JsIxJw4cAsSDVJA9XLF-hg_oAicXqYW';
   var REFRESH_MS = 5 * 60 * 1000;
+  var REQUEST_TIMEOUT_MS = 30000;
+  var loading = false;
   var TZ = 'America/Bogota';
   var CAT = {
     novedad: { label: 'Novedades', one: 'novedad', color: '#c62828' },
@@ -32,11 +34,11 @@
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
   function norm(s) { return (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
 
-  function call(body) {
+  function call(body, signal) {
     return fetch(API, {
       method: 'POST',
       headers: { 'apikey': KEY, 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(body || {}), cache: 'no-store'
+      body: JSON.stringify(body || {}), cache: 'no-store', signal: signal
     }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
 
@@ -159,7 +161,13 @@
   }
 
   function renderMap() {
-    if (!window.L || !state.geo) return;
+    if (!state.geo) {
+      // Un mapa anterior no corresponde al resumen de una carga parcial.
+      if (state.layer) state.layer.remove();
+      state.layer = null;
+      return;
+    }
+    if (!window.L) return;
     if (!state.map) {
       state.map = L.map('ev-map', { scrollWheelZoom: false }).setView([4.6, -74.1], 6);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -210,7 +218,16 @@
   }
 
   function load() {
-    return Promise.all([call({}), call({ p_formato: 'geojson' }).catch(function () { return null; })])
+    // El temporizador y el regreso a la pestaña pueden coincidir.
+    if (document.hidden || loading) return;
+    loading = true;
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT_MS);
+    var summaryRequest = call({}, controller.signal);
+    var mapRequest = window.L
+      ? call({ p_formato: 'geojson' }, controller.signal).catch(function () { return null; })
+      : null;
+    return Promise.all([summaryRequest, mapRequest])
       .then(function (res) {
         if (!res[0] || res[0].contract !== 'vial_estado_general.v1') throw new Error('contrato');
         state.data = res[0]; state.geo = res[1];
@@ -223,6 +240,11 @@
           $('ev-summary').textContent = 'No fue posible cargar el estado vial en este momento. Intente de nuevo en unos minutos.';
           $('ev-status').textContent = 'Sin conexión con el grafo vial.';
         }
+      })
+      .finally(function () {
+        clearTimeout(timeout);
+        controller.abort(); // Si falla el resumen, cancelar el mapa pendiente.
+        loading = false;
       });
   }
 
@@ -242,8 +264,8 @@
       t = setTimeout(function () { state.q = e.target.value.trim(); if (state.data) { renderList(); renderMap(); } }, 200);
     });
     load();
-    setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+    setInterval(load, REFRESH_MS);
+    document.addEventListener('visibilitychange', load);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
