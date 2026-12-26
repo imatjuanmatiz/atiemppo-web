@@ -59,6 +59,21 @@ async function pruebas(){
   const obvia=await responder(servicio(null,sinCobro),cruce);
   assert.equal(sinCobro.length,0);
   assert.equal(obvia.details.length,2);
+  // Una pista adicional no cambia la prioridad de los cruces resueltos.
+  const remotas=[];
+  const conRuido=servicio({via:'luna',accion:'orientar',fuentes:['access']},remotas);
+  for(const [q,par] of [
+    ['¿Qué informe permite cruzar el pago del RNDC con los costos de SICE-TAC y del ACPM?',['score','sice']],
+    ['¿Qué datos permiten comparar el top 50, los viajes pagados y el precio del ACPM?',['top','ports']],
+    ['¿Cómo comparar el histórico de ACPM, el alza del diésel y el SICE-TAC?',['acpm','diesel']]
+  ]){
+    const temas=conRuido.decidir(q,motor.ask(q));
+    assert(t.pistas(temas).length>2,q);
+    const respuesta=await responder(conRuido,q);
+    assert.deepEqual(respuesta.sources.map(s=>s.key),par,q);
+    assert.equal(respuesta.via,undefined);
+  }
+  assert.equal(remotas.length,0);
   const fijas=[];
   const apoyo=servicio({accion:'comparar',via:'luna',fuentes:['score','sice']},fijas);
   const compleja=await responder(apoyo,'¿Qué informe permite relacionar la actividad del transporte con la canasta de costos?');

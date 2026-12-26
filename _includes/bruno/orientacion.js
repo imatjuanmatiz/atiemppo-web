@@ -91,8 +91,8 @@ function orientacionBruno(motor,datos,post=fetch) {
     const estimadas=pistas(t).filter(activo);
     const match=(a,b)=>estimadas.includes(a)&&estimadas.includes(b);
     const pareja=profundizar(t)&&[['score','sice'],['top','ports'],['acpm','diesel'],['access','balance']].find(pair=>match(...pair));
-    // Los cruces ya resueltos por dos señales inequívocas no consumen tokens.
-    if(pareja && estimadas.length===2)return dosFuentes(pareja,pregunta);
+    // La pareja local siempre tiene prioridad, incluso si hay más pistas.
+    if(pareja)return dosFuentes(pareja,pregunta);
     let r=null;
     let espera;
     try {
@@ -100,13 +100,13 @@ function orientacionBruno(motor,datos,post=fetch) {
       r=await Promise.race([plan(t,signal),new Promise(resolve=>{espera=setTimeout(()=>resolve(null),4400)})]);
     }catch{ /* El catálogo sigue disponible sin la nube. */ }
     finally{clearTimeout(espera)}
-    const keys=pareja|| (r?.fuentes.length?r.fuentes:estimadas.length===1?estimadas:[]);
+    const keys=r?.fuentes.length?r.fuentes:estimadas.length===1?estimadas:[];
     if(!keys.length){
       if(!r && base.busqueda && base.sources.length===1)return base;
       return aclarar(base);
     }
     const ayuda=keys.length===2?dosFuentes(keys,pregunta):motor.orientar(keys);
-    if(base.kind==='sin_dato'&&!pareja)return {...base,sources:ayuda.sources,recorrido:ayuda.recorrido};
+    if(base.kind==='sin_dato')return {...base,sources:ayuda.sources,recorrido:ayuda.recorrido};
     if(r?.fuentes.length&&!keys.some(k=>!r.fuentes.includes(k)))ayuda.via=r.cache?'cache':r.via;
     return ayuda;
   }
