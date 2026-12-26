@@ -150,14 +150,17 @@
     const PERIOD_LABELS = DATA.periodLabels;
     const money = new Intl.NumberFormat('es-CO', { style:'currency', currency:'COP', maximumFractionDigits:0 });
     const num = new Intl.NumberFormat('es-CO', { maximumFractionDigits:0 });
-    const pct = (v, digits=2) => `${Number(v || 0).toLocaleString('es-CO', { maximumFractionDigits:digits })}%`;
+    const pct1 = new Intl.NumberFormat('es-CO', { maximumFractionDigits:1 });
+    const pct2 = new Intl.NumberFormat('es-CO', { maximumFractionDigits:2 });
+    const pct = (v, digits=2) => `${(digits === 1 ? pct1 : pct2).format(Number(v || 0))}%`;
     const $ = (id) => document.getElementById(id);
 
     function initControls() {
       $('comparison').innerHTML = COMPARISONS.map(c => `<option value="${c.key}">${c.label}</option>`).join('');
       $('hours').innerHTML = HOURS.map(h => `<option value="${h}" ${h === 2 ? 'selected' : ''}>${h} horas</option>`).join('');
       $('config').innerHTML = `<option value="all">Todos los vehículos</option>` + CONFIGS.map(c => `<option value="${c}" ${c === '3S3' ? 'selected' : ''}>${c}</option>`).join('');
-      ['comparison','hours','config','metric','search'].forEach(id => $(id).addEventListener(id === 'search' ? 'input' : 'change', render));
+      ['comparison','hours','config','metric'].forEach(id => $(id).addEventListener('change', render));
+      $('search').addEventListener('input', renderSearch);
       $('generatedAt').textContent = DATA.generatedAt;
     }
 
@@ -182,19 +185,25 @@
       const cfg = currentConfig();
       return DATA.vehicles.filter(d => d.comparison_key === comparisonKey && d.horas_logisticas === h && (cfg === 'all' || d.configuracion === cfg));
     }
-    function activeOrigins() {
+    // Conservar solo las filas de la selección actual entre pulsaciones.
+    let selection;
+    function searchRows() {
       const cmp = currentComparison();
       const h = currentHours();
       const cfg = currentConfig();
+      if (!selection || selection.cmp !== cmp || selection.h !== h || selection.cfg !== cfg) {
+        const matches = d => d.comparison_key === cmp && d.horas_logisticas === h && (cfg === 'all' || d.configuracion === cfg);
+        selection = { cmp, h, cfg, origins:DATA.origins.filter(matches), routes:DATA.routes.filter(matches) };
+      }
+      return selection;
+    }
+    function activeOrigins() {
       const q = $('search').value.trim().toLowerCase();
-      return DATA.origins.filter(d => d.comparison_key === cmp && d.horas_logisticas === h && (cfg === 'all' || d.configuracion === cfg) && (!q || `${d.origen} ${d.nomorigen}`.toLowerCase().includes(q)));
+      return searchRows().origins.filter(d => !q || `${d.origen} ${d.nomorigen}`.toLowerCase().includes(q));
     }
     function activeRoutes() {
-      const cmp = currentComparison();
-      const h = currentHours();
-      const cfg = currentConfig();
       const q = $('search').value.trim().toLowerCase();
-      return DATA.routes.filter(d => d.comparison_key === cmp && d.horas_logisticas === h && (cfg === 'all' || d.configuracion === cfg) && (!q || `${d.rutasid} ${d.ruta} ${d.nomorigen} ${d.nomdestino}`.toLowerCase().includes(q))).slice(0, 140);
+      return searchRows().routes.filter(d => !q || `${d.rutasid} ${d.ruta} ${d.nomorigen} ${d.nomdestino}`.toLowerCase().includes(q)).slice(0, 140);
     }
 
     function weightedAvg(rows, field, weightField='rutas') {
@@ -356,16 +365,20 @@
       $('routesTable').innerHTML = head + `<tbody>${body || '<tr><td colspan="8">No hay rutas en el ranking para este filtro.</td></tr>'}</tbody>`;
     }
 
+    function renderSearch() {
+      renderScatter();
+      renderRoutes();
+    }
+
     function render() {
       renderKpis();
       renderMatrix();
       renderBars();
-      renderScatter();
-      renderHourMatrix();
-      renderRoutes();
+      renderSearch();
     }
 
     initControls();
+    renderHourMatrix();
     render();
   </script>
 </body>
