@@ -57,6 +57,34 @@ class PruebaDelExtracto(unittest.TestCase):
         self.assertNotIn("202612", datos["all"])
         self.assertEqual(e.comparativo(corte), ("2026", "2027", "enero"))
 
+    def test_scorecard_conserva_solo_las_series_y_su_cotejo(self):
+        texto, rndc, serie = ejemplo_nacional()
+        completo = dict(latest_routes=[{"viajes": 100}], cube=[{"mes": "202701"}],
+                        monthly_movements=serie["monthly_movements"], monthly=serie["monthly"],
+                        matrix_2026=[{"viajes": 200}])
+        extraida = e.series_scorecard(json.dumps(completo))
+        self.assertEqual(extraida, serie)
+        self.assertEqual(e.nacional(texto, rndc, extraida), e.nacional(texto, rndc, completo))
+
+    def test_scorecard_valida_incluso_el_detalle_descartado(self):
+        for detalle in ('{"a":1,"b":2,"a":3,"b":4}', '{"costos":[NaN]}', 'Infinity', '-Infinity', '[1,]'):
+            texto = '{"monthly":[],"monthly_movements":[],"rutas":[' + detalle + ']}'
+            with self.subTest(detalle=detalle), self.assertRaises(ValueError):
+                e.series_scorecard(texto)
+        with self.assertRaisesRegex(ValueError, "Clave repetida: monthly"):
+            e.series_scorecard('{"monthly":[],"monthly_movements":[],"monthly":[]}')
+        with self.assertRaisesRegex(ValueError, "Clave repetida: mes"):
+            e.series_scorecard('{"monthly":[{"mes":1,"mes":2}],"monthly_movements":[]}')
+
+    def test_scorecard_no_descarta_filas_mensuales_invalidas(self):
+        for cambio in ({"monthly": [{}]}, {"monthly_movements": [None]}, {"monthly": {}},
+                       {"monthly_movements": [{"viajes": 10}]}):
+            datos = {"monthly": [], "monthly_movements": []} | cambio
+            with self.subTest(cambio=cambio), self.assertRaises(ValueError):
+                e.series_scorecard(json.dumps(datos))
+        with self.assertRaises(ValueError):
+            e.series_scorecard('{"detalle":{"monthly":[],"monthly_movements":[]}}')
+
     def test_no_traslada_la_base_al_anio_previo(self):
         base, serie = e.indice_nacional(canasta())
         self.assertEqual(base, "202512")
