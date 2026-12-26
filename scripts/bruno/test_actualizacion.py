@@ -108,6 +108,15 @@ class Renovacion(unittest.TestCase):
             ruta.write_text('window.SIM_TOP10_SICETAC={"x": 1};')
             self.assertEqual(leer(), {"x": 1})
 
+    def test_cobertura_del_checkout_de_bruno(self):
+        fuentes = json.loads(e.CONFIG.read_text())
+        self.assertNotIn("presupuesto-transporte-2027", fuentes,
+                         "Si pasa de ficha a fuente, retirar ambas exclusiones de bruno-reportes.yml")
+        for nombres in m.ANEXOS.values():
+            for nombre in nombres:
+                self.assertTrue(nombre == "report.md" or nombre.endswith((".js", ".json")),
+                                f"Revisar los filtros de push y checkout de bruno-reportes.yml para {nombre}")
+
     def test_mismo_conjunto_de_fuentes(self):
         fuentes = json.loads(e.CONFIG.read_text())
         self.assertEqual({r["clave"] for r in fuentes.values()}, set(m.CONTRATO))
