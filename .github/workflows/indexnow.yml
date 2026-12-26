@@ -31,15 +31,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Esperar a que el sitio publicado esté disponible
-        run: sleep 60
-
-      - name: Leer el sitemap y enviar las URLs
+      - name: Leer el sitemap publicado y enviar las URLs
+        env:
+          PAGES_REVISION: ${{ github.event.workflow_run.head_sha }}
         shell: python3 {0}
         run: |
           import gzip
+          import http.client
           import json
           import os
+          import time
           import traceback
           import urllib.error
           import urllib.request
@@ -86,6 +87,25 @@ jobs:
                   body = gzip.decompress(body)
               return status, body
 
+          def published_sitemap():
+              # El despliegue puede haber terminado antes de que se actualice la CDN.
+              # Solo se anticipa el envío si llegó el XML de esta revisión exacta.
+              revision = os.environ.get("PAGES_REVISION")
+              deadline = time.monotonic() + 60
+              if revision:
+                  marker = f"<!-- pages-revision:{revision} -->".encode()
+                  try:
+                      status, body = fetch(SITEMAP_URL)
+                      if status == 200 and marker in body:
+                          ET.fromstring(body)
+                          summary("- Revisión de Pages confirmada en la primera lectura.")
+                          return status, body
+                  except (OSError, EOFError, ET.ParseError, http.client.HTTPException) as error:
+                      log(f"Primera lectura no disponible: {error}")
+              # Revisión anterior, ausente o ejecución manual: conservar la espera original.
+              time.sleep(max(0, deadline - time.monotonic()))
+              return fetch(SITEMAP_URL)
+
           def urls_from_sitemap(body):
               root = ET.fromstring(body)
               found = []
@@ -127,7 +147,7 @@ jobs:
           def notify():
               summary("## IndexNow")
               try:
-                  status, body = fetch(SITEMAP_URL)
+                  status, body = published_sitemap()
               except Exception as error:
                   warn(f"No se pudo leer {SITEMAP_URL}: {error}")
                   summary(f"- Sitemap: no se pudo leer ({error})")

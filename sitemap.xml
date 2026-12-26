@@ -4,7 +4,7 @@ permalink: /sitemap.xml
 sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><!-- pages-revision:{{ site.github.build_revision }} -->
 {%- assign seen_urls = "|" -%}
 {%- assign excluded_prefixes = "/mechita/|/ninja-colombia/|/ninja-crispi-colombia/|/ninja-colombia-revision/|/demos/|/portaltransporte/|/reportes/newsletter/|/reportes/colfecar-bloqueos-abril-2026/|/reportes/comercio-exterior-capitales-puertos/" | split: "|" -%}
 {%- assign documents = site.documents | concat: site.html_pages -%}
