@@ -1,8 +1,8 @@
-window.iniciarBrunoReportes = async function(button) {
+window.iniciarBrunoReportes = async function(button,adelanto) {
   const select=document.querySelector('#report-choice');
   const catalogo=catalogoActual(document);
   if(!button||!select||catalogo.size===0||document.querySelector('#bruno-reportes'))throw Error();
-  const datos=await cargarEdicion(catalogo);
+  const datos=await cargarEdicion(catalogo,fetch,adelanto);
   let motor,edicion;
   if(datos){
     motor=BrunoReportes(datos);edicion=datos;

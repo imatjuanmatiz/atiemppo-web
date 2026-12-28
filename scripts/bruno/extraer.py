@@ -1,7 +1,7 @@
 """Genera el extracto público para Bruno a partir de un solo checkout del sitio.
 
 Se ejecuta sin red. No ejecuta scripts de los reportes. Solo los informes
-listados en el catálogo y en fuentes.json son aptos para este consumidor.
+listados en el catálogo y en fuentes.json son aptos para responder con cifras.
 """
 
 import argparse
@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 # -I excluye el directorio del script. Solo se importa el módulo de este checkout.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import metadatos
+import diccionario
 
 
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
@@ -173,23 +174,13 @@ def verificar_muestra(raiz, slug, pagina, ficha, entrada, tabla):
 def catalogo(raiz, hoy):
     muestras = {}
     fuentes = JSON.decode(CONFIG.read_text(encoding="utf-8"))
-    entradas = yaml_catalogo(leer(raiz, "_data/reportes.yml", 512_000))
-    guia = leer(raiz, "reportes/definiciones/report.md", 1_000_000)
-    fichas = {}
-    for bloque in re.split(r"(?m)^### ", guia)[1:]:
-        titulo, _, contenido = bloque.partition("\n")
-        preguntas = re.findall(r"(?m)^\*\*Pregunta que responde\.\*\* (.+)$", contenido)
-        if preguntas:
-            exigir(len(preguntas) == 1, f"Definición ambigua: {titulo}")
-            guardar(fichas, titulo.strip(), preguntas[0].strip().replace("`", ""))
-    informes, paginas, vistos = {}, {}, set()
+    catalogo_web = yaml_catalogo(leer(raiz, "_data/reportes.yml", 512_000))
+    indice, fichas = diccionario.abrir(raiz, leer, JSON)
+    entradas = diccionario.entradas_validas(catalogo_web, fuentes, indice, hoy)
+    informes, paginas = {}, {}
     # Es el orden que aplica Liquid a la biblioteca y al índice de reportes.
     for entrada in reversed(sorted(entradas, key=lambda e: fecha(e["updated_at"]))):
-        id_url = re.fullmatch(r"/reportes/([a-z0-9-]+)/", entrada["url"])
-        exigir(id_url, "La URL del reporte no corresponde a una ruta pública de la biblioteca")
-        slug = id_url[1]
-        exigir(slug not in vistos, "El catálogo repite una ruta")
-        vistos.add(slug)
+        slug = entrada["url"].split("/")[2]
         if slug not in fuentes:
             # La ficha pública de Jekyll basta para orientar. Sus cifras requieren validación.
             print(f"::notice::Solo ficha pública para {slug}. Sin extracción de cifras.")
@@ -208,11 +199,9 @@ def catalogo(raiz, hoy):
             exigir(anclas.ids[ancla] == 1, f"Ancla ausente o repetida: {slug}#{ancla}")
         if clave in CLAVES:
             paginas[clave] = pagina
-        if clave == "diesel":
-            ayuda = "Cómo cambia el costo de ida al simular un alza del diésel por galón con ocho horas logísticas."
-        else:
-            exigir(slug in fichas, f"Falta la ficha de definiciones de {slug}")
-            ayuda = fichas[slug]
+        respaldo = ("Cómo cambia el costo de ida al simular un alza del diésel por galón con ocho horas logísticas."
+                    if clave == "diesel" else entrada["description"])
+        ayuda = fichas.get(slug, {}).get("question", respaldo)
         exigir(all(isinstance(v, str) and v.strip() and "<" not in v for v in
                    (entrada["title"], entrada["theme"], ayuda)), f"Texto editorial inválido: {slug}")
         guardar(informes, clave, {
@@ -234,7 +223,7 @@ def catalogo(raiz, hoy):
     exigir({r["id"] for r in informes.values()} == set(fuentes),
            "Se retiró un reporte del catálogo. Revisar sus enlaces y datos antes de publicar")
     exigir(set(paginas) == CLAVES, "Falta un reporte con cifras")
-    return informes, paginas, muestras
+    return informes, paginas, muestras, entradas, indice, fichas
 
 
 def datos_html(pagina, nombre, *, etiqueta=False):
@@ -704,11 +693,11 @@ def verificar_edicion(ficha, corte, pagina):
 
 
 def extraer(raiz, hoy):
-    informes, paginas, muestras = catalogo(raiz, hoy)
+    informes, paginas, muestras, entradas, indice, fichas = catalogo(raiz, hoy)
     score = "reportes/" + informes["score"]["id"] + "/"
     ficha = datos_html(paginas["sice"], "scorecard-data", etiqueta=True)
-    corte, actividad = nacional(leer(raiz, score + "report.md"), ficha["rndc"],
-                               JSON.decode(leer(raiz, score + "scorecard_data.json", 100_000_000)))
+    serie = JSON.decode(leer(raiz, score + "scorecard_data.json", 100_000_000))
+    corte, actividad = nacional(leer(raiz, score + "report.md"), ficha["rndc"], serie)
     base, sice = indice_nacional(ficha["sice"])
     app_capitales = datos_html(paginas["cap"], "APP")
     capital = capitales(app_capitales, base)
@@ -744,13 +733,15 @@ def extraer(raiz, hoy):
     cortes = [corte, max(sice), max(acpm), flujos["cut"], mes_fecha(rutas["cut"]), max(cargas), mes_fecha(escenario["cut"]),
               max(max(serie) for serie in capital.values())]
     exigir(max(cortes) <= mes_fecha(hoy), "Un corte excede la fecha de generación")
-    return metadatos.completar({
+    datos = metadatos.completar({
         "schema": 2, "built": hoy, "cut": corte, "base": base,
         "fuelDate": fecha(escenario["cut"]), "fuelBase": validar_numero(escenario["price"], positivo=True),
         "reports": informes, "activity": actividad, "sice": sice, "acpm": acpm, "cap": capital,
         "access": flujos, "profile": rutas, "top": top, "ports": puertos_od, "diesel": diesel,
         "towns": pueblos, "loads": cargas, "capBases": bases, "portTons": totales,
     }, muestras)
+    return diccionario.completar(datos, raiz, entradas, indice, fichas, serie, paginas, leer, JSON,
+                                 escenario=escenario)
 
 
 def escribir(destino, datos):
@@ -794,6 +785,8 @@ def main():
         "capitales": max(max(s) for s in datos["cap"].values()), "accesos": datos["access"]["cut"],
         "perfil_sicetac": datos["profile"]["cut"],
         "escenario_diesel": datos["fuelDate"],
+        "fichas": len(datos["knowledge"]["cards"]), "terminos": len(datos["knowledge"]["terms"]),
+        "avisos_de_fichas": len(datos["knowledge"]["issues"]),
     }, ensure_ascii=False))
 
 

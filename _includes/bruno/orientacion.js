@@ -52,33 +52,13 @@ function orientacionBruno(motor,datos,post=fetch) {
     return keys.map(k=>datos.reports[k].help).join(' ');
   }
   function dosFuentes(keys,pregunta){
+    if(keys.includes('score')&&keys.includes('sice'))return motor.crucePagos(pregunta);
     const ayuda=motor.orientar(keys);
+    if(ayuda.lectura)return ayuda;
     ayuda.title='Consulta estos dos reportes';
     ayuda.body=unir(keys);ayuda.note='Comprueba el período, los filtros y la unidad de cada indicador.';
     ayuda.context={refs:keys,titulo:ayuda.title,proof:ayuda.body};
     ayuda.next=keys.map(k=>motor.example[k]?.[0]).filter(Boolean).slice(0,2);
-    if(keys.includes('score')&&keys.includes('sice')){
-      ayuda.title='Pagos del RNDC y costos del SICE-TAC';
-      ayuda.note='Revisa las variaciones de cada serie por separado.';
-      ayuda.body='El RNDC suma los pagos declarados en el período. El SICE-TAC mide cómo cambia el costo de referencia. Para contrastarlos, usa el mismo mes en ambos reportes.';
-      const comunes=Object.keys(datos.sice).filter(p=>datos.activity.inter[p]?.[2]!=null).sort();
-      const ultimo=comunes.at(-1);
-      if(!ultimo)return ayuda;
-      const q=(pregunta||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-      const t=motor.dates(q,ultimo,{},false);
-      const elegido=t?.explicit&&comunes.includes(t.p)&&motor.months.some(m=>q.split(' ').includes(m));
-      const p=elegido?t.p:ultimo;
-      ayuda.next=[`Valor pagado intermunicipal en ${motor.date(p)}`,`Índice SICE-TAC nacional de ${motor.date(p)}`];
-      const [pago,indice]=ayuda.next.map(pr=>motor.ask(pr));
-      ayuda.context={...ayuda.context,titulo:ayuda.title,proof:ayuda.body,cruce:p};
-      if(indice.kind==='indice'&&pago.kind==='observado'){
-        ayuda.recorrido=[...pago.recorrido,...indice.recorrido];
-        ayuda.label=`Ejemplo nacional · ${motor.date(p)}`;
-        ayuda.details=[['Pagos intermunicipales',pago.title],['Índice de costos',indice.title]];
-        ayuda.note=`El índice toma ${motor.date(datos.base)} como base 100. El pago es la suma del mes, no una tarifa por viaje.`;
-        if(t?.explicit&&!elegido)ayuda.label=`Último mes común disponible · ${motor.date(p)}`;
-      }
-    }
     return ayuda;
   }
   function aclarar(base){

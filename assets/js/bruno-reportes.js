@@ -13,8 +13,10 @@ sitemap: false
   {% include bruno/consultas.js %}
   {% include bruno/vistas.js %}
   {% include bruno/muestras.js %}
+  {% include bruno/diccionario.js %}
   {% include bruno/motor.js %}
   {% include bruno/temas.js %}
+  {% include bruno/descarga.js %}
   {% include bruno/fuentes.js %}
   {% include bruno/orientacion.js %}
   {% include bruno/experiencia.js %}

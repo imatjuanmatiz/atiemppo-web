@@ -132,6 +132,11 @@ const casos=[
     delete f.metadata.proof;
     f.metadata.proof=firma(f);
     nueva.samples.index=firma(Object.fromEntries(Object.entries(nueva.reports).map(([id,r])=>[id,r.metadata.proof])));
+    // La ficha y la muestra se renuevan en la misma operación de extracción.
+    const ficha=nueva.knowledge.cards[f.id];
+    Object.assign(ficha,{updated:f.updated,period:f.metadata.period,edition:f.metadata.proof,files:f.metadata.files});
+    delete ficha.proof;
+    ficha.proof=firma([ficha.mode==='dictionary'?nueva.knowledge.files:{},ficha]);
     const publico=catalogo();publico.set(f.id,{...f});
     const fresca=await cargar(nueva,publico);
     const otro=motor(fresca,nueva.built);

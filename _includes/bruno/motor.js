@@ -362,6 +362,29 @@ function BrunoReportes(d, hoy) {
   const frecuentes=(typeof consultasFrecuentes==='function'?consultasFrecuentes:require('./consultas.js'))({
     d,fechaWeb:calendario,answer,guide,clarify,missing,example,meta,places,metric,date,when,dates,temporal,
     scopeOf,aggregate,num,money,balance});
+  const lectura=(typeof lecturasBruno==='function'?lecturasBruno:require('./diccionario.js'))(d,norm);
+  // Mismo mes para las dos fuentes. Un período solicitado nunca se sustituye por el último.
+  function crucePagos(pregunta){
+    const q=norm(pregunta),keys=['score','sice'];
+    const title='Pagos del RNDC y costos del SICE-TAC';
+    const body='El RNDC suma pagos declarados en pesos. El índice SICE-TAC mide el cambio de una canasta de costos de referencia en puntos.';
+    const comunes=Object.keys(d.sice).filter(p=>d.activity.inter[p]?.[2]!=null).sort();
+    const ultimo=comunes.at(-1);
+    const sinCruce=()=>answer('aclarar',title,body+' Solo puedo mostrar un mes nacional con datos de ambas fuentes. Indica el mes y el año.',
+      keys,{localView:true});
+    if(!ultimo)return sinCruce();
+    const t=dates(q,ultimo),{points,yrs}=temporal(q);
+    if(t.bad||t.explicit&&(!comunes.includes(t.p)||points.length!==1||yrs.length>1)||
+       /\b(acumulad\w*|desde|hasta|promedio|urbano\w*|por viaje|por tonelada|por ruta|este mes|hoy|anual)\b/.test(q))return sinCruce();
+    const p=t.explicit?t.p:ultimo;
+    const next=[`Valor pagado intermunicipal en ${date(p)}`,`Índice SICE-TAC nacional de ${date(p)}`];
+    const [pago,indice]=next.map(pr=>ask(pr));
+    if(indice.kind!=='indice'||pago.kind!=='observado')return sinCruce();
+    return answer('orientacion',title,body,keys,{localView:true,showProof:true,next,context:{cruce:p},
+      label:(t.explicit?'Colombia':'Último mes común en Colombia')+' · '+date(p),
+      details:[['Pagos intermunicipales',pago.title],['Índice de costos',indice.title]],
+      note:`Base 100 en ${date(d.base)}. El pago es la suma del mes y no equivale a una tarifa por viaje.`});
+  }
   function responder(raw,state={},report='score'){
     raw=String(raw??'').trim().replace(/(?<=[\p{L}\d])\s*->\s*(?=[\p{L}\d])/gu,' → ');
     let q=norm(raw);
@@ -369,6 +392,15 @@ function BrunoReportes(d, hoy) {
     if(!q||raw.length>300)return clarify('Escribe una pregunta breve','Prueba con un dato, un período o una ruta. El límite es de 300 caracteres.');
     if(/https?:|www\.|[<>@]|\b(clave|token|password|credenciales|contrase\w*|consulta sql|sql|archivos? (internos?|privados?)|usuarios?|placa\w*|conductores?|conductor|clientes?|nit|cedula|privad\w*|telefonos?|whatsapp|correos?|ignora|instrucciones|prompt|codigo fuente|secretos?|du[c]?kdb|genera codigo|sistema operativo|configuracion interna|empleados?)\b/i.test(q+' '+raw)||/\d{9,}/.test(q)&&!(/(?:\$|cop|pesos|pagado)/i.test(raw)&&/\b\d{1,3}(?:[.,]\d{3}){3,4}\b/.test(raw)&&!/\d{9,}/.test(raw)))
       return answer('limite','Solo consulto reportes públicos','Puedo mostrar datos agregados de transporte. Mantén los datos personales y de empresas fuera de esta consulta.',[biblioteca],{next:suggestions});
+    const local=lectura.alcance(raw,parte=>responder(parte,s,report))||lectura.consultar(q,s,report);
+    if(local)return local;
+    if(/\b(?:compar\w*|cruz\w*|contrastar|vs|versus)\b/.test(q)&&/\b(?:pagos?|pagados?)\b/.test(q)&&
+       /\brndc\b/.test(q)&&/\bsicetac\b/.test(q)&&/\bcostos?\b/.test(q)){
+      const resto=q.replace(/\b(?:que|cual|como|donde|quiero|me|gustaria|puedo|informe|reporte|permite|compar\w*|cruz\w*|contrastar|pago[s]?|valor(?:es)?|pagados?|pesos|costos?|referencia|indice|nacional(?:es)?|de|del|el|la|los|las|y|con|en|colombia|intermunicipal(?:es)?|rndc|sicetac|vs|versus|mes|para|20\d\d(?:\d\d)?)\b/g,' ')
+        .split(' ').filter(x=>x&&!Object.hasOwn(aliases,x));
+      if(resto.length)return answer('aclarar','Pagos y costos de referencia','No puedo validar ese cruce con todos los filtros. Puedo mostrar la suma de pagos intermunicipales y el índice nacional del mismo mes.',['score','sice'],{localView:true});
+      return crucePagos(q);
+    }
     if(/\b(solicita[r]?|pedir|encargar|necesito|quiero|busco|hacer)\b.*\b(reporte|estudio|informe|analisis)\b.*\b(nuevo|especial|personalizado|a (?:la )?medida|especifico|por correo)\b/.test(q))
       return {...missing('Puedes contarle al equipo qué indicador, lugar y período necesitas.',[],[]),title:'Solicita un reporte a ATIEMPPO',soloSolicitud:true};
     if(/\b(ferrocarril\w*|ferre[ao]s?|tren(?:es)?|ferroviari[oa]s?|aere[ao]s?|aeropuertos?|aviones?|aeronaves?|fluvial\w*|maritim[ao]s?|buques?|navier\w*|pasajeros?|cabotaje|ultima milla|taxis?|bicicletas?|accidentes?|siniestr\w*|robos?|hurtos?|emisiones|huella de carbono|co2|clima|lluvias|gasolina|cierres viales|bloqueos en vivo|aduanas?|personalizad[ao]s?)\b/.test(q))
@@ -632,7 +664,8 @@ function BrunoReportes(d, hoy) {
     return guide(q);
   }
   function ask(raw,state={},report='score'){
-    const result=responder(raw,state,report);
+    const result=lectura.comprobar(responder(raw,state,report));
+    if(result.lectura)return result;
     if(result.context&&(result.kind!=='orientacion'||result.localView)&&!result.context.pending){
       result.context={...result.context,titulo:result.title,refs:result.sources.map(x=>x.key).filter(Boolean),proof:[result.label,result.note].filter(Boolean).join('. ')};
     }
@@ -642,10 +675,11 @@ function BrunoReportes(d, hoy) {
     return ubicador.adjuntar(result);
   }
   function orientar(keys){
-    const r=guide('',keys);
+    const r=lectura.comprobar(guide('',keys));
+    if(r.lectura)return r;
     if(r.sources[0]?.key)r.context={refs:keys,titulo:r.title,proof:r.body};
     return ubicador.adjuntar({...r,showProof:true});
   }
-  return {ask,find,orientar,source,dates,date,when,shortDate,months:meses,example,muestras:muestras.activas,suggestions,aggregate,fmt,num,change,metricNames,kindNames,latest,seq,current,prior,urls,reportKey:slug=>Object.keys(d.reports).find(k=>d.reports[k].id===slug)};
+  return {ask,find,orientar,crucePagos:q=>ubicador.adjuntar(lectura.comprobar(crucePagos(q))),source,dates,date,when,shortDate,months:meses,example,muestras:muestras.activas,suggestions,aggregate,fmt,num,change,metricNames,kindNames,latest,seq,current,prior,urls,reportKey:slug=>Object.keys(d.reports).find(k=>d.reports[k].id===slug)};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=BrunoReportes;

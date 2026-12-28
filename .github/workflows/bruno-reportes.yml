@@ -50,6 +50,8 @@ jobs:
           node tests/bruno/vistas.cjs "$RUNNER_TEMP/datos.json"
           node tests/bruno/muestras.cjs "$RUNNER_TEMP/datos.json"
           node tests/bruno/actualizacion.cjs "$RUNNER_TEMP/datos.json"
+          node tests/bruno/diccionario.cjs "$RUNNER_TEMP/datos.json"
+          node tests/bruno/descarga.cjs "$RUNNER_TEMP/datos.json"
       - name: Publicar exclusivamente el JSON en su rama de datos
         env:
           GH_TOKEN: ${{ github.token }}
