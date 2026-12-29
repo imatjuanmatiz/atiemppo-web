@@ -392,6 +392,13 @@ function BrunoReportes(d, hoy) {
     if(!q||raw.length>300)return clarify('Escribe una pregunta breve','Prueba con un dato, un período o una ruta. El límite es de 300 caracteres.');
     if(/https?:|www\.|[<>@]|\b(clave|token|password|credenciales|contrase\w*|consulta sql|sql|archivos? (internos?|privados?)|usuarios?|placa\w*|conductores?|conductor|clientes?|nit|cedula|privad\w*|telefonos?|whatsapp|correos?|ignora|instrucciones|prompt|codigo fuente|secretos?|du[c]?kdb|genera codigo|sistema operativo|configuracion interna|empleados?)\b/i.test(q+' '+raw)||/\d{9,}/.test(q)&&!(/(?:\$|cop|pesos|pagado)/i.test(raw)&&/\b\d{1,3}(?:[.,]\d{3}){3,4}\b/.test(raw)&&!/\d{9,}/.test(raw)))
       return answer('limite','Solo consulto reportes públicos','Puedo mostrar datos agregados de transporte. Mantén los datos personales y de empresas fuera de esta consulta.',[biblioteca],{next:suggestions});
+    // Conservar el mes antes de que la normalización retire la barra de M/AAAA.
+    if(raw.includes('/')){
+      const mensual=raw.replace(/\b(0?[1-9]|1[0-2])\s*\/\s*((?:19|20|21)\d{2})\b/g,(_,m,y)=>meses[+m-1]+' de '+y);
+      if(/\b\d+\s*\/\s*\d+\s*\/\s*\d+\b/.test(raw)||/\b\d{1,2}\s*\/\s*(?:19|20|21)\d{2}\b/.test(mensual))
+        return clarify('¿Qué mes y año necesitas?','Indica el nombre del mes y el año, por ejemplo mayo de 2026.');
+      q=norm(mensual);
+    }
     const local=lectura.alcance(raw,parte=>responder(parte,s,report))||lectura.consultar(q,s,report);
     if(local)return local;
     if(/\b(?:compar\w*|cruz\w*|contrastar|vs|versus)\b/.test(q)&&/\b(?:pagos?|pagados?)\b/.test(q)&&

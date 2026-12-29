@@ -33,7 +33,7 @@ sitemap: false
     const revision = document.querySelector('[data-bruno-edicion]')?.dataset.brunoEdicion;
     const recursos = recursosBruno(revision);
     adelanto = recursos.descargar(recursos.lugares[0]);
-    script.src = '/assets/js/bruno-reportes.js?v=9';
+    script.src = '/assets/js/bruno-reportes.js?v=10';
     script.onerror = error;
     script.onload = () => {
       if (typeof window.iniciarBrunoReportes !== 'function') return error();
