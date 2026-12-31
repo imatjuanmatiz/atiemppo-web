@@ -8,7 +8,13 @@ on:
       - 'assets/js/abrir-bruno.js'
       - 'assets/js/bruno-reportes.js'
       - 'assets/datos/bruno.json'
-      - 'reportes/**'
+      # Bruno lee las páginas del catálogo, sus anexos y la guía de definiciones.
+      - 'reportes/*/index.html'
+      - 'reportes/*/*.json'
+      - 'reportes/*/*.js'
+      - 'reportes/*/report.md'
+      # Solo ficha pública. El catálogo y el código de orientación sí se validan.
+      - '!reportes/presupuesto-transporte-2027/**'
       - 'scripts/bruno/**'
       - '_includes/bruno/**'
       - 'tests/bruno/**'
@@ -34,7 +40,11 @@ jobs:
           sparse-checkout: |
             _data/reportes.yml
             _includes/bruno/
-            reportes/
+            /reportes/*/index.html
+            /reportes/*/*.json
+            /reportes/*/*.js
+            /reportes/*/report.md
+            !/reportes/presupuesto-transporte-2027/*
             scripts/bruno/
             tests/bruno/
           sparse-checkout-cone-mode: false
