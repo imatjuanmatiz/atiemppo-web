@@ -8,13 +8,13 @@ description: Política de privacidad de ATICA by ATIEMPPO S.A.S.
 <section class="page-hero">
   <div class="wrapper-narrow">
     <h1>Política de Privacidad — ATICA by ATIEMPPO S.A.S.</h1>
-    <p class="page-subtitle">Última actualización: 16 de octubre de 2026</p>
+    <p class="page-subtitle">Última actualización: 1 de enero de 2027</p>
     <p>Esta política corresponde a la consulta pública por WhatsApp sin cuenta del portal. Para ATICA y SICETAC al Instante con cuenta, API o agentes, consulta la <a href="https://clientes.atiemppo.com/privacidad">política del portal</a>. Los <a href="/legal/">términos de cada servicio y soporte</a> están disponibles por separado.</p>
   </div>
 </section>
 
 <section class="page-content">
-  <div class="wrapper-narrow">
+  <div class="wrapper-narrow" markdown="1">
 
 ## 1. Responsable del tratamiento
 
@@ -29,36 +29,27 @@ ATICA es un asistente automatizado disponible a través de WhatsApp que permite 
 
 ## 3. Datos que recopilamos
 
-Al utilizar ATICA a través de WhatsApp, recopilamos exclusivamente:
+Para atenderte podemos tratar el número o identificador de WhatsApp, el nombre de perfil que transmite el canal, los mensajes que envías y los datos de la consulta, como origen, destino, fecha, vehículo y resultado. Si compartes tu nombre, empresa o correo, esos datos también pueden quedar asociados a tu contacto.
 
-- Número de teléfono del usuario (proporcionado automáticamente por WhatsApp).
-- Mensajes de texto enviados al servicio (consultas de rutas de transporte).
-- Registros técnicos de las consultas realizadas (origen, destino, fecha y hora, resultado de la consulta).
+Es opcional indicar si eres generador de carga, empresa de transporte, propietario o conductor. Usamos ese dato para conocer el tipo de usuario y personalizar la atención. Puedes omitir la pregunta sin perder acceso.
 
-No recopilamos datos personales adicionales como nombre, ubicación geográfica en tiempo real, contactos, fotografías ni información financiera.
+## 4. Para qué usamos los datos
 
-## 4. Finalidad del tratamiento
+Atendemos tus consultas, evitamos procesar dos veces un mismo mensaje, mejoramos el servicio y generamos estadísticas agregadas de uso.
 
-Los datos recopilados se utilizan únicamente para:
+### Novedades opcionales de SICETAC Instant y ATIEMPPO
 
-- Procesar y responder las consultas de rutas y tarifas SICETAC solicitadas por el usuario.
-- Mejorar la calidad y el rendimiento del servicio.
-- Generar estadísticas agregadas y anónimas de uso.
+Si lo autorizas expresamente, ATIEMPPO S.A.S. podrá avisarte por WhatsApp sobre nuevos agentes, herramientas, funciones y mejoras de SICETAC Instant y ATIEMPPO. Este permiso excluye ofertas comerciales y publicidad de terceros. Consultar una ruta, indicar tu perfil o haber autorizado correos no te suscribe.
 
-## 5. Base legal
+**Puedes consultar gratis tanto si aceptas como si rechazas u omites la invitación.** Tu decisión no cambia los resultados, las funcionalidades ni el número de consultas disponibles. Para dejar de recibir novedades, escribe **BAJA NOVEDADES** en el mismo chat o comunícate con [contacto@atiemppo.com](mailto:contacto@atiemppo.com). Puedes seguir consultando después de la baja.
 
-El tratamiento de datos se realiza con fundamento en:
+## 5. Autorización y comprobantes
 
-- La Ley 1581 de 2012 (Ley de Protección de Datos Personales de Colombia).
-- El Decreto 1377 de 2013.
-- El consentimiento implícito del usuario al iniciar una conversación con el servicio.
+Aplicamos la Ley 1581 de 2012 y su reglamentación. Solicitamos autorización previa e informada para las finalidades que la requieren. La decisión sobre novedades es independiente de la aceptación del servicio. Conservamos la versión y el contenido del aviso, la respuesta, la fecha y las referencias codificadas de la identidad, la línea y el mensaje para verificar tu elección, atender reclamos y respetar las bajas. Puedes pedir una copia de tu autorización.
 
-## 6. Compartición de datos
+## 6. Prestadores del servicio
 
-Los datos del usuario no se venden, ceden ni comparten con terceros, salvo:
-
-- Meta Platforms, Inc. (proveedor de la infraestructura de WhatsApp Business API), conforme a sus propias políticas de privacidad.
-- Cuando sea requerido por orden judicial o autoridad competente.
+Para atenderte usamos WhatsApp Business de Meta y proveedores de alojamiento, almacenamiento y procesamiento de consultas. Estos servicios pueden procesar datos fuera de Colombia. No vendemos tus datos. También podremos comunicar información cuando lo exija una autoridad competente conforme a la ley.
 
 ## 7. Almacenamiento y seguridad
 
@@ -69,7 +60,8 @@ Los datos del usuario no se venden, ceden ni comparten con terceros, salvo:
 ## 8. Retención de datos
 
 - Los registros operativos (logs) se conservan por un máximo de 90 días.
-- El usuario puede solicitar la eliminación de sus datos en cualquier momento.
+- Conservamos los datos de contacto y del perfil mientras sean necesarios para las finalidades informadas. Los comprobantes y la constancia de baja se conservan durante el tiempo necesario para demostrar la decisión, atender obligaciones legales y evitar nuevos envíos no autorizados.
+- Puedes solicitar la eliminación de tus datos en cualquier momento.
 
 ## 9. Derechos del usuario
 
