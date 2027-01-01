@@ -6,6 +6,7 @@
   <div class="container h27-hero-grid">
     {% include entradas-atiemppo.html %}
     <div class="bruno-stage">
+    {% if h_lang == "es" %}{% include cordillera-red.html %}{% endif %}
     {% include bruno-portada.html %}
     <aside id="bruno-preview" class="h27-demo" data-bruno-demo aria-label="{{ p.demo.title }}">
       <div class="h27-demo-head">

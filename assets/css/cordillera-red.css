@@ -1,0 +1,16 @@
+
+@font-face{font-family:Instrument;src:url(/assets/fonts/instrument-sans.woff2)}
+.at-red{position:relative;margin:0 0 18px}
+.at-red canvas{display:block;width:100%;height:auto}
+.red-controls{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;color:#42536b}
+.red-controls button{width:44px;height:44px;border-radius:50%;background:white;color:#204ee2;border:1px solid #a6bdeb;cursor:pointer}
+.bruno-stage:has(.bruno-launch[hidden]) .at-red{display:none}
+.at-contrast .bruno-stage .bruno-launch:not([hidden]){display:flex;align-items:center;gap:14px;width:fit-content;max-width:100%;margin:0 auto;padding:12px 16px;border-top:1px solid #d4e0f2;border-radius:0}
+.bruno-stage .bruno-landscape{width:66px;flex:none}
+.bruno-stage .bruno-landscape img{aspect-ratio:1;object-fit:cover;object-position:center 35%;border-radius:50%}
+.bruno-stage .bruno-signature{margin:0;gap:12px}
+.bruno-stage .bruno-play{order:2;width:44px;height:44px}
+@media(max-width:880px){.at-red{margin-top:24px}}
+
+.at-red[hidden]{display:none}
+.red-controls button:focus-visible{outline:3px solid #204EE2;outline-offset:3px}
