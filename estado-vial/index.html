@@ -43,28 +43,62 @@ lang: es
   <link rel="preconnect" href="https://kpdlneddaqvkpwfbqejk.supabase.co" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="/assets/css/site-foundation.css?v=20261031"/>
-  <link rel="stylesheet" href="/estado-vial/styles.css?v=20261129a">
+  <link rel="stylesheet" href="/estado-vial/styles.css?v=20270101">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <script src="/estado-vial/app.js?v=20261129a" defer></script>
+  <script defer src="/estado-vial/pulso.js"></script>
+<script src="/estado-vial/app.js?v=20270101" defer></script>
 </head>
 <body>
   {% include header.html %}
 
   <main id="main-content" class="ev">
     <header class="ev-hero">
-      <div class="ev-wrap ev-hero-grid">
-        <div>
-          <p class="ev-eyebrow">Operación vial · Colombia</p>
-          <h1>Estado vial de Colombia</h1>
-          <p class="ev-lede">Novedades, obras y restricciones vigentes en la red vial, organizadas por corredor y tramo. Cada registro indica su ubicación, la fuente, la hora del último reporte y desde cuándo está vigente.</p>
-        </div>
-        <dl class="ev-cut" aria-label="Corte de datos">
-          <div><dt>Corte</dt><dd id="ev-cut">Cargando…</dd></div>
-          <div><dt>Evaluado</dt><dd id="ev-cut-time">—</dd></div>
-          <div><dt>Consultado</dt><dd id="ev-fetched">—</dd></div>
-        </dl>
-      </div>
-    </header>
+<div class="ev-wrap ev-hero-grid"><div class="pulso-info">
+<p class="ev-eyebrow">Vial Core · Colombia</p>
+<h1>El pulso de las vías <span>de Colombia.</span></h1>
+<p class="ev-lede">Las señales del último corte se encienden por grupos y quedan visibles. El pulso más intenso destaca el punto, tramo o corredor de la ficha.</p><dl aria-label="Corte de datos" class="ev-cut">
+<div><dt>Corte</dt><dd id="ev-cut">Cargando…</dd></div>
+<div><dt>Evaluado</dt><dd id="ev-cut-time">—</dd></div>
+<div><dt>Consultado</dt><dd id="ev-fetched">—</dd></div>
+</dl>
+<div class="ficha-vial">
+<b id="v-tipo">Consultando Vial Core…</b>
+<h2 id="v-nombre"></h2><p id="v-tramo"></p><small id="v-fuente"></small>
+</div>
+<div class="v-control"><button aria-label="Reporte anterior">←</button><button aria-label="Pausar animación">Ⅱ</button><button aria-label="Reporte siguiente">→</button><span id="v-total"></span></div>
+<a href="#ev-map-title">Explorar el mapa de tramos ↓</a>
+</div>
+<figure class="v-col"><canvas aria-label="Colombia continental punteada. En azul, rutas de referencia desde Bogotá. El trazado destacado corresponde al reporte seleccionado." height="1120" role="img" width="1040"></canvas>
+<figcaption><span>Rutas de referencia</span><span>Novedad</span><span>Obra</span><span>Restricción</span></figcaption>
+<small>Bogotá a Cartagena, Santa Marta y Buenaventura · GraphHopper, junio de 2026 · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></small></figure>
+<style>
+@font-face{font-family:"Instrument Sans";src:url(/assets/fonts/instrument-sans.woff2)}
+.ev .ev-hero{background:white;color:#0b1526;font-family:"Instrument Sans",Arial,sans-serif;padding:34px 0}
+.ev .ev-hero-grid{grid-template-columns:1fr 1fr;align-items:center}
+.ev .ev-eyebrow,.ev .ev-hero a,.ev .ev-hero h1 span{color:#204ee2;font-weight:650;opacity:1}
+.ev .ev-hero h1{font-size:clamp(38px,4.4vw,59px);color:#0b1526;letter-spacing:-.045em;line-height:1.04}
+.ev .ev-lede{color:#42536b;opacity:1}
+.ev .ev-cut{padding:0;margin:16px 0;min-width:0;border:none}
+.ev .ev-cut div{border-top:1px solid #d4e0f2;padding-top:6px}
+.ev .ev-cut div:last-child{display:none}
+.v-col{margin:0;text-align:center;min-width:0}
+.v-col canvas{width:100%;height:auto;max-width:500px;display:block;margin:auto}
+.v-col figcaption,.v-control{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.v-col figcaption{justify-content:center;font-size:14px;font-weight:600}
+.v-col span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#204ee2;margin-right:5px}
+.v-col span:nth-child(2):before{background:#c62828}.v-col span:nth-child(3):before{background:#cb7900}.v-col span:nth-child(4):before{background:#693bb7}
+.v-col small,.ficha-vial small,.v-control span{display:block;font-size:13px;line-height:1.45;color:#42536b;margin-top:6px}
+.ficha-vial{padding:17px 20px;background:#f4f8ff;border-left:4px solid var(--signal,#204ee2);border-radius:0 10px 10px 0;min-height:154px}
+.ficha-vial b{color:var(--signal,#204ee2);font-size:15px}
+.ev .ficha-vial h2{margin:5px 0;font-size:22px;line-height:1.16}
+.ficha-vial p{margin:4px 0;font-size:16px}
+.v-control{margin:15px 0}
+.v-control button{width:44px;height:44px;border-radius:50%;background:white;color:#204ee2;border:1px solid #819edc;font-size:20px;cursor:pointer}
+.v-control button:hover{background:#eff5ff}
+@media(max-width:760px){.ev .ev-hero-grid{display:flex;flex-direction:column;gap:12px}.pulso-info{display:contents}.v-col{order:1;width:100%}.v-col canvas{max-width:310px}.pulso-info>*{width:100%}.ficha-vial,.v-control,.pulso-info>a{order:2}.ev .ev-cut{margin:0}.v-control{margin:0}.ev .ev-lede{font-size:15px}.ev .ev-hero h1{margin:0}.ficha-vial{box-sizing:border-box}}
+</style>
+</div>
+</header>
 
     <section class="ev-wrap ev-summary" aria-labelledby="ev-summary-title">
       <h2 id="ev-summary-title" class="ev-sr">Resumen</h2>

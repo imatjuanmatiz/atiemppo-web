@@ -71,11 +71,36 @@
     ]
   }
   </script>
-</head>
+{% if page.lang == 'es' %}<style>
+.escena-at{margin:0;min-width:0;width:100%;color:#0b1526}
+.escena-at canvas{display:block;width:100%;height:auto}
+.escena-at figcaption{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(14px,1.2vw,18px);font-weight:600;line-height:1.28}
+.escena-at button{background:white;color:#204ee2;border:1px solid #809ad5;border-radius:50%;width:44px;height:44px;flex:none;font-size:18px;cursor:pointer}
+.escena-at button:focus-visible{outline:3px solid #204ee2;outline-offset:3px}
+.maestra-at,.ejemplo-at{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding-block:clamp(40px,5vw,74px);scroll-margin-top:80px}
+.maestra-at h2,.ejemplo-at h2.titular-at{font-size:clamp(32px,3.3vw,48px);line-height:1.08;letter-spacing:-.035em;margin:14px 0 22px;color:#0b1526}
+.maestra-at h2 span{color:#204ee2}
+.maestra-at p:not(.eyebrow),.ejemplo-at .texto-at{font-size:18px;line-height:1.53;color:#42536b;margin:0 0 14px}
+.maestra-at a{display:inline-block;color:#204ee2;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
+.maestra-at{border-bottom:1px solid #d4e0f2}
+.ejemplo-at{border-top:1px solid #d4e0f2}
+@media(max-width:880px){.maestra-at,.ejemplo-at{grid-template-columns:1fr;gap:22px}.maestra-at figure{order:2}.escena-at{max-width:560px;margin-inline:auto}}
+</style>
+<script defer="" src="/assets/js/escenas.js"></script>{% endif %}</head>
 <body>
   {% include header.html lang=page.lang %}
   <main class="home-2027 consult" id="main-content">
-    <section class="container consult-hero" aria-labelledby="consult-hero-title">
+    {% if page.lang == 'es' %}<section aria-labelledby="consult-hero-title" class="container consult-hero">
+<div>
+<h1 id="consult-hero-title"><span class="consult-label">Consultoría acelerada con IA en logística y transporte</span> ¿Qué pregunta necesitas responder para tomar una decisión?</h1>
+<p class="consult-definition">Trae tu pregunta, aunque todavía no sepas qué estudio necesitas. Combinamos experiencia logística, agentes de IA y fuentes de datos para comparar alternativas en días.</p>
+<p class="consult-intro">Por ejemplo, si vas a entrar a un mercado nuevo, ¿te conviene atenderlo con tu red actual, abrir una bodega o contratar un operador local? Con tu equipo revisamos costos, capacidad y servicio para sustentar una recomendación.</p>
+<div class="consult-actions">
+<a class="h27-btn h27-btn--primary" href="#preguntas">Explorar las preguntas ↓</a>
+<a class="h27-link" data-select-service="consultoria" data-track-cta="consultoria_hero_cta" href="#contacto">Cuéntanos tu pregunta ↗</a>
+</div>
+</div>
+<figure class="escena-at" data-escena="pregunta"><canvas aria-label="La pregunta de tu equipo moviliza fuentes y datos para comparar la red actual con abrir una bodega o contratar un operador local. Ejemplo ilustrativo." height="720" role="img" width="1200"></canvas><figcaption><button aria-label="Pausar animación" type="button">Ⅱ</button><span></span></figcaption></figure></section><section class="container ejemplo-at" id="simulador"><div><p class="consult-label">Prueba una decisión de costos</p><h2 class="titular-at">¿Sigue siendo un ahorro si aumenta la espera?</h2><p class="texto-at">Mueve el control de minutos para ver cómo una demora en el descargue puede cambiar el resultado de toda una red de transporte.</p></div>{% include consultoria-simulador.html lang=page.lang %}</section>{% else %}<section class="container consult-hero" aria-labelledby="consult-hero-title">
       <div>
         <h1 id="consult-hero-title"><span class="consult-label">{{ page.service }} {{ page.specialty }}</span> {{ page.question }}</h1>
         {% if page.definition %}<p class="consult-definition">{{ page.definition }}</p>{% endif %}
@@ -88,7 +113,7 @@
       {% include consultoria-simulador.html lang=page.lang %}
     </section>
 
-    <section class="consult-cases" id="lineas" aria-labelledby="lines-title">
+    {% endif %}<section class="consult-cases" id="lineas" aria-labelledby="lines-title">
       <div class="container" id="preguntas">
         <p class="consult-label">{{ page.cases_label }}</p>
         <h2 id="lines-title">{{ page.cases_title }}</h2>

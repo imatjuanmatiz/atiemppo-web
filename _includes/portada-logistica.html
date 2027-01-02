@@ -1,0 +1,290 @@
+{%- assign h_lang = include.lang | default: 'es' -%}
+{%- assign h = site.data.home_2027[h_lang] -%}
+
+{% assign p = site.data.servicios_portada[h_lang] %}
+<section aria-labelledby="home-hero-title" class="h27-hero">
+<div class="container h27-hero-grid">
+<div class="at-intro">
+<h1 id="home-hero-title">Inteligencia logística. <span>Datos, agentes y conocimiento.</span></h1>
+<p class="h27-hero-lead">Ayudamos a las áreas de logística y transporte a entender su mercado, mejorar la operación y encontrar oportunidades de ahorro y crecimiento.</p>
+<a class="ruta-wa" data-track-cta="hero_sicetac_whatsapp" href="https://wa.me/573134503694?text=Hola%2C%20quiero%20consultar%20SICETAC%20al%20Instante.%20Mi%20ruta%20es%3A"><svg aria-hidden="true" fill="none" height="23" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="23"><path d="M21 11.5a9 9 0 0 1-13.3 8L3 21l1.4-4.7A9 9 0 1 1 21 11.5Z"></path><path d="M8 9h8m-8 4h5"></path></svg>Consultar SICETAC por WhatsApp ↗</a>
+<p class="ej">Para consultar una ruta, indica el origen, el destino y el vehículo.</p>
+<div class="at-shortcuts"><a data-track-cta="hero_explorar" href="#explorar">Explora nuestros proyectos y servicios ↓</a></div>
+</div>
+<figure class="at-red" hidden=""><canvas aria-label="Una carretera atraviesa la cordillera. Los caracteres del paisaje se reagrupan en una red que conecta pendiente, carga, velocidad, tiempo, combustible y costo." height="900" role="img" width="1600"></canvas>
+<div class="red-controls"><button aria-label="Pausar" type="button">Ⅱ</button><span>Red ilustrativa · Datos de un viaje</span></div></figure>
+</div>
+<section aria-label="Explora ATIEMPPO" id="explorar">
+<div class="container">
+<canvas aria-hidden="true" class="ramas"></canvas>
+<nav aria-label="Proyectos y servicios">
+<a href="#costos">SICETAC</a>
+<a href="#prioridades">Capacitaciones y workshops</a>
+<a href="#consultoria-acelerada">Consultoría acelerada con IA</a>
+<a href="#reportes-vivos">Reportes Vivos</a>
+<a href="#vial">Vial Core</a>
+<a href="#agentes">ÁTICA · Agentes para áreas de transporte</a>
+</nav>
+</div>
+</section><div class="bruno-stage">
+<button aria-controls="bruno-preview" aria-describedby="bruno-photo" aria-expanded="false" aria-label="Bruno, nuestro agente de IA. Ver ejemplos de conversación" class="bruno-launch" hidden="" type="button">
+<span class="bruno-landscape">
+<img alt="Consultoría acelerada con IA. «A la primera reunión ya no llego solo». Dos personas revisan una ruta en un computador. En la mesa hay un puesto para Bruno, agente de IA de ATIEMPPO." fetchpriority="high" height="1402" id="bruno-photo" sizes="(max-width: 440px) calc(100vw - 40px), (max-width: 880px) 400px, (max-width: 1216px) 360px, (max-width: 1351px) 29.6vw, 400px" src="/assets/images/bruno-reunion.webp" srcset="/assets/images/bruno-reunion-704.webp 704w, /assets/images/bruno-reunion.webp 1122w" width="1122"/>
+</span>
+<span class="bruno-signature">
+<span class="bruno-play">
+<svg aria-hidden="true" fill="currentColor" height="22" viewbox="0 0 24 24" width="22"><path d="M6 4.7c0-1.2 1.2-1.85 2.23-1.23l12.15 7.3a1.43 1.43 0 0 1 0 2.46L8.23 20.53C7.2 21.15 6 20.5 6 19.3Z"></path></svg>
+</span>
+<span><strong>Bruno, nuestro agente de IA</strong><span>Ver ejemplos de conversación</span></span>
+</span>
+</button>
+<aside aria-label="Bruno, nuestro agente de IA" class="h27-demo" data-bruno-demo="" id="bruno-preview">
+<div class="h27-demo-head">
+<div class="h27-demo-id">
+<span aria-hidden="true" class="h27-demo-avatar">B</span>
+<div>
+<strong>Bruno, nuestro agente de IA</strong>
+<span>Ver ejemplos de conversación</span>
+</div>
+</div>
+<span class="h27-demo-badge">Ejemplos ilustrativos</span>
+<button aria-label="Cerrar demostración" class="bruno-close" hidden="" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+</button>
+</div>
+<div class="h27-demo-prompts">
+<p class="h27-demo-prompt-label">¿Qué le preguntarías a Bruno?</p>
+<div aria-label="¿Qué le preguntarías a Bruno?" class="h27-demo-tabs" role="tablist"><button aria-controls="bruno-panel-estadisticas" aria-selected="true" class="h27-demo-tab" data-bruno-prompt="estadisticas" id="bruno-tab-estadisticas" role="tab" type="button">RNDC</button><button aria-controls="bruno-panel-documentos" aria-selected="false" class="h27-demo-tab" data-bruno-prompt="documentos" id="bruno-tab-documentos" role="tab" type="button">Documentos</button><button aria-controls="bruno-panel-sicetac" aria-selected="false" class="h27-demo-tab" data-bruno-prompt="sicetac" id="bruno-tab-sicetac" role="tab" type="button">Costos</button><button aria-controls="bruno-panel-vias" aria-selected="false" class="h27-demo-tab" data-bruno-prompt="vias" id="bruno-tab-vias" role="tab" type="button">Vías</button></div>
+</div>
+<div aria-live="polite" class="h27-demo-chat"><div aria-labelledby="bruno-tab-estadisticas" data-bruno-panel="estadisticas" id="bruno-panel-estadisticas" role="tabpanel">
+<div class="h27-msg h27-msg--user">Bruno, ¿en Buenaventura hay más cargues o descargues de tractomulas 3S3?</div>
+<div class="h27-msg h27-msg--bruno">
+<span class="h27-msg-tool">Bruno</span>
+<p class="h27-msg-body">Para armarte el reporte, le pido a Argos, nuestro especialista en datos del RNDC, que compare los dos movimientos.</p>
+<div class="bruno-result">
+<p class="h27-msg-body">Hubo más cargues. En septiembre de 2026 se registraron 37.399 cargues y 14.417 descargues en viajes intermunicipales. Una misma tractomula puede aparecer varias veces.</p>
+<a class="bruno-source" href="/reportes/indice-cargue-descargue-rndc/" rel="noopener noreferrer" target="_blank">Ver el reporte de ATIEMPPO <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</div><div aria-labelledby="bruno-tab-documentos" data-bruno-panel="documentos" hidden="" id="bruno-panel-documentos" role="tabpanel">
+<div class="h27-msg h27-msg--user">Bruno, mañana tengo comité. ¿De dónde salió que el transporte se lleva casi la mitad del costo logístico?</div>
+<div class="h27-msg h27-msg--bruno">
+<span class="h27-msg-tool">Bruno</span>
+<p class="h27-msg-body">Le pido a Logos, nuestro especialista documental, que ubique la cifra en la encuesta del DNP.</p>
+<div class="bruno-result">
+<p class="h27-msg-body">Sale de la Encuesta Nacional Logística 2024. El transporte representó el 44,5 % del costo logístico nacional. Para el comité te dejo el cuadro original con el desglose.</p>
+<a class="bruno-source" href="https://www.dnp.gov.co/Prensa_/Noticias/Paginas/La-logistica-del-pais-avanza-impulsada-por-regiones-menores-costos-encuesta-nacional-logistica.aspx" rel="noopener noreferrer" target="_blank">Ver los resultados del DNP <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</div><div aria-labelledby="bruno-tab-sicetac" data-bruno-panel="sicetac" hidden="" id="bruno-panel-sicetac" role="tabpanel">
+<div class="h27-msg h27-msg--user">Bruno, de Bogotá a Buenaventura, ¿cuánto nos cuestan dos horas más de espera en el descargue?</div>
+<div class="h27-msg h27-msg--bruno">
+<span class="h27-msg-tool">Bruno</span>
+<p class="h27-msg-body">Lo estoy revisando con nuestro especialista en costos de transporte. En SICETAC vamos a comparar el mismo viaje con y sin esas dos horas de espera.</p>
+<div class="bruno-result">
+<p class="h27-msg-body">¿Qué carrocería lleva la tractomula y cuántas horas logísticas tenían previstas? Con eso te muestro los dos costos de referencia y la diferencia en pesos por viaje.</p>
+<a class="bruno-source" href="/sicetac-al-instante/" rel="noopener noreferrer" target="_blank">Consultar SICETAC al Instante <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</div><div aria-labelledby="bruno-tab-vias" data-bruno-panel="vias" hidden="" id="bruno-panel-vias" role="tabpanel">
+<div class="h27-msg h27-msg--user">Bruno, mañana despachamos de Bogotá a Buenaventura. ¿Qué novedades hay en la vía?</div>
+<div class="h27-msg h27-msg--bruno">
+<span class="h27-msg-tool">Bruno</span>
+<p class="h27-msg-body">Estoy consultando con Vial Core, nuestro especialista en vías. ¿A qué hora salen y por dónde van a pasar?</p>
+<div class="bruno-result">
+<p class="h27-msg-body">Con el recorrido te preparo un reporte por tramo, con la fuente y la hora de cada novedad. Si en algún punto falta información reciente, te lo dejo señalado para que lo verifiquen antes de salir.</p>
+<a class="bruno-source" href="/estado-vial/" rel="noopener noreferrer" target="_blank">Ver el estado vial de Colombia <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</div></div>
+<div class="h27-demo-foot">
+<span>Son ejemplos, sin conexión en vivo.</span>
+<a data-select-service="consultoria" data-track-cta="demo_consultoria" href="#contacto">Quiero revisar mi caso →</a>
+</div>
+</aside>
+</div>
+<style>
+#explorar{background:white;scroll-margin-top:86px;padding-bottom:44px}
+#explorar .ramas{display:block;width:100%;height:clamp(130px,14vw,210px);overflow:visible}
+#explorar nav{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+#explorar a{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:15px 12px;border:1px solid #0b172a;border-radius:9px;background:#0b172a;color:#fff;font-size:clamp(14px,1.17vw,17px);font-weight:600;text-decoration:none;min-height:54px}
+#explorar a:after{content:'→';font-size:19px}
+#explorar a:is(:hover,:focus-visible){background:#204ee2;border-color:#204ee2;color:#fff}
+#explorar a:focus-visible{outline:3px solid #0b1526;outline-offset:3px}
+@media(max-width:1050px){#explorar nav{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){#explorar nav{grid-template-columns:repeat(2,1fr);gap:10px}#explorar a{padding:12px 8px;font-size:14px}}
+
+#explorar{position:relative;padding-top:clamp(108px,11vw,165px);padding-bottom:24px}
+#explorar .container{position:static}
+#explorar .ramas{position:absolute;left:0;width:100%;pointer-events:none;z-index:1}
+#explorar nav{position:relative;z-index:2}
+.at-contrast .h27-hero-grid{padding-bottom:20px;align-items:center}
+.at-red{margin-bottom:0}
+.at-red .red-controls{position:absolute;right:0;top:-36px;font-size:12px}
+.at-red .red-controls button{order:2}
+.at-contrast .h27-hero>.bruno-stage{margin:0 auto 32px;width:min(560px,92%)}
+@media(max-width:880px){.at-red{margin-top:48px;width:min(100%,560px);justify-self:center}}
+@media(max-width:1050px){
+#explorar nav{row-gap:23px}
+#explorar a{position:relative}
+#explorar a:nth-child(n+4):before{content:"";position:absolute;bottom:100%;height:23px;width:2px;left:50%;background:#739af4}
+}
+@media(max-width:620px){#explorar a:nth-child(3):before{content:"";position:absolute;bottom:100%;height:23px;width:2px;left:50%;background:#739af4}}
+#explorar a{line-height:1.24;text-wrap:balance}
+@media(min-width:1051px){#explorar nav{grid-template-columns: .82fr 1.2fr 1.19fr .97fr .78fr 1.28fr}}
+@media(max-width:380px){#explorar a:after{display:none}}
+</style>
+<div class="at-proof">
+<div aria-label="Indicadores de trayectoria" class="container h27-proof-strip"><div class="h27-proof-item">
+<strong>+25 años</strong>
+<span>de experiencia en logística y transporte</span>
+</div><div class="h27-proof-item">
+<strong>+6.100</strong>
+<span>consultas en SICETAC al Instante a diciembre de 2026</span>
+</div><div class="h27-proof-item">
+<strong>ChatGPT</strong>
+<span>ATICA-SICE aprobado oficialmente</span>
+</div><div class="h27-proof-item">
+<strong>38</strong>
+<span>charlas, talleres y clases desde 2016</span>
+</div></div>
+</div>
+</section>
+<section aria-labelledby="maestra-titulo" class="container maestra-at" id="conocimiento"><figure class="escena-at" data-escena="base"><canvas aria-label="Un libro abierto se convierte en documentos, datos y relaciones que forman una red de conocimiento." height="720" role="img" width="1200"></canvas><figcaption><button aria-label="Pausar animación" type="button">Ⅱ</button><span></span></figcaption></figure><div>
+<p class="eyebrow">Base de Conocimiento Logístico</p>
+<h2 id="maestra-titulo">Una fuente maestra que <span>mejoramos continuamente.</span></h2>
+<p>En ATIEMPPO construimos y actualizamos nuestra Base de Conocimiento Logístico. Reunimos estudios, documentos técnicos y datos del transporte, contrastamos sus definiciones y conservamos la referencia a cada fuente.</p>
+<p>Así podemos explicar qué mide un indicador, revisar si dos cifras son comparables y llevar ese conocimiento a nuestros agentes, consultorías y capacitaciones.</p>
+<a href="/reportes/#bruno">Pregúntale a Bruno por los datos publicados →</a>
+</div></section>
+<section aria-labelledby="ecosystem-title" id="herramientas"><div class="container">
+<header class="caso-intro"><p class="eyebrow">Logística y transporte en tu empresa</p>
+<h2 id="ecosystem-title">¿Qué necesita resolver <span>tu equipo?</span></h2>
+<p>Una nueva cuenta puede aumentar las ventas y dejar vehículos vacíos de regreso. Antes de comprometer una tarifa y una fecha de entrega, ¿cómo cambiarían los costos, la capacidad y el servicio en toda tu red?</p></header>
+<div class="decisiones"><article class="paso" id="costos"><div class="nombre"><span>01</span><h3>SICETAC al Instante</h3></div><div class="situacion"><h4>¿Cuánto cuesta mover la carga?</h4><p>Consulta el costo de referencia para tu vehículo. Compara qué cambia si el descargue tarda dos horas más de lo previsto.</p></div><div class="acciones"><a data-track-cta="caso_costos_0" href="https://wa.me/573134503694?text=Hola%2C%20quiero%20consultar%20SICETAC%20al%20Instante.%20Mi%20ruta%20es%3A">Consultar por WhatsApp <span aria-hidden="true">↗</span></a><a data-track-cta="caso_costos_1" href="/sicetac-al-instante/">Calcular en la web <span aria-hidden="true">↗</span></a><a data-track-cta="caso_costos_2" href="/blog/atica-sice-chatgpt-costos-transporte/">Usar ATICA-SICE en ChatGPT <span aria-hidden="true">↗</span></a></div></article><span id="aprender"></span><span id="workshop"></span><article class="paso" id="prioridades"><div class="nombre"><span>02</span><h3>Capacitaciones y workshops</h3></div><div class="situacion"><h4>¿Dónde podemos aprovechar la IA para ahorrar o vender más?</h4><p>Tu equipo aprende a analizar datos y a diseñar agentes para tareas concretas. Por ejemplo, detectar cobros de espera que se repiten o encontrar clientes potenciales en rutas con capacidad disponible. Definimos cómo medir el resultado.</p></div><div class="acciones"><a data-track-cta="caso_prioridades_0" href="/workshop/">Ver el workshop de IA y datos <span aria-hidden="true">↗</span></a><a href="/workshop/#trayectoria">Ver charlas, talleres y clases →</a><a data-track-cta="caso_prioridades_1" href="/sesion-personalizada/" id="directivos">Formación para directivos <span aria-hidden="true">↗</span></a><a data-track-cta="caso_prioridades_2" href="/cursos/">Explorar los cursos <span aria-hidden="true">↗</span></a></div></article><span id="resolver"></span><article class="paso" id="consultoria-acelerada"><div class="nombre"><span>03</span><h3>Consultoría acelerada con IA</h3></div><div class="situacion"><h4>¿Qué pregunta necesitas responder para tomar una decisión?</h4><p>Trae tu pregunta, aunque todavía no sepas qué análisis necesitas. Ponemos a trabajar nuestra experiencia logística, nuestros agentes de IA y nuestras fuentes de datos para comparar alternativas en menos tiempo. Con tu equipo validamos los supuestos y definimos qué hacer a continuación.</p></div><div class="acciones"><a data-select-service="consultoria" data-track-cta="caso_consultoria-acelerada_0" href="#contacto">Cuéntanos tu pregunta <span aria-hidden="true">↗</span></a><a data-track-cta="caso_consultoria-acelerada_1" href="/consultoria/">Ver cómo trabajamos →</a></div></article><article class="paso" id="reportes-vivos"><div class="nombre"><span>04</span><h3>Reportes Vivos</h3></div><div class="situacion"><h4>¿Qué dicen los datos del transporte sobre nuestro mercado?</h4><p>Explora mapas e indicadores o conversa con Bruno sobre los reportes publicados. Pregúntale, por ejemplo, «¿Cuántos cargues y descargues de 3S3 hubo en Buenaventura en octubre de 2026?». Revisa el periodo, la unidad y la fuente de la respuesta.</p></div><div class="acciones"><a data-track-cta="caso_reportes-vivos_0" href="/reportes/#bruno">Pregúntale a Bruno por los datos <span aria-hidden="true">↗</span></a><a data-track-cta="caso_reportes-vivos_1" href="/reportes/">Explorar los reportes <span aria-hidden="true">↗</span></a></div></article><article class="paso" id="vial"><div class="nombre"><span>05</span><h3>Vial Core</h3></div><div class="situacion"><h4>¿Qué novedades en las vías pueden afectar nuestras entregas?</h4><p>Actualizamos a diario la información sobre cierres, obras y restricciones por corredor y tramo. Revisa la hora y la fuente de cada novedad para decidir si debes ajustar el despacho o avisar al cliente. Confirma el estado de la vía antes de salir.</p></div><div class="acciones"><a data-track-cta="caso_vial_0" href="/estado-vial/">Consultar novedades en vías <span aria-hidden="true">↗</span></a></div></article><article class="paso" id="agentes"><div class="nombre"><span>06</span><h3>ÁTICA · Agentes para áreas de transporte</h3></div><div class="situacion"><h4>¿Qué tareas de nuestra operación podemos confiar a un agente?</h4><p>Con ATICA-SICE puedes consultar costos y comparar escenarios en ChatGPT. En la red de agentes de transporte estamos probando cómo conectar las necesidades de carga con los servicios de las transportadoras.</p></div><div class="acciones"><a data-track-cta="caso_agentes_0" href="#atica">Conocer ÁTICA y el piloto <span aria-hidden="true">↗</span></a><a data-select-service="agentes" data-track-cta="caso_agentes_1" href="#contacto">Conversar sobre un agente <span aria-hidden="true">↗</span></a></div></article></div></div></section>
+<section aria-labelledby="atica-titulo" class="atica-casos" id="atica">
+<div class="container">
+<p class="eyebrow">ÁTICA · Agentes para áreas de transporte</p>
+<h2 id="atica-titulo">Agentes especializados para consultar datos y conectar empresas</h2>
+<div class="piloto-at">
+<div>
+<p class="estado-at">En piloto</p>
+<h3>ÁTICA · Red de agentes de transporte</h3>
+<p>En el piloto, un agente representa las necesidades del generador de carga y otro, los servicios de la transportadora. Buscamos que identifiquen coincidencias y faciliten el contacto si ambas partes aceptan. La transportadora confirma el cupo por separado.</p>
+<details><summary>Ver ejemplo de un viaje</summary><p>Una empresa que despacha de Bogotá a Buenaventura podría encontrar transportadoras que atiendan ese trayecto y conocer sus condiciones antes de pedir una cotización.</p></details>
+</div>
+<div class="interes-at">
+<h4>¿Generas o transportas carga?</h4>
+<p>Cuéntanos qué ruta te interesa probar.</p>
+<a class="unirme-at" data-track-cta="atica_interes_piloto" href="mailto:juanmatiz@atiemppo.co?subject=Quiero%20hacer%20parte%20del%20piloto%20de%20%C3%81TICA%20Transporte&amp;body=Hola%2C%20equipo%20de%20ATIEMPPO.%0D%0A%0D%0AMe%20interesa%20participar%20en%20el%20piloto%20de%20la%20red%20de%20agentes%20de%20transporte.%0D%0A%0D%0AMi%20rol%20%28generador%20de%20carga%2C%20transportadora%20u%20otro%29%3A%0D%0ARuta%20que%20me%20interesa%3A%0D%0AQu%C3%A9%20me%20gustar%C3%ADa%20probar%3A%0D%0A%0D%0APueden%20responderme%20a%20este%20correo%20para%20conversar%20sobre%20el%20piloto.%0D%0A%0D%0AGracias.">Quiero hacer parte del piloto <span aria-hidden="true">↗</span></a>
+<small>Se abrirá un correo para que lo revises y lo envíes. El equipo de ATIEMPPO revisará tu solicitud. Participar requiere confirmación.</small>
+</div>
+</div>
+<div class="apoyos-at" id="atica-sice">
+<article>
+<p class="estado-at">Complemento para ChatGPT · MCP</p>
+<h3>ATICA-SICE</h3>
+<p>Consulta el costo de una ruta en ChatGPT y compara cómo cambia si el descargue pasa de dos a cuatro horas.</p>
+<a href="https://chatgpt.com/plugins/plugin_asdk_app_6ad2f4ab50f88191a8c81279e7c1b32c">Ver ATICA-SICE en ChatGPT ↗</a>
+<a href="/blog/atica-sice-chatgpt-costos-transporte/">Cómo consultar una ruta →</a>
+<h4>¿Ya tienes tu propio agente?</h4>
+<p>Si tu agente es compatible con MCP, también puedes conectarlo a ATICA-SICE para consultar costos de transporte desde tu entorno de trabajo. Te ayudamos a configurar el acceso autorizado.</p>
+<a class="unirme-at" data-track-cta="atica_sice_mcp" href="mailto:juanmatiz@atiemppo.co?subject=Conectar%20mi%20agente%20a%20ATICA-SICE%20por%20MCP&amp;body=Hola%2C%20equipo%20de%20ATIEMPPO.%20Quiero%20conectar%20mi%20agente%20a%20ATICA-SICE%20por%20MCP.%0A%0ALa%20plataforma%20que%20uso%20es%3A%20">Quiero conectar mi agente por MCP ↗</a>
+</article>
+<a class="ficha-sice" href="https://chatgpt.com/plugins/plugin_asdk_app_6ad2f4ab50f88191a8c81279e7c1b32c"><img alt="Abrir la ficha del complemento ATICA-SICE de ATIEMPPO en ChatGPT" height="531" loading="lazy" src="/assets/images/blog/atica-sice-chatgpt-costos-transporte/04-ficha-atica-sice-en-chatgpt.png" width="736"/></a>
+</div><p><a class="h27-link" href="/agentes/">Ver cómo construimos agentes para tu equipo →</a></p>
+</div>
+</section>
+<section aria-labelledby="team-title" class="h27-section h27-section--alt" id="equipo">
+<span aria-hidden="true" id="conferencias"></span>
+<div class="container">
+<header class="h27-section-head">
+<p class="eyebrow">Quién te acompaña</p>
+<h2 id="team-title">Quién investiga, asesora y forma a tu equipo</h2>
+<p>Desde Bogotá trabajamos con equipos de logística en Colombia y América Latina. Las preguntas que surgen en la operación orientan nuestras investigaciones, clases y proyectos de consultoría.</p>
+<a href="/conferencias/">Ver conferencias y juntas <span aria-hidden="true">↗</span></a></header>
+<div class="h27-team-grid h27-team-grid--single"><article class="h27-member h27-member--featured"><img alt="Retrato de Juan Pablo Matiz, consultor experto y fundador de ATIEMPPO" class="h27-member-photo" decoding="async" height="196" loading="lazy" src="/assets/images/team/juan-pablo-matiz-consultor.webp" width="160"/><div>
+<h3>Juan Pablo Matiz</h3>
+<p class="h27-member-role">Consultor experto · Fundador de ATIEMPPO · Docente y facilitador</p>
+<p>Economista con más de 25 años de experiencia en logística, transporte y analítica de datos en América Latina. Lidera personalmente los workshops, conferencias para juntas y proyectos de Consultoría Acelerada con IA, conectando la tecnología con decisiones reales para que el conocimiento crezca dentro de tu equipo.</p>
+<div class="h27-member-links">
+<a class="h27-link" href="https://juanmatiz.com/sobre-mi/" rel="noopener noreferrer" target="_blank">Ver perfil y trayectoria →</a><a class="h27-link" href="/quienes-somos/">Conoce Quiénes somos →</a></div>
+</div>
+</article></div>
+<div aria-label="Presencia reciente compartiendo con el sector" class="h27-events-bar"><a class="h27-event-card" href="/blog/colfecar-en-tu-region-pereira-conversaciones/">
+<div>
+<strong>COLFECAR en tu Región · Pereira</strong>
+<span>¿Qué cambia cuando pasas de chatear con la IA a dirigir tu propio equipo de agentes?</span>
+</div>
+<span aria-hidden="true" class="h27-event-arrow">→</span>
+</a><a class="h27-event-card" href="/blog/fitac-logistica-conversaciones-2026/">
+<div>
+<strong>FITAC · Cartagena de Indias</strong>
+<span>En el Café Logístico conversamos sobre las preguntas que hay detrás de los datos de una operación.</span>
+</div>
+<span aria-hidden="true" class="h27-event-arrow">→</span>
+</a></div>
+</div>
+</section>
+<section aria-labelledby="faq-title" class="h27-section" id="preguntas-frecuentes">
+<div class="container">
+<header class="h27-section-head">
+<p class="eyebrow">Preguntas frecuentes</p>
+<h2 id="faq-title">Preguntas sobre herramientas y servicios</h2>
+</header>
+<div class="h27-faq-list"><details class="h27-faq-item" open=""><summary>¿Qué datos necesito para consultar SICETAC?</summary><p>Empieza con origen, destino y tipo de vehículo. <a href="https://wa.me/573134503694?text=Hola%2C%20quiero%20consultar%20SICETAC%20al%20Instante.%20Mi%20ruta%20es%3A">Abre SICETAC al Instante por WhatsApp</a> y completa los datos que te pida el canal.</p></details><details class="h27-faq-item"><summary>¿Dónde consulto los datos del mercado y el estado de las vías?</summary><p>En <a href="/reportes/">Reportes Vivos</a> puedes explorar registros por periodo. Para revisar novedades antes de un despacho, consulta <a href="/estado-vial/">Vial Core</a>.</p></details><details class="h27-faq-item"><summary>¿Cómo consulto un reporte con Bruno?</summary><p><a href="/reportes/#bruno">Abre Bruno en Reportes Vivos</a> y pregunta por un indicador, un lugar y un periodo. Puedes pedirle la definición y revisar la fuente. Su alcance depende de los datos publicados.</p></details><details class="h27-faq-item"><summary>¿Por dónde empezamos con un agente de transporte?</summary><p>Elige una pregunta que tu equipo repita a diario. Identificamos qué fuentes puede consultar el agente, quién tiene permiso para usarlas y cuándo debe intervenir una persona.</p></details><details class="h27-faq-item">
+<summary>¿Cómo es el entrenamiento en IA para directivos?</summary>
+<p>Antes de la sesión le puedes mandar a Bruno una nota de voz, fotos o un mensaje por WhatsApp. Juan Pablo revisa el material y prepara el encuentro. Trabajamos dos horas presenciales en tu computador y luego tenemos dos seguimientos virtuales de una hora cada uno.</p>
+</details><details class="h27-faq-item">
+<summary>¿Puedo pedir una sola sesión?</summary>
+<p>Sí. Para una pregunta concreta podemos acordar una sesión individual de alrededor de una hora.</p>
+</details><details class="h27-faq-item">
+<summary>¿Necesito tener definido el estudio antes de hablar con ATIEMPPO?</summary>
+<p>Puedes empezar con una duda. Por ejemplo, «¿Nos conviene atender a este cliente desde la red actual?». Juntos precisamos la decisión y los datos disponibles. Nuestros agentes ayudan a revisar fuentes y comparar escenarios. El equipo consultor contrasta los resultados con quienes conocen tu operación y te explica qué recomienda, por qué y qué falta validar.</p>
+</details><details class="h27-faq-item">
+<summary>¿Qué queda en la empresa al terminar la consultoría?</summary>
+<p>Además del análisis, tu equipo conserva la relación entre las fuentes, los datos y los supuestos que usamos. Así puede revisar cómo llegamos a una conclusión cuando cambien las condiciones de la operación.</p>
+</details><details class="h27-faq-item">
+<summary>¿Podemos trabajar con información de la empresa?</summary>
+<p>Sí, siempre que esté autorizada. También podemos usar datos públicos o ejemplos preparados para el taller. Si necesitan desarrollar un agente o conectarlo a sus sistemas, lo acordamos por separado.</p>
+</details></div>
+</div>
+</section>
+<section class="h27-section h27-section--alt" id="contenido-propio" aria-labelledby="blog-title">
+  <div class="container">
+    <div class="h27-blog-head">
+      <div>
+        <p class="eyebrow">{{ h.blog.eyebrow }}</p>
+        <h2 id="blog-title">{{ h.blog.title }}</h2>
+      </div>
+      <a class="h27-link" href="{{ h.prefix }}/blog/">{{ h.blog.all_link }}</a>
+    </div>
+    {%- if h_lang == 'en' -%}
+      {%- assign home_posts = site.posts | where: "lang", "en" -%}
+    {%- else -%}
+      {%- assign home_posts = site.posts | where_exp: "post", "post.lang != 'en'" -%}
+    {%- endif -%}
+    <div class="h27-blog-grid">
+      {%- for post in home_posts limit: 3 -%}
+        {%- if post.image -%}
+          {%- assign card_src = post.image -%}
+        {%- else -%}
+          {%- assign card_src = '/assets/images/atiemppo/cover-blog.png' -%}
+        {%- endif -%}
+        <article class="h27-post-card">
+          <a href="{{ post.url }}">
+            {% include responsive-image.html src=card_src alt="" loading="lazy" sizes="(max-width: 767px) calc(100vw - 32px), 380px" %}
+            <div class="h27-post-body">
+              <p class="h27-post-meta">{{ post.lab | default: "Blog" }} · <time datetime="{{ post.date | date_to_xmlschema }}">{% include post-date.html date=post.date lang=h_lang %}</time></p>
+              <h3>{{ post.title }}</h3>
+              <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 20 }}</p>
+              <span class="h27-post-read">{{ h.blog.read_more }}</span>
+            </div>
+          </a>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% include contacto-portada.html %}

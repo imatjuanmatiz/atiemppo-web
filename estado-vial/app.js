@@ -214,6 +214,7 @@
       .then(function (res) {
         if (!res[0] || res[0].contract !== 'vial_estado_general.v1') throw new Error('contrato');
         state.data = res[0]; state.geo = res[1];
+        window.dispatchEvent(new CustomEvent('vial-corte',{detail:{data:state.data,shapes:state.geo}}));
         if (state.lastCut && state.data.corte && state.lastCut !== state.data.corte.cut_id) state.bounded = false;
         state.lastCut = state.data.corte && state.data.corte.cut_id;
         render();

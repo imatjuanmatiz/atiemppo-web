@@ -32,7 +32,17 @@
       <button class="global-menu-toggle" type="button" popovertarget="global-menu" popovertargetaction="toggle" aria-controls="global-menu" aria-expanded="false" aria-label="{{ nav_copy.open }}" data-open-label="{{ nav_copy.open }}" data-close-label="{{ nav_copy.close }}"><span aria-hidden="true">☰</span> {{ nav_copy.menu }}</button>
     </div>
     <nav class="global-menu" id="global-menu" popover="auto" aria-label="{{ nav_copy.label }}">
-      {%- for item in site.data.navigation.items -%}
+      {% assign nav_items = site.data.navigation.items %}
+      {% if nav_lang == 'es' %}
+        {% assign nav_order = '3,0,1,4,5,2,6,7' | split: ',' %}
+        {% assign nav_items = '' | split: ',' %}
+        {% for position in nav_order %}
+          {% assign idx = position | plus: 0 %}
+          {% assign nav_items = nav_items | push: site.data.navigation.items[idx] %}
+        {% endfor %}
+      {% endif %}
+      {%- for item in nav_items -%}
+        {% unless item[nav_lang] %}{% continue %}{% endunless %}
         {%- assign item_path = item.path -%}
         {%- assign item_sections = item.sections -%}
         {%- if nav_lang == 'en' and item.en_path -%}{%- assign item_path = item.en_path -%}{%- endif -%}

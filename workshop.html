@@ -119,7 +119,13 @@ translations:
     }
   ]
 }</script>
-</head>
+<link href="/assets/css/conferencias-tablero.css?v=20261121-conferencias" rel="stylesheet"/><style>
+ #trayectoria{scroll-margin-top:68px;--atiemppo-serif:"Instrument Sans",Arial,sans-serif;--paper:white;--atiemppo-ink:#0b1526;--navy-deep:#0b1526;--gold:#a8c5ff}
+ #trayectoria .charlas-intro{position:static;background:none;box-shadow:none}
+ #trayectoria .charlas-cifra strong{font-weight:700}
+ #trayectoria .charlas-track span{transform-origin:left}
+ @media(prefers-reduced-motion:no-preference){#trayectoria.visible .charlas-track span{animation:llenar 1s ease-out both}@keyframes llenar{from{transform:scaleX(0)}}}
+ </style></head>
 <body>
   {% include header.html translation="/en/workshop/" %}
 
@@ -135,6 +141,7 @@ translations:
           <div class="h27-hero-actions">
             <a class="h27-btn h27-btn--primary" href="#pedir-ficha" data-track-cta="ws_hero_pdf">Recibir el PDF con la inversión</a>
             <a class="h27-btn h27-btn--outline" href="#ruta">Ver cómo es el taller</a>
+<a class="h27-btn h27-btn--outline" href="#trayectoria">Ver nuestra trayectoria ↓</a>
           </div>
           <p class="h27-hero-utility">¿Estás pensando en una sesión para ti? <a href="/formacion-ia/" data-track-cta="ws_comparar">Compara las dos rutas de formación →</a></p>
         </div>
@@ -174,7 +181,10 @@ translations:
       </div>
     </section>
 
-    <section class="h27-section h27-section--alt" id="ruta" aria-labelledby="ws-ruta-title">
+    <section aria-labelledby="charlas-title" class="charlas-board" id="trayectoria">
+<div class="container">{% include charlas-tablero.html lang="es" %}</div>
+</section><script>new IntersectionObserver(([e],o)=>{if(e.isIntersecting){e.target.closest('#trayectoria').classList.add('visible');o.disconnect()}}).observe(document.querySelector('#trayectoria .charlas-bars'))</script>
+<section class="h27-section h27-section--alt" id="ruta" aria-labelledby="ws-ruta-title">
       <div class="container">
         <div class="h27-workshop-top">
           <header class="h27-section-head" style="margin-bottom:0;">
