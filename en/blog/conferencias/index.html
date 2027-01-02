@@ -50,7 +50,7 @@ spanish_posts:
 <body>
 {% include header.html %}
 <main id="main-content">
-  <section class="hero"><div class="container"><div class="eyebrow">ATIEMPPO · Event notes</div><h1>Event and talk notes</h1><div class="actions"><a class="btn btn-primary" href="/en/conferencias/">AI talks for your event</a><a class="btn btn-secondary" href="/en/">Work with ATIEMPPO</a></div><p>Chronicles from Juan Pablo Matiz’s events and talks. This archive keeps what was discussed in logistics, transport and applied AI.</p></div></section>
+  <section class="hero"><div class="container"><div class="eyebrow">ATIEMPPO · Event notes</div><h1>Event and talk notes</h1><div class="actions"><a class="btn btn-primary" href="/en/workshop/#trayectoria">AI talks for your event</a><a class="btn btn-secondary" href="/en/">Work with ATIEMPPO</a></div><p>Chronicles from Juan Pablo Matiz’s events and talks. This archive keeps what was discussed in logistics, transport and applied AI.</p></div></section>
   <section class="archive"><div class="container"><div class="archive-head"><h2>Conversations and experiences</h2><span>Event archive</span></div><div class="grid">
     {% assign conference_posts = site.posts | where: "lab", "Conferencias" | sort: "date" | reverse %}
     {% for source_post in conference_posts %}{% unless source_post.lang == 'en' %}
@@ -61,7 +61,7 @@ spanish_posts:
       <a class="card" href="{{ card_post.url }}"{% unless card_post.lang == 'en' %} hreflang="es"{% endunless %}><div class="card-image">{% if card_post.image %}<img src="{{ card_post.image }}" alt="{{ card_title | escape }}" loading="lazy"/>{% endif %}</div><div class="card-body"><div class="card-meta">{% include post-date.html date=source_post.date lang="en" %} · Conferences{% unless card_post.lang == 'en' %}<span class="card-language">Article in Spanish</span>{% endunless %}</div><h3>{{ card_title }}</h3><p>{{ card_description | truncatewords: 28 }}</p><span class="read">{% if card_post.lang == 'en' %}Read the article{% else %}Read in Spanish{% endif %} →</span></div></a>
     {% endunless %}{% endfor %}
   </div></div></section>
-  <section class="close"><div class="container close-inner"><div><h2>Bring a conversation like this to your team.</h2><p>Let’s discuss the topic, audience and format: a keynote, panel, moderated discussion or private workshop.</p></div><div class="actions"><a class="btn btn-primary" href="/en/conferencias/">Explore topics and formats</a><a class="btn btn-secondary" href="/en/contacto/?servicio=conferencias">Enquire about a talk</a></div></div></section>
+  <section class="close"><div class="container close-inner"><div><h2>Bring a conversation like this to your team.</h2><p>Let’s discuss the topic, audience and format: a keynote, panel, moderated discussion or private workshop.</p></div><div class="actions"><a class="btn btn-primary" href="/en/workshop/#trayectoria">Explore topics and formats</a><a class="btn btn-secondary" href="/en/contacto/?servicio=conferencias">Enquire about a talk</a></div></div></section>
 </main>
 {% include footer.html %}
 </body>

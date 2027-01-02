@@ -61,4 +61,4 @@ Los formatos pueden ser **keynote, panel, moderación o taller cerrado**. La pro
 
 La conferencia es la puerta de entrada. Cuando la pregunta necesita trabajo, ATIEMPPO puede acompañar el análisis, construir una herramienta o convertir la conversación en una experiencia de aprendizaje aplicada.
 
-[Conoce las conferencias de Juan Pablo Matiz](https://juanmatiz.com/conferencias/) · [Lee el archivo de conferencias](https://atiemppo.com/blog/conferencias/) · [Invitar a Juan](https://atiemppo.com/conferencias/)
+[Conoce las conferencias de Juan Pablo Matiz](https://juanmatiz.com/conferencias/) · [Lee el archivo de conferencias](https://atiemppo.com/blog/conferencias/) · [Invitar a Juan](https://atiemppo.com/workshop/#trayectoria)

@@ -52,7 +52,7 @@ translations:
       "alternateName": "ATIEMPPO",
       "url": "https://atiemppo.com/",
       "logo": "https://atiemppo.com/assets/images/logo-atiemppo.png",
-      "description": "Consultoría acelerada con IA, workshops prácticos de IA y datos con agente Bruno, y herramientas de inteligencia en logística y transporte para Colombia y América Latina.",
+      "description": "Inteligencia logística para equipos de transporte en Colombia y América Latina. Consulta de costos de referencia SICETAC, novedades viales en Vial Core, Reportes Vivos del RNDC, agentes especializados (ATICA-SICE y piloto ÁTICA), consultoría acelerada con IA y formación práctica.",
       "founder": {
         "@id": "https://atiemppo.com/#juan-pablo-matiz"
       },
@@ -138,13 +138,53 @@ translations:
     },
     {
       "@type": "Service",
-      "@id": "https://atiemppo.com/#data-service",
-      "name": "SICETAC al Instante, ATICA y Reportes Vivos",
+      "@id": "https://atiemppo.com/#sicetac-service",
+      "name": "SICETAC al Instante",
+      "provider": { "@id": "https://atiemppo.com/#organization" },
+      "areaServed": ["Colombia"],
+      "url": "https://atiemppo.com/sicetac-al-instante/",
+      "serviceType": "Consulta de costos de referencia SICETAC por ruta y vehículo",
+      "description": "Herramienta en producción para consultar el costo de referencia SICETAC, horas logísticas y peajes de una ruta en Colombia por WhatsApp o en la web."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://atiemppo.com/#atica-sice-service",
+      "name": "ATICA-SICE",
+      "provider": { "@id": "https://atiemppo.com/#organization" },
+      "areaServed": ["Colombia"],
+      "url": "https://atiemppo.com/#atica-sice",
+      "serviceType": "Complemento ChatGPT y servidor MCP de costos SICETAC",
+      "description": "Complemento disponible en ChatGPT y compatible con MCP para consultar costos de referencia SICETAC y comparar escenarios de horas logísticas desde agentes de IA."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://atiemppo.com/#atica-piloto-service",
+      "name": "ÁTICA · Red de agentes de transporte (en piloto)",
+      "provider": { "@id": "https://atiemppo.com/#organization" },
+      "areaServed": ["Colombia"],
+      "url": "https://atiemppo.com/agentes/",
+      "serviceType": "Piloto de red de agentes para generadores de carga y transportadoras",
+      "description": "En piloto: agentes especializados que identifican coincidencias por ruta y tipo de carga entre generadores y transportadoras. El contacto requiere aceptación de ambas partes y la transportadora confirma el cupo por separado."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://atiemppo.com/#atica-portal-service",
+      "name": "ATICA · Portal de clientes",
       "provider": { "@id": "https://atiemppo.com/#organization" },
       "areaServed": ["Colombia", "América Latina"],
-      "url": "https://atiemppo.com/sicetac/",
-      "serviceType": "Inteligencia de costos de transporte y datos RNDC/SICETAC",
-      "description": "Herramientas en producción para consultar referencias SICETAC, analizar redes de transporte y explorar reportes navegables con fuentes verificables."
+      "url": "https://clientes.atiemppo.com/clientes",
+      "serviceType": "Plataforma privada para clientes de ATIEMPPO",
+      "description": "Portal en producción para que los clientes accedan a sus archivos SICETAC, reportes y servicios contratados con ATIEMPPO."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://atiemppo.com/#data-service",
+      "name": "Reportes Vivos y Vial Core",
+      "provider": { "@id": "https://atiemppo.com/#organization" },
+      "areaServed": ["Colombia", "América Latina"],
+      "url": "https://atiemppo.com/reportes/",
+      "serviceType": "Inteligencia de datos RNDC/SICETAC y estado vial",
+      "description": "Herramientas en producción para explorar reportes navegables del transporte con fuentes verificables y consultar novedades viales por corredor en Colombia."
     },
     {
       "@type": "FAQPage",

@@ -38,3 +38,5 @@ The result is a useful answer in seconds, not a static report.
 ## Next step
 
 Keep expanding LatAm coverage and connect route-optimization recommendations to the daily operational flow.
+
+To look up current references or work with your own network in Colombia, explore the [SICETAC guide](/en/sicetac/), [SICETAC al Instante](/en/sicetac-al-instante/), the [Network Index](/en/indices-sicetac/) and the [Full SICETAC database](/en/base-completa-sicetac/).

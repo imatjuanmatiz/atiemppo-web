@@ -6,7 +6,7 @@
 
 El índice compara los manifiestos completos intermunicipales con origen en un territorio frente a los manifiestos completos con destino en ese territorio. Ambos extremos del mismo registro se asignan al mes de salida del cargue, aunque la llegada ocurra después. La vista inicial usa 3S3 y cada configuración vehicular se mantiene separada.
 
-El [mapa interactivo](index.html#mapa) abre con todos los municipios con registros y coordenadas en el corte. Tiene filtros por mes, configuración y nivel geográfico. Los colores distinguen índices menores que 1, iguales a 1 y mayores que 1. La trama indica que falta el denominador. Para municipios sin coordenadas en el maestro DIVIPOLA se utiliza un punto interior del polígono del DANE MGN 2025. La [infografía descargable](infografia-cargue-descargue-rndc.png) compara tres series de la configuración 3S3.
+El [mapa interactivo](https://atiemppo.com/reportes/indice-cargue-descargue-rndc/#mapa) abre con todos los municipios con registros y coordenadas en el corte. Tiene filtros por mes, configuración y nivel geográfico. Los colores distinguen índices menores que 1, iguales a 1 y mayores que 1. La trama indica que falta el denominador. Para municipios sin coordenadas en el maestro DIVIPOLA se utiliza un punto interior del polígono del DANE MGN 2025. La [infografía descargable](https://atiemppo.com/reportes/indice-cargue-descargue-rndc/infografia-cargue-descargue-rndc.png) compara tres series de la configuración 3S3. Consulta también las [definiciones RNDC y SICETAC](https://atiemppo.com/reportes/definiciones/) y el [catálogo de Reportes Vivos](https://atiemppo.com/reportes/).
 
 ### Principales municipios
 

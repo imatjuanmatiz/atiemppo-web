@@ -52,6 +52,7 @@ That's why Obsidian doesn't seem to me like just a note app. It seems like a pie
 
 ## To keep exploring
 
+- At ATIEMPPO: [AI and data workshop for teams](/en/workshop/), [applied AI courses](/en/cursos/) and [in-house AI agents](/en/agentes/)
 - Official site: [obsidian.md](https://obsidian.md)
 - Releases and community: [github.com/obsidianmd/obsidian-releases](https://github.com/obsidianmd/obsidian-releases)
 

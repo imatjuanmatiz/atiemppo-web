@@ -252,7 +252,7 @@ function consultasDeVistas({d,norm,num,human,when,meses,calendario,temporal,metr
     if(!b&&!buscados.length&&(esGuia||merc||esZoom.test(q))&&(local||explicito||activo)&&
        !/\b(cuant[oa]s?|cuanto|cuanta|total|cantidad|numero)\b/.test(q))
       return answer('orientacion','Zoom al tipo de carga',
-        'En Bloque elige «Bogotá → destinos», «Orígenes → Bogotá» o «Bizagras». En Corredor deja «Todos los corredores» o selecciona uno. En Métrica elige «Toneladas» o «Viajes».',
+        'En Bloque elige «Bogotá → destinos», «Orígenes → Bogotá» o «Bisagras». En Corredor deja «Todos los corredores» o selecciona uno. En Métrica elige «Toneladas» o «Viajes».',
         ['access'],{label:'Accesos logísticos de Bogotá · '+ventana(cut),next:example.access,context:{topic:'access',m,pending:true}});
     if(flujo.length>1||buscados.length>1||todos&&buscados.length||b&&!Object.hasOwn(blocks[b].corridors,c))
       return fallo('Esa combinación de bloque y corredor no identifica una sola vista del Zoom. Elige un sentido y un corredor de su lista.');
@@ -269,7 +269,7 @@ function consultasDeVistas({d,norm,num,human,when,meses,calendario,temporal,metr
       if(!merc&&!esZoom.test(q)&&!buscados.length&&!todos&&(nombre!==null||general||previo&&s.view==='kpis')&&
          (general||explicito||activo&&!tieneCiudad))return tarjeta(m);
       return answer('aclarar','¿Qué bloque de Accesos quieres ver?',
-        'En «Zoom al tipo de carga» elige Bloque (Bogotá → destinos, Orígenes → Bogotá o Bizagras), Corredor y Métrica (Toneladas o Viajes).',
+        'En «Zoom al tipo de carga» elige Bloque (Bogotá → destinos, Orígenes → Bogotá o Bisagras), Corredor y Métrica (Toneladas o Viajes).',
         ['access'],{next:[example.access[1],example.access[0],'Viajes de paso probable por Bogotá'],context:{topic:'access',m,pending:true}});
     }
     if(!todos&&!buscados.length&&!esGuia&&!merc&&/\b(por (?:el |cada )?corredor|cada corredor|un corredor|entre corredores|por puerta)\b/.test(q))

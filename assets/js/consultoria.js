@@ -48,6 +48,8 @@
     figure.querySelector("#reset").addEventListener("click", function () { setMinutes(0); });
     render();
     figure.querySelector("[data-sim-static]").hidden = true;
+    var lead = figure.querySelector("[data-sim-lead]");
+    if (lead) lead.textContent = "La";
     figure.querySelectorAll(".inputs, .foot, [data-sim-active]").forEach(function (item) {
       item.hidden = false;
     });

@@ -51,6 +51,7 @@ Por eso Obsidian no me parece solo una app de notas. Me parece una pieza de infr
 
 ## Para seguir explorando
 
+- En ATIEMPPO: [Workshop de IA y datos para equipos](/workshop/), [cursos de IA aplicada](/cursos/) y [agentes de IA sobre conocimiento propio](/agentes/)
 - Sitio oficial: [obsidian.md](https://obsidian.md)
 - Releases y comunidad: [github.com/obsidianmd/obsidian-releases](https://github.com/obsidianmd/obsidian-releases)
 

@@ -51,7 +51,7 @@ translations:
       "alternateName": "ATIEMPPO",
       "url": "https://atiemppo.com/",
       "logo": "https://atiemppo.com/assets/images/logo-atiemppo.png",
-      "description": "AI-accelerated consulting, practical AI & data workshops with Bruno, and road-freight data intelligence for Colombia and Latin America.",
+      "description": "Logistics intelligence for transport teams in Colombia and Latin America. SICETAC freight reference lookups, road conditions in Vial Core, RNDC Living Reports, specialized AI agents (ATICA-SICE and ÁTICA pilot), AI-accelerated consulting and practical team training.",
       "founder": { "@id": "https://atiemppo.com/#juan-pablo-matiz" },
       "address": {
         "@type": "PostalAddress",
@@ -99,6 +99,8 @@ translations:
       "description": {{ oferta.seo.description | jsonify }},
       "image": "https://atiemppo.com/assets/images/bruno-andes.webp",
       "mentions": [
+        {"@type":"WebPage","url":"https://atiemppo.com/en/sicetac/","name":"SICETAC guide"},
+        {"@type":"WebPage","url":"https://atiemppo.com/en/sicetac-al-instante/","name":"SICETAC al Instante"},
         {% for card in oferta.services %}{ "@id": "https://atiemppo.com/en{{ card.url }}#service" }{% unless forloop.last %},{% endunless %}{% endfor %}
       ],
       "isPartOf": { "@id": "https://atiemppo.com/#website" },
@@ -117,6 +119,56 @@ translations:
       "description": {{ card.summary | jsonify }}
     },
     {% endfor %}
+    {
+      "@type": "Service",
+      "@id": "https://atiemppo.com/en/#sicetac-service",
+      "name": "SICETAC al Instante",
+      "provider": { "@id": "https://atiemppo.com/#organization" },
+      "areaServed": ["Colombia"],
+      "url": "https://atiemppo.com/en/sicetac-al-instante/",
+      "serviceType": "SICETAC freight cost lookup by route and vehicle",
+      "description": "Live tool to check SICETAC reference freight costs, logistics hours and tolls in Colombia on the web or WhatsApp."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://atiemppo.com/en/#atica-sice-service",
+      "name": "ATICA-SICE",
+      "provider": { "@id": "https://atiemppo.com/#organization" },
+      "areaServed": ["Colombia"],
+      "url": "https://atiemppo.com/#atica-sice",
+      "serviceType": "ChatGPT app and MCP connector for SICETAC costs",
+      "description": "Live ChatGPT connector and MCP integration to look up SICETAC route costs and compare logistics-hour scenarios."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://atiemppo.com/en/#atica-piloto-service",
+      "name": "ÁTICA · Transport agent network (pilot)",
+      "provider": { "@id": "https://atiemppo.com/#organization" },
+      "areaServed": ["Colombia"],
+      "url": "https://atiemppo.com/en/agentes/",
+      "serviceType": "Pilot agent network connecting shippers and carriers",
+      "description": "In pilot: specialized agents compare routes and cargo types for shippers and carriers. Both parties must agree to an introduction and the carrier confirms capacity separately."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://atiemppo.com/en/#atica-portal-service",
+      "name": "ATICA · Client portal",
+      "provider": { "@id": "https://atiemppo.com/#organization" },
+      "areaServed": ["Colombia", "Latin America"],
+      "url": "https://clientes.atiemppo.com/clientes",
+      "serviceType": "Private client platform",
+      "description": "Live client portal (in Spanish) providing access to SICETAC files, reports and contracted ATIEMPPO services."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://atiemppo.com/en/#data-service",
+      "name": "Living Reports and Vial Core",
+      "provider": { "@id": "https://atiemppo.com/#organization" },
+      "areaServed": ["Colombia", "Latin America"],
+      "url": "https://atiemppo.com/en/reportes/",
+      "serviceType": "RNDC/SICETAC freight data intelligence and road updates",
+      "description": "Live tools to explore navigable Colombian road-freight reports with verifiable sources and monitor corridor road updates."
+    },
     {
       "@type": "FAQPage",
       "@id": "https://atiemppo.com/en/#faq",

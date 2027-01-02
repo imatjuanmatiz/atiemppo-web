@@ -1,8 +1,8 @@
 # ═══════════════════════════════════════
 # ATIEMPPO — Jekyll Configuration
 # ═══════════════════════════════════════
-title: "IA y datos para decidir mejor | ATIEMPPO"
-description: "Ayudamos a líderes y equipos a aplicar IA y datos a decisiones reales. Experiencia propia en transporte y logística; el método sirve a otras áreas."
+title: "ATIEMPPO | Inteligencia logística y consulta SICETAC en Colombia"
+description: "Consulta SICETAC por WhatsApp o en la web. Explora datos de transporte en Colombia, novedades viales, agentes de IA, capacitaciones y consultoría logística."
 url: "https://atiemppo.com"
 baseurl: ""
 lang: "es-CO"
@@ -32,6 +32,29 @@ plugins:
 # AEO
 llms_txt: /llms.txt
 llms_full: /llms-full.txt
+
+# Specific descriptions for rendered Markdown report companions
+defaults:
+  - scope:
+      path: "reportes/definiciones/report.md"
+    values:
+      description: "Definiciones de indicadores, fuentes, cortes y reglas de lectura para los reportes vivos RNDC y SICETAC de ATIEMPPO en Colombia."
+  - scope:
+      path: "reportes/impacto-diesel-rutas-sicetac-202612/report.md"
+    values:
+      description: "Informe textual del impacto porcentual del diésel en rutas SICE-TAC a ocho horas logísticas, con escenarios hasta +$8.000/galón. Corte SICE-TAC diciembre 2026 y RNDC."
+  - scope:
+      path: "reportes/indice-cargue-descargue-rndc/report.md"
+    values:
+      description: "Informe textual del índice de cargue y descargue RNDC por ciudad, departamento y configuración vehicular en viajes intermunicipales. Corte enero 2025 a octubre 2026."
+  - scope:
+      path: "reportes/presupuesto-transporte-2027/report.md"
+    values:
+      description: "Compara cómo el diésel y las horas logísticas cambian el presupuesto de transporte de 2027 por ruta y vehículo en Colombia. Base SICE-TAC diciembre 2026 y RNDC enero–noviembre 2026."
+  - scope:
+      path: "reportes/scorecard-datos-transporte/report.md"
+    values:
+      description: "Informe textual del Scorecard RNDC y SICE-TAC del transporte de carga en Colombia: toneladas, viajes, valores pagados e índice 3S3 H8. Corte enero 2025 a noviembre 2026."
 
 # Exclude from build
 exclude:

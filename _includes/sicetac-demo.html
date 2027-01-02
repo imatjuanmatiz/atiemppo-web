@@ -1,6 +1,9 @@
 <section class="hero" id="inicio"><style>
 #inicio.hero{margin:auto;padding:32px clamp(16px,3vw,28px) 48px;max-width:1190px;font-family:"Instrument Sans",Arial,sans-serif;color:#0b1526}
 .sc-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.sc-intro-copy{flex:1 1 450px}
+.sc-lead{margin:10px 0 0;font-size:16px;line-height:1.5;color:#42536b;max-width:62ch}
+.sc-lead a{color:#204ee2;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #inicio .sc-intro h1{font-size:clamp(32px,4vw,50px);letter-spacing:-.055em;line-height:1.1;margin:0;color:#0b1526}
 .sc-intro h1 span{color:#204ee2}
 #inicio .sicetac-access{margin:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -49,9 +52,15 @@
 <nav aria-label="{% if english_demo %}Breadcrumb{% else %}Miga de pan{% endif %}"><ol class="crumb"><li>{% if english_demo %}<a href="/en/">Home</a>{% else %}<a href="/">Inicio</a>{% endif %}</li><li aria-current="page">SICETAC</li></ol></nav>
 {% endif %}
 <div class="sc-intro">
+<div class="sc-intro-copy">
 {% if include.guide %}
-<h1>{% if english_demo %}SICETAC <span>freight costs in Colombia</span>{% else %}Consulta SICETAC <span>por ruta y vehículo</span>{% endif %}</h1>
-{% else %}<h1>SICETAC <span>al Instante</span></h1>{% endif %}
+<h1>{% if english_demo %}SICETAC <span>freight costs in Colombia</span>{% else %}Guía SICETAC <span>en Colombia: cómo leer costos por ruta y vehículo</span>{% endif %}</h1>
+<p class="sc-lead">{% if english_demo %}Understand how to read the official SICETAC reference cost, provisional simulations and estimated market rates before comparing routes.{% else %}Aprende a distinguir el costo de referencia SICETAC oficial, la estimación en plaza y las simulaciones provisionales antes de comparar tarifas o analizar tu red.{% endif %}</p>
+{% else %}
+<h1>{% if english_demo %}SICETAC <span>Instant</span>{% else %}SICETAC <span>al Instante</span>{% endif %}</h1>
+<p class="sc-lead">{% if english_demo %}Send origin, destination and vehicle type on WhatsApp or run the query on the web.{% else %}Envía origen, destino y vehículo por WhatsApp o haz la consulta en la web. Revisa ejemplos de preguntas, horas y peajes en el <a href="/sicetac-al-instante/manual/">manual de consulta</a>.{% endif %}</p>
+{% endif %}
+</div>
 <a class="sc-whatsapp" data-track-cta="sicetac_whatsapp_direct" href="{% if english_demo %}{{ site.data.sicetac.whatsapp_url_en }}{% else %}{{ site.data.sicetac.whatsapp_url }}{% endif %}">{% if english_demo %}Ask SICETAC on WhatsApp{% else %}Consultar SICETAC por WhatsApp{% endif %} <span aria-hidden="true">↗</span></a>
 </div>
 <div class="sc-stage">
@@ -87,7 +96,7 @@
 </g><g id="sc-works"><g class="sc-label"><path d="M207.19772999999986 96.95787000000003 L310 60" fill="none" stroke="#ab5a00" stroke-width="2.4"></path><circle class="halo" cx="207.19772999999986" cy="96.95787000000003" fill="#ff9700" opacity=".45"></circle><circle cx="207.19772999999986" cy="96.95787000000003" fill="#dc7200" r="6" stroke="white" stroke-width="1.6"></circle><circle cx="325" cy="60" fill="#995200" r="17"></circle><text class="num" text-anchor="middle" x="325" y="68">1</text><text x="350" y="68">Bosconia – El Copey</text></g><g class="sc-label"><path d="M225.2085699999998 129.47542333333334 L310 170" fill="none" stroke="#ab5a00" stroke-width="2.4"></path><circle class="halo" cx="225.2085699999998" cy="129.47542333333334" fill="#ff9700" opacity=".45"></circle><circle cx="225.2085699999998" cy="129.47542333333334" fill="#dc7200" r="6" stroke="white" stroke-width="1.6"></circle><circle cx="325" cy="170" fill="#995200" r="17"></circle><text class="num" text-anchor="middle" x="325" y="178">2</text><text x="350" y="178">San Roque – La Loma</text></g><g class="sc-label"><path d="M216.16612 109.76657 L310 115" fill="none" stroke="#ab5a00" stroke-width="2.4"></path><circle class="halo" cx="216.16612" cy="109.76657" fill="#ff9700" opacity=".45"></circle><circle cx="216.16612" cy="109.76657" fill="#dc7200" r="6" stroke="white" stroke-width="1.6"></circle><circle cx="325" cy="115" fill="#995200" r="17"></circle><text class="num" text-anchor="middle" x="325" y="123">3</text><text x="350" y="123">La Loma – Bosconia</text></g></g></svg>
 {% if include.lang == 'en' %}Illustrative route · GraphHopper · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{% else %}Trazado ilustrativo · GraphHopper · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{% endif %}
 </div></div>
-{% if include.lang == 'en' %}<div class="sc-note">WhatsApp example from January 1, 2027. Trip costs in Colombian pesos (COP) and road reports refer to that date.</div>{% else %}<div class="sc-note">Recreación de una consulta por WhatsApp del 1 de enero de 2027. Los valores por viaje y las novedades corresponden a ese ejemplo.</div>{% endif %}
+{% if include.lang == 'en' %}<div class="sc-note">WhatsApp example from January 1, 2027. Official SICETAC uses December 2026 inputs (including route tolls for that cut), January 2027 is a provisional simulation, and the estimated market rate averages October–November 2026.</div>{% else %}<div class="sc-note">Recreación de una consulta por WhatsApp del 1 de enero de 2027. El SICETAC oficial corresponde al corte de diciembre de 2026 (peajes vigentes a ese corte), enero de 2027 es una simulación provisional y el valor en plaza estimado promedia octubre–noviembre de 2026. {% unless include.guide %}<a href="/sicetac-al-instante/manual/" style="color:#204ee2;font-weight:600;text-decoration:underline">Ver el manual con más ejemplos de consulta →</a>{% endunless %}</div>{% endif %}
 <script>
 (()=>{
 const stage=document.querySelector('.sc-stage'),get=s=>stage.querySelector(s),line=get('#sc-line'),len=line.getTotalLength(),btn=stage.querySelectorAll('button'),reduce=matchMedia('(prefers-reduced-motion: reduce)');

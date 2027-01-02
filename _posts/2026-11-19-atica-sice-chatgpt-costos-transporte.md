@@ -75,3 +75,5 @@ Para aislar el efecto de las horas de espera, cargue y descargue, compara dos es
 **Si haces parte de El Dato Logístico, te invitamos a probar con una ruta que conozcas bien.** Responde a esta edición y cuéntanos qué preguntaste, qué te sirvió de la respuesta y qué te gustaría consultar después.
 
 [**Probar ATICA-SICE en ChatGPT**](https://chatgpt.com/plugins/plugin_asdk_app_6ad2f4ab50f88191a8c81279e7c1b32c)
+
+También puedes consultar una ruta en [SICETAC al Instante](/sicetac-al-instante/), leer la [guía SICETAC](/sicetac/), revisar la [API SICETAC](/sicetac-api/) o explorar cómo construimos [agentes para equipos de transporte](/agentes/).

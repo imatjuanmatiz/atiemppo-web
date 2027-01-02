@@ -6,7 +6,7 @@
 <div class="container h27-hero-grid">
 <div class="at-intro">
 <h1 id="home-hero-title">Inteligencia logística. <span>Datos, agentes y conocimiento.</span></h1>
-<p class="h27-hero-lead">Ayudamos a las áreas de logística y transporte a entender su mercado, mejorar la operación y encontrar oportunidades de ahorro y crecimiento.</p>
+<p class="h27-hero-lead">Consulta el costo SICETAC de una ruta en Colombia, revisa novedades viales y compara escenarios con datos del transporte para tu operación.</p>
 <a class="ruta-wa" data-track-cta="hero_sicetac_whatsapp" href="{{ site.data.sicetac.whatsapp_url }}"><svg aria-hidden="true" fill="none" height="23" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="23"><path d="M21 11.5a9 9 0 0 1-13.3 8L3 21l1.4-4.7A9 9 0 1 1 21 11.5Z"></path><path d="M8 9h8m-8 4h5"></path></svg>Consultar SICETAC por WhatsApp ↗</a>
 <p class="ej">Indica el origen, el destino y el vehículo. <a href="/sicetac/" data-track-cta="guia_sicetac">Cómo consultar SICETAC y comparar costos</a></p>
 <div class="at-shortcuts"><a data-track-cta="hero_explorar" href="#explorar">Explora nuestros proyectos y servicios ↓</a></div>
@@ -231,7 +231,7 @@
     {%- if h_lang == 'en' -%}
       {%- assign home_posts = site.posts | where: "lang", "en" -%}
     {%- else -%}
-      {%- assign home_posts = site.posts | where_exp: "post", "post.lang != 'en'" -%}
+      {%- assign home_posts = site.posts | where_exp: "post", "post.lang != 'en'" | where_exp: "post", "post.url != '/blog/colfecar-en-tu-region-2026-pereira/'" -%}
     {%- endif -%}
     <div class="h27-blog-grid">
       {%- for post in home_posts limit: 3 -%}

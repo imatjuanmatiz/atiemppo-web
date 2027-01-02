@@ -47,6 +47,6 @@ En ATIEMPPO compartimos herramientas y metodologías para que organizaciones pú
 
 Gracias a CONALTER y a las terminales de pasajeros por abrir este espacio de conversación. La transformación empieza cuando compartimos información y hacemos mejores preguntas juntos.
 
-[Conoce más sobre CONALTER](https://www.conalter.co/) · [Conoce las conferencias de ATIEMPPO](https://atiemppo.com/conferencias/) · [Conversemos](https://atiemppo.com/contacto/?servicio=conferencias)
+[Conoce más sobre CONALTER](https://www.conalter.co/) · [Conoce las conferencias de ATIEMPPO](https://atiemppo.com/workshop/#trayectoria) · [Conversemos](https://atiemppo.com/contacto/?servicio=conferencias)
 
-¿Quieres una charla así en tu evento? [Conoce las conferencias](/conferencias/).
+¿Quieres una charla así en tu evento? [Conoce las conferencias](/workshop/#trayectoria).

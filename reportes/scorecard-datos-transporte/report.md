@@ -2,7 +2,7 @@
 
 Corte: **nov 2026** · rango RNDC: **202501–202611**.
 
-Este documento es la versión textual del dashboard y está preparado para que una persona o un asistente de IA pueda leerlo, resumirlo y formular preguntas sobre sus cifras. Las conclusiones deben distinguir los datos observados de los indicadores derivados.
+Este documento es la versión textual del [dashboard interactivo del Scorecard de datos del transporte](https://atiemppo.com/reportes/scorecard-datos-transporte/) y está preparado para que una persona o un asistente de IA pueda leerlo, resumirlo y formular preguntas sobre sus cifras. Consulta también las [definiciones RNDC y SICETAC](https://atiemppo.com/reportes/definiciones/) y el [catálogo de Reportes Vivos](https://atiemppo.com/reportes/). Las conclusiones deben distinguir los datos observados de los indicadores derivados.
 
 ## ATIEMPPO: datos que cobran vida
 

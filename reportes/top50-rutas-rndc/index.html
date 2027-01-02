@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Top 50 rutas logisticas de Colombia</title><style data-mapa-atiemppo="v1">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Top 50 rutas logísticas de Colombia · RNDC | ATIEMPPO</title><meta name="description" content="Comparativo enero–noviembre 2025 vs 2026 de las 50 rutas RNDC con más viajes en Colombia, filtrable por origen, destino, producto y configuración vehicular."><link rel="canonical" href="https://atiemppo.com/reportes/top50-rutas-rndc/"><style data-mapa-atiemppo="v1">
 /* required styles */
 
 .leaflet-pane,
@@ -786,7 +786,7 @@ main.live-app > section, main.live-app > aside { min-width: 0; min-height: 0; }
       position:relative;
     }
     .page::after {
-      content:"Fuente: Mintransporte, Calculos Atiemppo 2026.";
+      content:"Fuente: Mintransporte, Cálculos ATIEMPPO 2026.";
       position:absolute;
       right:.34in;
       bottom:.12in;
@@ -1266,20 +1266,32 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 </script></head><body>
     <main class="live-app" id="main-content">
       <aside>
-        <div class="brandline">ATIEMPPO | El Dato Logistico</div>
+        <div class="brandline">ATIEMPPO | El Dato Logístico</div>
         <nav class="public-nav" aria-label="Navegación del reporte">
           <a href="https://atiemppo.com/">ATIEMPPO</a>
           <a href="https://atiemppo.com/reportes/">Reportes</a>
         </nav>
-        <h1>Top 50 rutas logisticas de Colombia</h1>
-        <p>Comparativo enero-noviembre 2025 vs 2026. Filtra por origen, destino, crecimiento, producto o configuracion.</p>
-        <input id="q" placeholder="Buscar ruta, municipio, producto o configuracion..." />
+        <h1>Top 50 rutas logísticas de Colombia</h1>
+        <p>Comparativo enero–noviembre 2025 vs 2026 de las 50 rutas RNDC con más viajes. Filtra por origen, destino, crecimiento, producto o configuración vehicular.</p>
+        <input id="q" placeholder="Buscar ruta, municipio, producto o configuración..." />
         <div class="live-metrics">
           <div><b id="nRoutes">50</b><span>rutas</span></div>
-          <div><b id="sumTrips">0</b><span>viajes 2026</span></div>
-          <div><b id="sumTons">0</b><span>toneladas 2026</span></div>
+          <div><b id="sumTrips">Cargando datos…</b><span>viajes 2026</span></div>
+          <div><b id="sumTons">Cargando datos…</b><span>toneladas 2026</span></div>
         </div>
-        <p class="source-note">Fuente: Mintransporte, Calculos Atiemppo 2026.</p>
+        <p class="source-note">Fuente: Mintransporte (RNDC, corte enero–noviembre de 2026 vs. 2025), cálculos ATIEMPPO. Datos observados de las 50 rutas con más viajes registrados.</p>
+        <details style="margin:10px 0 12px;padding:10px 12px;border:1px solid #d9e2ec;border-radius:10px;background:#fff;font-size:12.5px;line-height:1.5;color:#334155">
+          <summary style="cursor:pointer;font-weight:700;color:#153B63">Resumen del corte (ene–nov 2026)</summary>
+          <p style="margin:8px 0 6px">Las 50 rutas principales suman <strong>3.735.793 viajes</strong> y <strong>26.588.768 toneladas</strong> en enero–noviembre de 2026 (corte estadístico RNDC 202611, unidad: viajes y toneladas registradas).</p>
+          <ul style="margin:0 0 8px;padding-left:18px">
+            <li>#1 Bogotá → Bogotá: 584.647 viajes · 1.787.518 ton</li>
+            <li>#2 Funza → Bogotá: 277.709 viajes · 785.886 ton</li>
+            <li>#3 Yumbo → Cali: 176.579 viajes · 683.041 ton</li>
+            <li>#4 Cota → Bogotá: 168.210 viajes · 480.122 ton</li>
+            <li>#5 Cartagena → Cartagena: 208.996 viajes · 2.576.618 ton</li>
+          </ul>
+          <p style="margin:0"><a href="/reportes/" style="color:#153B63;font-weight:700;text-decoration:underline">Catálogo de Reportes Vivos</a> · <a href="/base-completa-sicetac/" style="color:#153B63;font-weight:700;text-decoration:underline">Base completa SICETAC</a> · <a href="/consultoria/" style="color:#153B63;font-weight:700;text-decoration:underline">Consultoría logística</a></p>
+        </details>
         <div id="list" class="live-list"></div>
       </aside>
       <section>

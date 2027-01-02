@@ -392,7 +392,7 @@ def combustible(app):
 BLOQUES = {
     "salida_bogota": ("salida", "Bogotá → destinos"),
     "entrada_bogota": ("entrada", "Orígenes → Bogotá"),
-    "paso_probable_bogota": ("bizagra", "Bizagras"),
+    "paso_probable_bogota": ("bizagra", "Bisagras"),
 }
 METRICAS = ("viajes", "toneladas")
 

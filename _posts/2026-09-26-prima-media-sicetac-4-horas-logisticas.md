@@ -55,4 +55,4 @@ A partir del martes 29 de septiembre, en **El Dato Logístico** empezaremos a re
 
 [Inscríbete gratis en El Dato Logístico →](https://www.eldatologistico.com/subscribe)
 
-[Consulta una ruta en SICETAC al Instante](https://sicealinstante.vercel.app/) · [El Dato Logístico](https://www.eldatologistico.com/) · [Conoce ATIEMPPO](https://atiemppo.com/)
+[Consulta una ruta en SICETAC al Instante (web)](https://sicealinstante.vercel.app/) · [Opciones de consulta](/sicetac-al-instante/) · [Guía SICETAC](/sicetac/) · [Simulación SICETAC por horas](/reportes/sicetac-horas/) · [El Dato Logístico](https://www.eldatologistico.com/) · [Conoce ATIEMPPO](https://atiemppo.com/)

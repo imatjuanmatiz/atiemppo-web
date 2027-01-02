@@ -5,7 +5,18 @@ sitemap: false
 ---
 # ATIEMPPO — English source of truth
 
-> ATIEMPPO S.A.S. is based in Bogotá, Colombia. We offer AI-accelerated consulting in logistics and transport, individual AI training for executives and hands-on AI workshops for teams. We also build AI agents, deliver keynotes and maintain SICETAC al Instante, ATICA-SICE, Vial Core and Living Reports.
+> Logistics intelligence for transport teams in Colombia and Latin America. ATIEMPPO S.A.S. (Bogotá) helps teams check SICETAC freight reference costs, monitor road conditions in Vial Core and analyse Colombian RNDC freight data in Living Reports. ATIEMPPO also maintains ATICA-SICE (ChatGPT/MCP), operates the ATICA client portal, pilots the ÁTICA transport agent network and offers AI-accelerated consulting, team workshops and executive AI training.
+
+Updated: 2027-01-01 · Spanish short index: https://atiemppo.com/llms.txt · Full Spanish context: https://atiemppo.com/llms-full.txt
+
+## Products and availability (distinguish live vs. pilot)
+
+- **SICETAC al Instante (live):** look up a route reference cost, logistics hours and tolls on the web or WhatsApp. https://atiemppo.com/en/sicetac-al-instante/ · Guide: https://atiemppo.com/en/sicetac/
+- **ATICA-SICE (live on ChatGPT & MCP):** query SICETAC route costs and compare logistics-hour scenarios inside ChatGPT or MCP-compatible agents. Spanish walkthrough: https://atiemppo.com/blog/atica-sice-chatgpt-costos-transporte/
+- **ÁTICA · Transport agent network (pilot):** controlled pilot matching shippers and carriers by corridor and cargo type. A match does not confirm transport or book capacity; both parties must agree to an introduction and the carrier confirms capacity separately. https://atiemppo.com/en/agentes/
+- **ATICA · Client portal (live, Spanish UI):** private portal for client SICETAC files, reports and contracted services. https://clientes.atiemppo.com/clientes
+- **Vial Core · Road conditions (live):** reported roadworks, incidents and restrictions across Colombian freight corridors. An absent report does not confirm a clear road. https://atiemppo.com/en/estado-vial/
+- **Living Reports (live, reports in Spanish):** interactive RNDC and SICETAC analyses with verifiable sources. https://atiemppo.com/en/reportes/ · AI report index: https://atiemppo.com/reportes/llms.txt
 
 {% assign ficha = site.data.servicios_portada.en %}
 {% for entry in ficha.services %}
@@ -18,10 +29,11 @@ https://atiemppo.com/en{{ entry.url }}
 {% endif %}{% endfor %}
 
 
+SICETAC guide: https://atiemppo.com/en/sicetac/
+SICETAC al Instante: https://atiemppo.com/en/sicetac-al-instante/
 Workshop + Bruno: https://atiemppo.com/en/workshop/
 AI-Accelerated Consulting: https://atiemppo.com/en/consultoria/
 In-House AI Agents: https://atiemppo.com/en/agentes/
-Updated: 2026-12-11
 
 ## Recent public conversations
 
@@ -34,10 +46,11 @@ Both notes are in Spanish.
 
 ## Homepage journeys
 
-- AI workshop for teams at https://atiemppo.com/en/workshop/
+- SICETAC route lookups and guide: https://atiemppo.com/en/#costos
+- AI workshop and training for teams: https://atiemppo.com/en/workshop/
 - AI-Accelerated Consulting: https://atiemppo.com/en/consultoria/
-- Live tools & Living Reports: https://atiemppo.com/en/#herramientas
-- Keynotes & Talks: https://atiemppo.com/en/conferencias/
+- Living Reports & Vial Core: https://atiemppo.com/en/#reportes-vivos
+- Keynotes & past talks: https://atiemppo.com/en/workshop/#trayectoria
 
 ## Experience and capabilities behind the learning
 
@@ -59,7 +72,8 @@ Every engagement starts with real business priorities. ATIEMPPO shares firsthand
 - Transport quote calculator: a tool being enabled for pre-quoting freight routes with explicit references, assumptions and criteria. https://atiemppo.com/en/#soluciones
 - Living Reports: browsable analyses, maps and indicators. https://atiemppo.com/en/reportes/
 - SICETAC API: an integration layer for systems, applications and agents. https://atiemppo.com/en/sicetac-api/
-- Novedades en Vías: operational road information for logistics teams. https://atiemppo.com/en/novedades-en-vias/
+- Vial Core (road conditions in Colombia): https://atiemppo.com/en/estado-vial/
+- Operational road-updates bulletin (AM/midday/PM cuts): https://atiemppo.com/en/novedades-en-vias/
 - El Dato Logístico: sector signals, analysis and context. https://www.eldatologistico.com
 
 ## Learning enquiries
@@ -86,7 +100,7 @@ The proposal defines the learning activities and their scope. The training does 
 
 - Home: https://atiemppo.com/en/
 {% assign charlas = site.data.charlas %}
-- Talks and workshops: {{ charlas.cifra }} {{ charlas.cifra_texto_en }}. {{ charlas.ventana_en }}: {{ charlas.recientes.size }} sessions ({% for grupo in charlas.grupos %}{% assign sesiones = charlas.recientes | where: "grupo", grupo.id %}{{ sesiones.size }} {{ grupo.nombre_en }}{% unless forloop.last %}, {% endunless %}{% endfor %}). https://atiemppo.com/en/conferencias/#trayectoria
+- Talks and workshops: {{ charlas.cifra }} {{ charlas.cifra_texto_en }}. {{ charlas.ventana_en }}: {{ charlas.recientes.size }} sessions ({% for grupo in charlas.grupos %}{% assign sesiones = charlas.recientes | where: "grupo", grupo.id %}{{ sesiones.size }} {{ grupo.nombre_en }}{% unless forloop.last %}, {% endunless %}{% endfor %}). https://atiemppo.com/en/workshop/#trayectoria
 {% for sesion in charlas.recientes limit:2 %}- [{{ sesion.evento }}{% if sesion.lugar %}, {{ sesion.lugar }}{% endif %}]({{ sesion.url | absolute_url }}) · {{ sesion.fecha }}
 {% endfor %}
 - Consulting: https://atiemppo.com/en/consultoria/

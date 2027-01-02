@@ -36,3 +36,5 @@ El resultado es una respuesta útil en segundos, no un reporte estático.
 ## Próximo paso
 
 Seguir expandiendo cobertura LatAm y conectar recomendaciones de optimización de ruta al flujo operativo diario.
+
+Para consultar referencias vigentes o trabajar con tu propia red en Colombia, explora la [guía SICETAC](/sicetac/), [SICETAC al Instante](/sicetac-al-instante/), el [Índice SICETAC para tu red](/indices-sicetac/) y la [Base completa SICETAC](/base-completa-sicetac/).
