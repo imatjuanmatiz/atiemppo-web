@@ -137,18 +137,19 @@ translations:
 }</script>
 <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/images/bruno-andes-784.webp 784w, /assets/images/bruno-andes.webp 1448w" imagesizes="(max-width: 880px) 100vw, (max-width: 1350px) 50vw, 680px" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+{% include logistica-head.html %}
 </head>
 <body class="at-contrast">
   {% include header.html lang="en" translation="/" %}
 
   <link rel="stylesheet" href="/assets/css/portada-contraste.css">
   <main class="home-2027" id="main-content">
-    {% include portada-servicios.html lang="en" %}
+    {% include logistics-home.html lang="en" %}
   </main>
 
   {% include footer.html portada_servicios=true lang="en" %}
 
-  <script src="/assets/js/contacto-portada.js" defer></script>
+  <script src="/assets/js/hablemos.js" defer></script>
   <script src="/assets/js/home-2027.js?v=20261209" defer></script>
   <script defer src="/assets/js/portada-contraste.js"></script>
 </body>

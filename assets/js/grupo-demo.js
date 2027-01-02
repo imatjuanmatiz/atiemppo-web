@@ -45,12 +45,12 @@
     a.classList.toggle('recibido',t>=[6.02,6.82,9.32][i]);
    });
   }
-  const label=t<3.6?'El equipo plantea una pregunta':t<4.7?'Bruno revisa los datos de la operación':t<9?'Bruno consulta a los tres especialistas':t<12.45?'Los especialistas responden a Bruno':t<15?'Bruno reúne los resultados': 'Bruno devuelve al grupo el costo y la novedad';
+  const label=t<3.6?(document.documentElement.lang==='en'?"The team asks a question":'El equipo plantea una pregunta'):t<4.7?(document.documentElement.lang==='en'?"Bruno checks the trip details":'Bruno revisa los datos de la operación'):t<9?(document.documentElement.lang==='en'?"Bruno asks three specialists":'Bruno consulta a los tres especialistas'):t<12.45?(document.documentElement.lang==='en'?"Specialists reply to Bruno":'Los especialistas responden a Bruno'):t<15?(document.documentElement.lang==='en'?"Bruno combines the findings":'Bruno reúne los resultados'): (document.documentElement.lang==='en'?"Bruno shares costs and road updates":'Bruno devuelve al grupo el costo y la novedad');
   if(q('.g-pie span').textContent!==label)q('.g-pie span').textContent=label;
   q('.g-bar').style.setProperty('--avance',100*t/29+'%');
  }
  function tick(now){t=Math.min(29,t+Math.max(0,Math.min(.15,(now-last)/1000)));last=now;draw();if(t===29){playing=false;sync()}else frame=requestAnimationFrame(tick)}
- function sync(){cancelAnimationFrame(frame);toggle.textContent=playing?'Ⅱ':'▶';toggle.setAttribute('aria-label',playing?'Pausar conversación':'Reproducir conversación');draw();if(visible&&playing){last=performance.now();frame=requestAnimationFrame(tick)}}
+ function sync(){cancelAnimationFrame(frame);toggle.textContent=playing?'Ⅱ':'▶';toggle.setAttribute('aria-label',playing?(document.documentElement.lang==='en'?"Pause conversation":'Pausar conversación'):(document.documentElement.lang==='en'?"Play conversation":'Reproducir conversación'));draw();if(visible&&playing){last=performance.now();frame=requestAnimationFrame(tick)}}
  toggle.onclick=()=>{if(t===29)t=0;playing=!playing;sync()};replay.onclick=()=>{t=0;playing=true;sync()};
  motion.onchange=()=>{t=20;playing=false;sync()};
  new ResizeObserver(layout).observe(svg);

@@ -100,7 +100,13 @@ translations:
     }
   ]
 }</script>
-</head>
+<link href="/assets/css/conferencias-tablero.css?v=20261121-conferencias" rel="stylesheet"/><style>
+ #trayectoria{scroll-margin-top:68px;--atiemppo-serif:"Instrument Sans",Arial,sans-serif;--paper:white;--atiemppo-ink:#0b1526;--navy-deep:#0b1526;--gold:#a8c5ff}
+ #trayectoria .charlas-intro{position:static;background:none;box-shadow:none}
+ #trayectoria .charlas-cifra strong{font-weight:700}
+ #trayectoria .charlas-track span{transform-origin:left}
+ @media(prefers-reduced-motion:no-preference){#trayectoria.visible .charlas-track span{animation:llenar 1s ease-out both}@keyframes llenar{from{transform:scaleX(0)}}}
+ </style></head>
 <body>
   {% include header.html lang="en" translation="/workshop/" %}
 
@@ -113,7 +119,7 @@ translations:
           <p class="h27-hero-lead">{{ site.data.servicios_portada.en.services[0].body }}</p>
           <div class="h27-hero-actions">
             <a class="h27-btn h27-btn--primary" href="#contacto" data-select-service="taller-equipo" data-track-cta="ws_hero_primary">Request a team proposal</a>
-            <a class="h27-btn h27-btn--outline" href="#ruta">See the 3-step path</a>
+            <a class="h27-btn h27-btn--outline" href="#ruta">See the 3-step path</a><a class="h27-btn h27-btn--outline" href="#trayectoria">Explore past sessions ↓</a>
           </div>
           <p class="h27-hero-utility">Looking for a broader training syllabus? <a href="/en/cursos/">Explore our 3 AI courses →</a></p>
           <div class="h27-proof-strip" aria-label="Workshop highlights">
@@ -190,7 +196,10 @@ translations:
       </div>
     </section>
 
-    <section class="h27-section h27-section--alt" id="ruta" aria-labelledby="ws-ruta-title">
+    <section aria-labelledby="charlas-title" class="charlas-board" id="trayectoria">
+<div class="container">{% include charlas-tablero.html lang="en" %}</div>
+</section><script>new IntersectionObserver(([e],o)=>{if(e.isIntersecting){e.target.closest('#trayectoria').classList.add('visible');o.disconnect()}}).observe(document.querySelector('#trayectoria .charlas-bars'))</script>
+<section class="h27-section h27-section--alt" id="ruta" aria-labelledby="ws-ruta-title">
       <div class="container">
         <div class="h27-workshop-top">
           <header class="h27-section-head" style="margin-bottom:0;">

@@ -1,0 +1,59 @@
+---
+layout: none
+lang: en
+permalink: /en/estado-vial/
+---
+<!doctype html><html lang="en"><head>{% include analytics.html %}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vial Core | Road conditions in Colombia | ATIEMPPO</title>
+<meta name="description" content="Explore reported roadworks, incidents and restrictions on Colombian freight corridors, with sources and update times.">
+<link rel="canonical" href="https://atiemppo.com/en/estado-vial/">
+<link rel="stylesheet" href="/assets/css/site-foundation.css"><link rel="stylesheet" href="/estado-vial/styles.css">
+<script defer src="/estado-vial/pulso.js?v=27en"></script><script defer src="/estado-vial/app.js?v=27en"></script>
+<link rel="alternate" hreflang="es" href="https://atiemppo.com/estado-vial/"><link rel="alternate" hreflang="en" href="https://atiemppo.com/en/estado-vial/"></head><body>{% include header.html lang="en" translation="/estado-vial/" %}<main class="ev" id="main-content"><header class="ev-hero">
+<div class="ev-wrap ev-hero-grid"><div class="pulso-info">
+<p class="ev-eyebrow">Vial Core · Colombia</p>
+<h1>Road conditions <span>in Colombia.</span></h1>
+<p class="ev-lede">Reports appear in groups. The strongest pulse highlights the selected location, road segment or corridor. Source descriptions are in Spanish.</p><dl aria-label="Update details" class="ev-cut">
+<div><dt>Update</dt><dd id="ev-cut">Loading…</dd></div>
+<div><dt>Evaluated</dt><dd id="ev-cut-time">—</dd></div>
+<div><dt>Retrieved</dt><dd id="ev-fetched">—</dd></div>
+</dl>
+<div class="ficha-vial">
+<b id="v-tipo">Checking Vial Core…</b>
+<h2 id="v-nombre"></h2><p id="v-tramo"></p><small id="v-fuente"></small>
+</div>
+<div class="v-control"><button aria-label="Previous report">←</button><button aria-label="Pause animation">Ⅱ</button><button aria-label="Next report">→</button><span id="v-total"></span></div>
+<a href="/estado-vial/#ev-map-title">Full road map and list in Spanish →</a>
+</div>
+<figure class="v-col"><canvas aria-label="Roads from Bogotá with the selected report highlighted." height="1120" role="img" width="1040"></canvas>
+<figcaption><span>Reference routes</span><span>Incident</span><span>Roadworks</span><span>Restriction</span></figcaption>
+<small>Bogotá to Cartagena, Santa Marta and Buenaventura · GraphHopper, June 2026 · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></small></figure>
+<style>
+@font-face{font-family:"Instrument Sans";src:url(/assets/fonts/instrument-sans.woff2)}
+.ev .ev-hero{background:white;color:#0b1526;font-family:"Instrument Sans",Arial,sans-serif;padding:34px 0}
+.ev .ev-hero-grid{grid-template-columns:1fr 1fr;align-items:center}
+.ev .ev-eyebrow,.ev .ev-hero a,.ev .ev-hero h1 span{color:#204ee2;font-weight:650;opacity:1}
+.ev .ev-hero h1{font-size:clamp(38px,4.4vw,59px);color:#0b1526;letter-spacing:-.045em;line-height:1.04}
+.ev .ev-lede{color:#42536b;opacity:1}
+.ev .ev-cut{padding:0;margin:16px 0;min-width:0;border:none}
+.ev .ev-cut div{border-top:1px solid #d4e0f2;padding-top:6px}
+.ev .ev-cut div:last-child{display:none}
+.v-col{margin:0;text-align:center;min-width:0}
+.v-col canvas{width:100%;height:auto;max-width:500px;display:block;margin:auto}
+.v-col figcaption,.v-control{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.v-col figcaption{justify-content:center;font-size:14px;font-weight:600}
+.v-col span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#204ee2;margin-right:5px}
+.v-col span:nth-child(2):before{background:#c62828}.v-col span:nth-child(3):before{background:#cb7900}.v-col span:nth-child(4):before{background:#693bb7}
+.v-col small,.ficha-vial small,.v-control span{display:block;font-size:13px;line-height:1.45;color:#42536b;margin-top:6px}
+.ficha-vial{padding:17px 20px;background:#f4f8ff;border-left:4px solid var(--signal,#204ee2);border-radius:0 10px 10px 0;min-height:154px}
+.ficha-vial b{color:var(--signal,#204ee2);font-size:15px}
+.ev .ficha-vial h2{margin:5px 0;font-size:22px;line-height:1.16}
+.ficha-vial p{margin:4px 0;font-size:16px}
+.v-control{margin:15px 0}
+.v-control button{width:44px;height:44px;border-radius:50%;background:white;color:#204ee2;border:1px solid #819edc;font-size:20px;cursor:pointer}
+.v-control button:hover{background:#eff5ff}
+@media(max-width:760px){.ev .ev-hero-grid{display:flex;flex-direction:column;gap:12px}.pulso-info{display:contents}.v-col{order:1;width:100%}.v-col canvas{max-width:310px}.pulso-info>*{width:100%}.ficha-vial,.v-control,.pulso-info>a{order:2}.ev .ev-cut{margin:0}.v-control{margin:0}.ev .ev-lede{font-size:15px}.ev .ev-hero h1{margin:0}.ficha-vial{box-sizing:border-box}}
+</style>
+</div>
+</header><section class="ev-wrap"><p>Reports do not confirm that a route is clear or affected. Check with the road operator before dispatch.</p><a href="/en/novedades-en-vias/">Read the road updates in English →</a></section></main>{% include footer.html lang="en" %}</body></html>

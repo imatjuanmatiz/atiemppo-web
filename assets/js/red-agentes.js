@@ -6,12 +6,12 @@ const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
 let seed=79;
 const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 const stages=[
- [0,'El generador busca transporte para su carga'],
- [3,'Los agentes comparan la ruta y el tipo de carga'],
- [7,'Una transportadora coincide en ambos criterios'],
- [10,'El generador acepta la presentación'],
- [12,'La transportadora también acepta'],
- [14,'Se presentan las dos empresas. Falta confirmar el cupo.']
+ [0,(document.documentElement.lang==='en'?"A shipper requests transport":'El generador busca transporte para su carga')],
+ [3,(document.documentElement.lang==='en'?"Agents compare the route and cargo type":'Los agentes comparan la ruta y el tipo de carga')],
+ [7,(document.documentElement.lang==='en'?"One carrier matches both criteria":'Una transportadora coincide en ambos criterios')],
+ [10,(document.documentElement.lang==='en'?"The shipper accepts the introduction":'El generador acepta la presentación')],
+ [12,(document.documentElement.lang==='en'?"The carrier also agrees":'La transportadora también acepta')],
+ [14,(document.documentElement.lang==='en'?"Introduced. Capacity still needs confirmation.":'Se presentan las dos empresas. Falta confirmar el cupo.')]
 ];
 const A=[161,224],B=[559,224],M=[360,224];
 const chain=[A,[208,207],[247,232],[299,205],M];
@@ -72,7 +72,7 @@ function paint(t){
  const msg=stages.filter(([start])=>t>=start).pop()[1];if(title.textContent!==msg)title.textContent=msg;
  c.globalAlpha=1-ease((t-18)/1.0);
  for(const [a,b] of background){line(a,b,'#dce7fc',.85);dot(a,1.8,'#abc2f0')}
- label('Generadores de carga',152,42,25);label('Transportadoras',576,42,25);
+ label((document.documentElement.lang==='en'?"Shippers":'Generadores de carga'),152,42,25);label((document.documentElement.lang==='en'?"Carriers":'Transportadoras'),576,42,25);
  for(const y of [104,224,344]){
   c.save();if(y!==224)c.globalAlpha*=.36;
   c.drawImage(warehouse,19,y-42,103,82);line([122,y],[161,y],blue,1.8);c.restore();
@@ -99,17 +99,17 @@ function paint(t){
  dot(M,30,'#fff');dot(M,23,t>=3?orange:ink);dot(M,9,'white');
  label('ÁTICA',360,184,24,ink);
  if(selected){
-  label('Otra ruta',474,78,21,'#42536b');label('Otra carga',468,375,21,'#42536b');
-  label('Ruta y carga compatibles',362,292,21,blue)
+  label((document.documentElement.lang==='en'?"Other route":'Otra ruta'),474,78,21,'#42536b');label((document.documentElement.lang==='en'?"Other cargo":'Otra carga'),468,375,21,'#42536b');
+  label((document.documentElement.lang==='en'?"Route and cargo match":'Ruta y carga compatibles'),362,292,21,blue)
  }
- label(t>=10?'Acepta':'Solicitud',150,413,23,t>=10?blue:ink);
- label(t>=12?'Acepta':'Oferta',575,413,23,t>=12?blue:ink);
+ label(t>=10?(document.documentElement.lang==='en'?"Accepts":'Acepta'):(document.documentElement.lang==='en'?"Request":'Solicitud'),150,413,23,t>=10?blue:ink);
+ label(t>=12?(document.documentElement.lang==='en'?"Accepts":'Acepta'):(document.documentElement.lang==='en'?"Offer":'Oferta'),575,413,23,t>=12?blue:ink);
  c.globalAlpha=1;
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let t=reduced.matches?16:0,on=!reduced.matches,visible=false,last,id;
 function tick(now){t=(t+Math.max(0,Math.min(.12,(now-last)/1000)))%19;last=now;paint(t);id=requestAnimationFrame(tick)}
-function sync(){cancelAnimationFrame(id);btn.textContent=on?'Ⅱ':'▶';btn.setAttribute('aria-label',on?'Pausar animación':'Reproducir animación');paint(t);if(on&&visible){last=performance.now();id=requestAnimationFrame(tick)}}
+function sync(){cancelAnimationFrame(id);btn.textContent=on?'Ⅱ':'▶';btn.setAttribute('aria-label',on?(document.documentElement.lang==='en'?"Pause animation":'Pausar animación'):(document.documentElement.lang==='en'?"Play animation":'Reproducir animación'));paint(t);if(on&&visible){last=performance.now();id=requestAnimationFrame(tick)}}
 btn.onclick=()=>{on=!on;sync()};
 reduced.onchange=()=>{on=false;t=16;sync()};
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;document.body.classList.toggle("viendo-red",visible);sync()},{threshold:.12}).observe(fig);

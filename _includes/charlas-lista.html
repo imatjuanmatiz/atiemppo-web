@@ -5,11 +5,11 @@
     {% assign origen = charla.url | slice: 0, 6 %}
     {% assign grupo = charlas.grupos | where: "id", charla.grupo | first %}
     <li class="charlas-grupo-{{ charla.grupo }}">
-      <p class="charlas-when">{{ charla.fecha }}{% if charla.lugar %} · {{ charla.lugar }}{% endif %}</p>
+      <p class="charlas-when">{% if lang == 'en' %}{{ charla.fecha_en | default: charla.fecha }}{% else %}{{ charla.fecha }}{% endif %}{% if charla.lugar %} · {{ charla.lugar }}{% endif %}</p>
       <p class="charlas-tag">{% if lang == 'en' %}{{ grupo.nombre_en }}{% else %}{{ grupo.nombre }}{% endif %}</p>
       <h3>
         <a href="{{ charla.url | relative_url }}"{% unless origen == '/blog/' %} target="_blank" rel="noopener noreferrer"{% endunless %}>
-          {{ charla.evento }}
+          {% if lang == 'en' %}{{ charla.evento_en | default: charla.evento }}{% else %}{{ charla.evento }}{% endif %}
           {% if origen == '/blog/' %}
           <span class="charlas-sr">{% if lang == 'en' %}, read the recap in Spanish{% else %}, leer la reseña en el blog{% endif %}</span>
           <span aria-hidden="true">→</span>
@@ -19,7 +19,7 @@
           {% endif %}
         </a>
       </h3>
-      <p class="charlas-tema">{{ charla.tema }}</p>
+      <p class="charlas-tema">{% if lang == 'en' %}{{ charla.tema_en | default: charla.tema }}{% else %}{{ charla.tema }}{% endif %}</p>
     </li>
   {% endfor %}
 </ol>

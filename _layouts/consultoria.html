@@ -71,7 +71,7 @@
     ]
   }
   </script>
-{% if page.lang == 'es' %}<style>
+<style>
 .escena-at{margin:0;min-width:0;width:100%;color:#0b1526}
 .escena-at canvas{display:block;width:100%;height:auto}
 .escena-at figcaption{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(14px,1.2vw,18px);font-weight:600;line-height:1.28}
@@ -86,7 +86,7 @@
 .ejemplo-at{border-top:1px solid #d4e0f2}
 @media(max-width:880px){.maestra-at,.ejemplo-at{grid-template-columns:1fr;gap:22px}.maestra-at figure{order:2}.escena-at{max-width:560px;margin-inline:auto}}
 </style>
-<script defer="" src="/assets/js/escenas.js"></script>{% endif %}</head>
+<script defer="" src="/assets/js/escenas.js?v=20270101en"></script></head>
 <body>
   {% include header.html lang=page.lang %}
   <main class="home-2027 consult" id="main-content">
@@ -110,7 +110,8 @@
           <a class="h27-link" href="#contacto" data-select-service="consultoria" data-track-cta="consultoria_hero_cta">{{ page.contact }} ↗</a>
         </div>
       </div>
-      {% include consultoria-simulador.html lang=page.lang %}
+      <figure class="escena-at" data-escena="pregunta"><canvas aria-label="Comparing the current network, a new warehouse and a local operator" width="1200" height="720"></canvas><figcaption><button type="button" aria-label="Pause animation">Ⅱ</button><span></span></figcaption></figure></section>
+<section class="container ejemplo-at" id="simulador"><div><p class="consult-label">Try a cost scenario</p><h2 class="titular-at">Will you still save money if unloading takes longer?</h2><p class="texto-at">Move the slider to see how waiting time affects your transport network.</p></div>{% include consultoria-simulador.html lang=page.lang %}
     </section>
 
     {% endif %}<section class="consult-cases" id="lineas" aria-labelledby="lines-title">

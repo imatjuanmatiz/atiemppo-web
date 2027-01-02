@@ -36,31 +36,119 @@ translations:
 {% include header.html lang="en" translation="/agentes/" %}
 
 <main class="home-2027" id="main-content">
-  <section class="h27-hero" aria-labelledby="agentes-hero-title">
-    <div class="container h27-hero-grid">
-      <div>
-        <p class="eyebrow">In-House Agents · Knowledge stays in-house</p>
-        <h1 id="agentes-hero-title">First build your knowledge in-house. Then deploy your own AI agents.</h1>
-        <p class="h27-hero-lead">Lasting advantage starts with your own data and rules. First we structure your sources, criteria and memory in-house; then we build and transfer the agent with your team so it evolves alongside your operation.</p>
-        <div class="h27-hero-actions">
-          <a class="h27-btn h27-btn--primary" href="#contacto" data-select-service="agentes">Discuss your workflow</a>
-          <a class="h27-btn h27-btn--outline" href="/en/workshop/">Start with Workshop + Bruno</a>
-        </div>
-        <div class="h27-proof-strip">
-          <div class="h27-proof-item"><strong>Owned base</strong><span>model-independent asset</span></div>
-          <div class="h27-proof-item"><strong>Cited sources</strong><span>verifiable, traceable data</span></div>
-          <div class="h27-proof-item"><strong>Clear limits</strong><span>human review always</span></div>
-          <div class="h27-proof-item"><strong>Full ownership</strong><span>code &amp; memory stay yours</span></div>
-        </div>
-      </div>
-
-      <figure class="h27-workshop-media" style="margin:0;">
-        <img src="/assets/images/atiemppo/bruno-openclaw.png" alt="Bruno and OpenClaw as an ATIEMPPO working agent" width="1224" height="616" fetchpriority="high"/>
-      </figure>
-    </div>
-  </section>
-
-  <section class="h27-section h27-section--alt" id="approach" aria-labelledby="approach-title">
+  <section aria-labelledby="agentes-hero-title" class="h27-hero">
+<div class="container h27-hero-grid">
+<div>
+<p class="eyebrow">ATIEMPPO · Logistics intelligence</p>
+<h1 id="agentes-hero-title">ÁTICA · Agents for transport teams</h1>
+<p class="h27-hero-lead">What happens when a shipper’s agent talks to a carrier’s agent? In the ÁTICA pilot, they compare routes and cargo types. We introduce the companies if both agree.</p>
+<div class="h27-hero-actions">
+<a class="h27-btn h27-btn--primary" href="#atica">Join the pilot ↓</a>
+<a class="h27-btn h27-btn--outline" href="#atica-sice">Connect an agent via MCP</a>
+</div>
+<p class="h27-hero-utility"><a href="#catalogo">Meet Bruno for company groups ↓</a></p>
+<div class="h27-proof-strip">
+<div class="h27-proof-item"><strong>Request</strong><span>route and cargo type</span></div>
+<div class="h27-proof-item"><strong>Match</strong><span>compatible service</span></div>
+<div class="h27-proof-item"><strong>Consent</strong><span>from both companies</span></div>
+<div class="h27-proof-item"><strong>Introduction</strong><span>capacity pending</span></div>
+</div>
+</div>
+<figure class="red-piloto">
+<div class="red-ruta">Bogotá → Buenaventura <span>· Dry freight</span></div>
+<canvas aria-label="A shipper matches with one of three carriers. Both parties agree to an introduction. Capacity is pending." height="896" role="img" width="1440"></canvas>
+<figcaption><div><strong aria-live="off">The shipper requests transport</strong><p>Pilot example · No vehicle reserved</p></div><button aria-label="Pause animation" type="button">Ⅱ</button></figcaption>
+</figure>
+<style>
+.red-piloto{margin:0;min-width:0;width:100%;align-self:center;color:#0b1526;font-family:"Instrument Sans",Arial,sans-serif}
+.red-piloto canvas{display:block;width:100%;height:auto}
+.red-ruta{text-align:center;font-size:clamp(16px,1.5vw,21px);font-weight:650;letter-spacing:-.025em}
+.red-ruta span{color:#204ee2}
+.red-piloto figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #d4e0f2;padding:16px 0;min-height:108px}
+.red-piloto figcaption strong{font-size:clamp(16px,1.45vw,21px);line-height:1.25;display:block}
+.red-piloto figcaption p{margin:6px 0 0;font-size:14px;color:#42536b}
+.red-piloto button{border:1px solid #809ad5;color:#204ee2;background:white;cursor:pointer;flex:none;width:44px;height:44px;border-radius:50%;font-size:18px}
+.red-piloto button:focus-visible{outline:3px solid #204ee2;outline-offset:3px}
+@media(max-width:880px){.red-piloto{max-width:600px;justify-self:center}.h27-hero-grid:has(.red-piloto) .h27-proof-strip{display:none}}
+@media(max-width:880px){.viendo-red .bruno-menu--floating:not(:focus-within){visibility:hidden}}
+</style>
+<script defer="" src="/assets/js/red-agentes.js?v=20270101en"></script>
+</div>
+</section>
+<section id="atica" class="h27-section h27-section--alt"><div class="container"><h2>Join the ÁTICA transport pilot</h2><p>Tell us if you ship or transport freight and which route you would like to test. ATIEMPPO will review your request and confirm participation.</p><a class="h27-btn h27-btn--primary" href="mailto:juanmatiz@atiemppo.co?subject=Join%20the%20ATICA%20pilot">I want to join the pilot ↗</a>
+<div id="atica-sice" style="padding-top:36px"><h2>ATICA-SICE for ChatGPT and MCP</h2><p>Compare reference costs for different unloading times in ChatGPT. If you already use an MCP-compatible agent, we can help you connect it to ATICA-SICE.</p><a class="h27-link" href="https://chatgpt.com/plugins/plugin_asdk_app_6ad2f4ab50f88191a8c81279e7c1b32c">Open ATICA-SICE in ChatGPT ↗</a> · <a class="h27-link" href="mailto:juanmatiz@atiemppo.co?subject=ATICA-SICE%20MCP%20access">Request MCP access →</a></div></div></section><section aria-labelledby="catalogo-title" class="h27-section" id="catalogo">
+<div class="container">
+<header class="h27-section-head">
+<p class="eyebrow">Bruno for business</p>
+<h2 id="catalogo-title">Bring ATIEMPPO’s logistics expertise to your team</h2>
+<p>Ask Bruno in your WhatsApp group. He checks with specialists in transport costs, road conditions and logistics data, then replies with the assumptions your team should verify.</p>
+</header>
+<figure class="demo-grupo" id="especialista-bruno">
+<figcaption><span>WhatsApp · Illustrative conversation with simulated data</span><div><button aria-label="Pause conversation" type="button">Ⅱ</button><button aria-label="Replay conversation" type="button">↻</button></div></figcaption>
+<div class="g-escena">
+<div class="g-chat">
+<div class="g-head"><span aria-hidden="true">↗</span><div><b>Transport team</b><small>Operations, Dispatch and Bruno</small></div></div>
+<div class="g-hilo">
+<div class="g-msg g-ask"><b>Operations</b>Bruno, what is the SICETAC cost for a round trip from Cartagena to our distribution center? Check road conditions too.</div>
+<div class="g-msg g-data"><b>Bruno</b>I’m checking the vehicle and distribution center, asking ATICA-SICE about both legs and checking Vial Core for road updates.</div>
+<div class="g-msg g-answer"><b>Bruno</b>For a 3S3 loaded both ways, the simulated total is COP 8,600,000. Cartagena to Medellín DC costs COP 4,200,000 and the return costs COP 4,400,000. Roadworks mean alternating traffic in this example. Check before departure.</div>
+<div aria-hidden="true" class="g-typing">Bruno is typing…</div>
+</div>
+</div>
+<div class="g-map">
+<svg aria-hidden="true" class="g-svg"></svg>
+<div class="g-hub"><strong>Bruno</strong></div>
+<div class="g-list">
+<div><b>Logistics data</b><span>Medellín DC · 3S3</span><strong>Loaded both ways</strong></div>
+<div><b>Vial Core</b><span>Roadworks · Example</span><strong>Alternating traffic</strong></div>
+<div><b>ATICA-SICE</b><span>Outbound COP 4,200,000</span><strong>Return COP 4,400,000</strong></div>
+</div>
+</div>
+</div>
+<div class="g-pie"><div class="g-bar"></div><span>The team asks a question</span></div>
+</figure>
+<style>
+.demo-grupo{margin:28px 0 40px;scroll-margin-top:90px;color:#0b1526}
+.demo-grupo figcaption,.demo-grupo figcaption div,.g-head,.g-pie{display:flex;align-items:center;gap:10px}
+.demo-grupo figcaption{justify-content:space-between;font-size:14px;color:#42536b;margin-bottom:12px;font-weight:600}
+.demo-grupo button{background:white;border:1px solid #829dc7;width:44px;height:44px;cursor:pointer;border-radius:50%;color:#204ee2;font-size:19px}
+.demo-grupo button:focus-visible{outline:3px solid #204ee2;outline-offset:3px}
+.g-escena{display:grid;grid-template-columns:45% 55%;background:#f4f8ff;border-radius:14px;padding:24px}
+.g-chat{background:#edf6f3;border:1px solid #c5dfdb;border-radius:12px;overflow:hidden}
+.g-head{background:#087469;color:white;padding:13px 18px;line-height:1.35}
+.g-head>span{border:1px solid #fff8;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-size:21px}
+.g-head small,.g-msg b,.g-list span,.g-list strong{display:block}
+.g-head small{font-size:13px;color:white}
+.g-hilo{display:grid;gap:10px;padding:16px;position:relative}
+.g-msg{background:white;width:fit-content;max-width:94%;padding:10px 14px;font-size:16px;line-height:1.42;border-radius:2px 11px 11px 11px;box-shadow:0 1px 2px #10345314}
+.g-msg b{font-size:14px;color:#163ab4;margin-bottom:3px}
+.g-answer{background:#d4f6eb;justify-self:end;border-radius:11px 2px 11px 11px}
+.g-answer b,.g-typing{color:#075e54}
+.g-typing{display:none;position:absolute;bottom:22px;right:22px;font-weight:600}
+.g-map{position:relative;display:flex;align-items:center;justify-content:space-between;padding-left:12%;min-height:356px}
+.g-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.g-hub{display:grid;place-items:center;position:relative;color:white;background:#087469;border:5px solid white;box-shadow:0 0 0 1px #087469;border-radius:50%;width:84px;height:84px;font-size:17px}
+.g-list{width:53%;display:grid;gap:18px}
+.g-list>div{position:relative;background:white;border:1px solid #d4e0f2;border-radius:10px;padding:15px 16px;font-size:15px;line-height:1.45}
+.g-list b{color:#204ee2;font-size:17px}
+.g-list span{color:#42536b;margin-top:4px}
+.g-list .recibido{border-color:#204ee2}
+.g-pie{margin-top:15px;font-size:15px;font-weight:600}
+.g-bar{flex:1;height:3px;background:linear-gradient(90deg,#204ee2 var(--avance,100%),#d4e0f2 0)}
+@media(max-width:900px){
+.g-escena{grid-template-columns:1fr;padding:12px}.g-map{flex-direction:column;min-height:0;padding:18px 0 0;gap:42px}
+.g-hub{width:58px;height:58px;font-size:14px;border-width:3px}
+.g-list{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:5px}
+.g-list>div{font-size:12px;padding:8px 4px;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.g-list b{font-size:13px}.g-hilo{padding:10px;gap:7px}.g-msg{font-size:14px;line-height:1.32;padding:8px 10px;max-width:98%}
+.g-head{padding:8px 12px}.g-pie{font-size:13px}.g-pie span{max-width:82%}
+}
+.g-data{background:#d4f6eb;justify-self:end;border-radius:11px 2px 11px 11px}
+.g-data b{color:#075e54}
+@media(max-width:900px){.viendo-chat .bruno-menu--floating:not(:focus-within){visibility:hidden}.g-msg{max-width:100%}.g-list>div{padding-inline:2px}}
+</style>
+<script defer="" src="/assets/js/grupo-demo.js?v=20270101en"></script>
+</div></section><section class="h27-section h27-section--alt" id="approach" aria-labelledby="approach-title">
     <div class="container">
       <header class="h27-section-head">
         <p class="eyebrow">ATIEMPPO experience</p>

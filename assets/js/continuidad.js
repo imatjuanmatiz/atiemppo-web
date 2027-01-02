@@ -51,7 +51,7 @@ function label(s,x,y,size,color=ink,align='left'){
  c.textAlign=align;c.fillStyle=color;c.font='600 '+size+'px Instrument,Arial,sans-serif';c.fillText(s,x,y);
 }
 // El punto al final de la carretera se convierte en el primer nodo.
-const hubs=[[842,304,'Pendiente'],[722,129,'Carga'],[610,340,'Velocidad'],[413,222,'Tiempo'],[324,427,'Combustible'],[126,321,'Costo']];
+const hubs=[[842,304,(document.documentElement.lang==='en'?"Gradient":'Pendiente')],[722,129,(document.documentElement.lang==='en'?"Load":'Carga')],[610,340,(document.documentElement.lang==='en'?"Speed":'Velocidad')],[413,222,(document.documentElement.lang==='en'?"Time":'Tiempo')],[324,427,(document.documentElement.lang==='en'?"Fuel":'Combustible')],[126,321,(document.documentElement.lang==='en'?"Cost":'Costo')]];
 const nodes=hubs.slice(), edges=[];
 for(let i=0;i<1150&&nodes.length<100;i++){
  const x=55+rand()*890,y=52+rand()*468;
@@ -207,10 +207,10 @@ function render(t){
  const xx=end+(842-end)*travel,yy=f(end)+(304-f(end))*travel-66*sin(PI*travel);
  c.globalAlpha=1-smooth((t-7.9)/.34);circle(xx,yy,12+8*sin(t*5),'#204ee22b');circle(xx,yy,9,'white');circle(xx,yy,6,blue);
  c.globalAlpha=1-smooth(m*2);
- label('Cruzar la cordillera',54,76,39);label('cambia el costo del viaje.',54,122,39,blue);
+ label((document.documentElement.lang==='en'?"Crossing the Andes":'Cruzar la cordillera'),54,76,39);label((document.documentElement.lang==='en'?"changes the cost of a trip.":'cambia el costo del viaje.'),54,122,39,blue);
  c.globalAlpha=graph;
- label('Conectamos los datos',54,76,39);
- label('para entender el costo.',54,122,39,blue);
+ label((document.documentElement.lang==='en'?"We connect the data":'Conectamos los datos'),54,76,39);
+ label((document.documentElement.lang==='en'?"to explain the cost.":'para entender el costo.'),54,122,39,blue);
  c.globalAlpha=1;
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -311,7 +311,7 @@ function tick(now){
  if(playing&&visible)id=requestAnimationFrame(tick);
 }
 function run(on){
- cancelAnimationFrame(id);playing=on;play.textContent=on?'Ⅱ':'▶';play.setAttribute('aria-label',on?'Pausar':'Reproducir');prev=performance.now();tick(prev)
+ cancelAnimationFrame(id);playing=on;play.textContent=on?'Ⅱ':'▶';play.setAttribute('aria-label',on?(document.documentElement.lang==='en'?"Pause":'Pausar'):(document.documentElement.lang==='en'?"Play":'Reproducir'));prev=performance.now();tick(prev)
 }
 play.onclick=()=>run(!playing);
 

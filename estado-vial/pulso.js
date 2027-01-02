@@ -2,7 +2,7 @@
 (()=>{
 const $=id=>document.getElementById(id),canvas=document.querySelector('.v-col canvas'),ctx=canvas.getContext('2d');
 const colors={novedad:'#c62828',obra:'#995900',restriccion:'#693bb7'};
-const names={novedad:'Novedad',obra:'Obra',restriccion:'Restricción'};
+const en=document.documentElement.lang==="en";const names=en?{novedad:"Incident",obra:"Roadworks",restriccion:"Restriction"}:{novedad:'Novedad',obra:'Obra',restriccion:'Restricción'};
 const project=([x,y])=>[46+(x+79)*30,22+(12.6-y)*30];
 const layer=document.createElement('canvas');layer.width=1040;layer.height=1120;
 const c=layer.getContext('2d');c.scale(2,2);ctx.scale(2,2);
@@ -18,12 +18,12 @@ const buttons=[...document.querySelectorAll('.v-control button')],reduced=matchM
 let elapsed=0,items=[],index=0,time=0,playing=!reduced.matches,visible=false,last,frame,cut;
 function info(){
  const item=items[index];buttons.forEach(b=>b.disabled=!item);
- $('v-total').textContent=item?(index+1)+' de '+items.length+' reportes':'';
+ $('v-total').textContent=item?(index+1)+(en?' of ':' de ')+items.length+(en?' reports':' reportes'):'';
  const p=item?.p;
- $('v-tipo').textContent=item?[names[p.categoria],p.tipo_label].filter(Boolean).join(' · '):'Sin geometrías verificables para este corte';
+ $('v-tipo').textContent=item?[...new Set([names[p.categoria],en?null:p.tipo_label].filter(Boolean))].join(' · '):(en?'No mapped reports available':'Sin geometrías verificables para este corte');
  $('v-nombre').textContent=p?.corredor||'';
- $('v-tramo').textContent=item?p.tramo||'Sin tramo específico':'Consulta el listado. La ausencia de señales no confirma vía libre.';
- $('v-fuente').textContent=item?(p.fuente||'Fuente sin identificar')+' · '+(p.ultimo_reporte?new Date(p.ultimo_reporte).toLocaleString('es-CO',{timeZone:'America/Bogota',dateStyle:'medium',timeStyle:'short'})+' · Bogotá':'Hora sin confirmar'):'';
+ $('v-tramo').textContent=item?p.tramo||(en?'No specific segment':'Sin tramo específico'):(en?'Check with the road operator before travel.':'Consulta el listado. La ausencia de señales no confirma vía libre.');
+ $('v-fuente').textContent=item?(p.fuente||(en?'Unspecified source':'Fuente sin identificar'))+' · '+(p.ultimo_reporte?new Date(p.ultimo_reporte).toLocaleString((en?'en-US':'es-CO'),{timeZone:'America/Bogota',dateStyle:'medium',timeStyle:'short'})+' · Bogotá':(en?'Time unconfirmed':'Hora sin confirmar')):'';
  $('v-tipo').parentNode.style.setProperty('--signal',colors[p?.categoria]||'#204ee2');
 }
 function paint(){
@@ -75,7 +75,7 @@ function step(now){
 }
 function sync(){
  cancelAnimationFrame(frame);paint();
- buttons[1].textContent=playing?'Ⅱ':'▶';buttons[1].setAttribute('aria-label',playing?'Pausar animación':'Reproducir animación');
+ buttons[1].textContent=playing?'Ⅱ':'▶';buttons[1].setAttribute('aria-label',playing?(en?'Pause animation':'Pausar animación'):(en?'Play animation':'Reproducir animación'));
  if(visible&&playing&&items.length){last=performance.now();frame=requestAnimationFrame(step)}
 }
 buttons.forEach((btn,k)=>btn.onclick=()=>{

@@ -1,0 +1,209 @@
+{%- assign h_lang = include.lang | default: 'es' -%}
+{%- assign h = site.data.home_2027[h_lang] -%}
+
+{% assign p = site.data.servicios_portada[h_lang] %}
+<section aria-labelledby="home-hero-title" class="h27-hero">
+<div class="container h27-hero-grid">
+<div class="at-intro">
+<h1 id="home-hero-title">Logistics intelligence. <span>Data, agents and expertise.</span></h1>
+<p class="h27-hero-lead">We help logistics and transport teams understand their markets, improve operations and find ways to cut costs and grow sales.</p>
+<a class="ruta-wa" data-track-cta="hero_sicetac_whatsapp" href="https://wa.me/573134503694?text=Hello%2C%20please%20check%20SICETAC%20for%20this%20route%3A"><svg aria-hidden="true" fill="none" height="23" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="23"><path d="M21 11.5a9 9 0 0 1-13.3 8L3 21l1.4-4.7A9 9 0 1 1 21 11.5Z"></path><path d="M8 9h8m-8 4h5"></path></svg>Ask SICETAC on WhatsApp ↗</a>
+<p class="ej">Enter the origin, destination and vehicle type. <a href="/en/sicetac/" data-track-cta="guia_sicetac">How to compare SICETAC costs</a></p>
+<div class="at-shortcuts"><a data-track-cta="hero_explorar" href="#explorar">Explore our projects and services ↓</a></div>
+</div>
+<figure class="at-red" hidden=""><canvas aria-label="A mountain road becomes a network connecting terrain, time, fuel and cost." height="900" role="img" width="1600"></canvas>
+<div class="red-controls"><button aria-label="Pause" type="button">Ⅱ</button><span>Illustrative network · Trip data</span></div></figure>
+</div>
+<section aria-label="Explore ATIEMPPO" id="explorar">
+<div class="container">
+<canvas aria-hidden="true" class="ramas"></canvas>
+<nav aria-label="Projects and services">
+<a href="#costos">SICETAC</a>
+<a href="#prioridades">Training and workshops</a>
+<a href="#consultoria-acelerada">AI-accelerated consulting</a>
+<a href="#reportes-vivos">Living Reports</a>
+<a href="#vial">Vial Core</a>
+<a href="#agentes">ÁTICA · Agents for transport teams</a>
+</nav>
+</div>
+</section><div class="bruno-stage">{% include bruno-portada.html %}
+    <aside id="bruno-preview" class="h27-demo" data-bruno-demo aria-label="{{ p.demo.title }}">
+      <div class="h27-demo-head">
+        <div class="h27-demo-id">
+          <span class="h27-demo-avatar" aria-hidden="true">B</span>
+          <div>
+            <strong>{{ p.demo.title }}</strong>
+            <span>{{ p.demo.subtitle }}</span>
+          </div>
+        </div>
+        <span class="h27-demo-badge">{{ p.demo.badge }}</span>
+        <button hidden class="bruno-close" type="button" aria-label="{% if h_lang == 'en' %}Close demo{% else %}Cerrar demostración{% endif %}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="h27-demo-prompts">
+        <p class="h27-demo-prompt-label">{{ p.demo.prompt_label }}</p>
+        <div class="h27-demo-tabs" role="tablist" aria-label="{{ p.demo.prompt_label }}">
+          {%- for sc in p.demo.scenarios -%}
+          <button
+            class="h27-demo-tab"
+            type="button"
+            role="tab"
+            id="bruno-tab-{{ sc.id }}"
+            aria-controls="bruno-panel-{{ sc.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-bruno-prompt="{{ sc.id }}"
+          >{{ sc.label }}</button>
+          {%- endfor -%}
+        </div>
+      </div>
+      <div class="h27-demo-chat" aria-live="polite">
+        {%- for sc in p.demo.scenarios -%}
+        <div
+          id="bruno-panel-{{ sc.id }}"
+          role="tabpanel"
+          aria-labelledby="bruno-tab-{{ sc.id }}"
+          data-bruno-panel="{{ sc.id }}"
+          {% unless forloop.first %}hidden{% endunless %}
+        >
+          <div class="h27-msg h27-msg--user">{{ sc.question | escape }}</div>
+          <div class="h27-msg h27-msg--bruno">
+            <span class="h27-msg-tool">Bruno</span>
+            <p class="h27-msg-body">{{ sc.consult | escape }}</p>
+            <div class="bruno-result">
+              <p class="h27-msg-body">{{ sc.answer | escape }}</p>
+              <a href="{{ sc.href | escape }}" class="bruno-source" target="_blank" rel="noopener noreferrer">{{ sc.source | escape }} <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+        {%- endfor -%}
+      </div>
+      <div class="h27-demo-foot">
+        <span>{{ p.demo.note }}</span>
+        <a href="#contacto" data-select-service="consultoria" data-track-cta="demo_consultoria">{{ p.demo.cta }}</a>
+      </div>
+    </aside>
+    </div>
+    <div class="at-proof">
+      <div class="container h27-proof-strip" aria-label="{% if h_lang == 'en' %}Our experience{% else %}Indicadores de trayectoria{% endif %}">
+        {%- for stat in h.hero.proof -%}
+        <div class="h27-proof-item">
+          <strong>{{ stat.value | replace: '[charlas]', site.data.charlas.cifra }}</strong>
+          <span>{{ stat.label }}</span>
+        </div>
+        {%- endfor -%}
+      </div>
+  </div>
+</section>
+
+<section class="container maestra-at" id="conocimiento"><figure class="escena-at" data-escena="base"><canvas aria-label="Documents and research become a network of logistics knowledge" height="720" width="1200" role="img"></canvas><figcaption><button type="button" aria-label="Pause animation">Ⅱ</button><span></span></figcaption></figure>
+<div><p class="eyebrow">Logistics Knowledge Base</p><h2>One shared resource <span>we keep improving.</span></h2>
+<p>We collect transport data, technical documents and research, compare definitions and keep a record of each source.</p>
+<p>That helps our agents, consultants and instructors explain what each figure measures and when two figures can be compared.</p>
+<a href="/reportes/#bruno" lang="en">Ask Bruno about the published data (Spanish) →</a></div></section>
+<section id="herramientas"><div class="container"><header class="caso-intro"><p class="eyebrow">Logistics and transport</p><h2>What does <span>your team</span> need to solve?</h2><p>A new customer could boost sales but leave trucks empty on the way back. Before quoting a rate, how would the new route affect costs, capacity and service?</p></header><div class="decisiones"><article class="paso" id="costos"><div class="nombre"><span>01</span><h3>SICETAC</h3></div><div class="situacion"><h4>What will the trip cost?</h4><p>Check the reference cost for your vehicle and compare what happens if unloading takes two hours longer.</p></div><div class="acciones"><a href="/en/sicetac-al-instante/" data-track-cta="case_costos_0">Check a route →</a><a href="/en/sicetac/" data-track-cta="case_costos_1">Read the SICETAC guide →</a></div></article>
+<article class="paso" id="prioridades"><div class="nombre"><span>02</span><h3>Training and workshops</h3></div><div class="situacion"><h4>Where can AI help us save money or sell more?</h4><p>Learn to spot recurring detention charges, find customers on routes with spare capacity and design agents for everyday tasks.</p></div><div class="acciones"><a href="/en/workshop/" data-track-cta="case_prioridades_0">Explore the workshop →</a><a href="/en/workshop/#trayectoria" data-track-cta="case_prioridades_1">Past talks and classes →</a></div></article>
+<article class="paso" id="consultoria-acelerada"><div class="nombre"><span>03</span><h3>AI-accelerated consulting</h3></div><div class="situacion"><h4>What question is holding up a decision?</h4><p>Bring us the question. Our logistics specialists use AI agents and market data to compare options and check assumptions with you.</p></div><div class="acciones"><a href="/en/consultoria/" data-track-cta="case_consultoria-acelerada_0">See how we work →</a><a href="#contacto" data-track-cta="case_consultoria-acelerada_1">Ask a question →</a></div></article>
+<article class="paso" id="reportes-vivos"><div class="nombre"><span>04</span><h3>Living Reports</h3></div><div class="situacion"><h4>What do transport records tell us?</h4><p>Explore freight volumes, loading times and rates across Colombia. Ask Bruno about the data behind a report.</p></div><div class="acciones"><a href="/en/reportes/" data-track-cta="case_reportes-vivos_0">Explore reports →</a><a href="/reportes/#bruno" data-track-cta="case_reportes-vivos_1">Ask Bruno in Spanish →</a></div></article>
+<article class="paso" id="vial"><div class="nombre"><span>05</span><h3>Vial Core</h3></div><div class="situacion"><h4>What is happening along the route?</h4><p>Check reported incidents, roadworks and restrictions before dispatch. Confirm conditions with the road operator.</p></div><div class="acciones"><a href="/en/estado-vial/" data-track-cta="case_vial_0">Explore Vial Core →</a></div></article>
+<article class="paso" id="agentes"><div class="nombre"><span>06</span><h3>ÁTICA · Agents for transport teams</h3></div><div class="situacion"><h4>How can shippers and carriers connect?</h4><p>In the ÁTICA pilot, agents compare routes and cargo types. Both companies must agree to an introduction. The carrier confirms capacity separately.</p></div><div class="acciones"><a href="/en/agentes/" data-track-cta="case_agentes_0">Explore the pilot →</a><a href="/en/agentes/#atica" data-track-cta="case_agentes_1">Join the pilot →</a></div></article>
+</div></div></section>
+<section class="h27-section h27-section--alt" id="equipo" aria-labelledby="team-title">
+  <span id="conferencias" aria-hidden="true"></span>
+  <div class="container">
+    <header class="h27-section-head">
+      <p class="eyebrow">{{ h.team.eyebrow }}</p>
+      <h2 id="team-title">{{ p.teamTitle }}</h2>
+      <p>{{ p.teamLead }}</p>
+    </header>
+    <div class="h27-team-grid{% if h.team.members.size == 1 %} h27-team-grid--single{% endif %}">
+      {%- for m in h.team.members -%}
+      <article class="h27-member{% if h.team.members.size == 1 %} h27-member--featured{% endif %}">
+        {%- if m.photo -%}
+        <img class="h27-member-photo" src="{{ m.photo }}" alt="{{ m.photo_alt }}" width="160" height="196" loading="lazy" decoding="async"/>
+        {%- else -%}
+        <div class="h27-member-initials" aria-hidden="true">{{ m.initials }}</div>
+        {%- endif -%}
+        <div>
+          <h3>{{ m.name }}</h3>
+          <p class="h27-member-role">{{ m.role }}</p>
+          <p>{{ m.bio }}</p>
+          <div class="h27-member-links">
+            <a class="h27-link" href="{{ m.link_url }}" target="_blank" rel="noopener noreferrer">{{ m.link_label }}</a>
+            {%- if m.secondary_url -%}
+            <a class="h27-link" href="{{ m.secondary_url }}">{{ m.secondary_label }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      </article>
+      {%- endfor -%}
+    </div>
+    <div class="h27-events-bar" aria-label="{{ h.team.events_title }}">
+      {%- for ev in h.team.events -%}
+      <a class="h27-event-card" href="{{ ev.url }}"{% if ev.external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+        <div>
+          <strong>{{ ev.label }}</strong>
+          <span>{{ ev.desc }}</span>
+        </div>
+        <span class="h27-event-arrow" aria-hidden="true">→</span>
+      </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="h27-section" id="preguntas-frecuentes" aria-labelledby="faq-title">
+  <div class="container">
+    <header class="h27-section-head">
+      <p class="eyebrow">{{ p.faq.eyebrow }}</p>
+      <h2 id="faq-title">{{ p.faq.title }}</h2>
+    </header>
+    <div class="h27-faq-list">
+      {%- for item in p.faq.items -%}
+      <details class="h27-faq-item"{% if forloop.index <= 2 %} open{% endif %}>
+        <summary>{{ item.q }}</summary>
+        <p>{{ item.a }}</p>
+      </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="h27-section h27-section--alt" id="contenido-propio" aria-labelledby="blog-title">
+  <div class="container">
+    <div class="h27-blog-head">
+      <div>
+        <p class="eyebrow">{{ h.blog.eyebrow }}</p>
+        <h2 id="blog-title">{{ h.blog.title }}</h2>
+      </div>
+      <a class="h27-link" href="{{ h.prefix }}/blog/">{{ h.blog.all_link }}</a>
+    </div>
+    {%- if h_lang == 'en' -%}
+      {%- assign home_posts = site.posts | where: "lang", "en" -%}
+    {%- else -%}
+      {%- assign home_posts = site.posts | where_exp: "post", "post.lang != 'en'" -%}
+    {%- endif -%}
+    <div class="h27-blog-grid">
+      {%- for post in home_posts limit: 3 -%}
+        {%- if post.image -%}
+          {%- assign card_src = post.image -%}
+        {%- else -%}
+          {%- assign card_src = '/assets/images/atiemppo/cover-blog.png' -%}
+        {%- endif -%}
+        <article class="h27-post-card">
+          <a href="{{ post.url }}">
+            {% include responsive-image.html src=card_src alt="" loading="lazy" sizes="(max-width: 767px) calc(100vw - 32px), 380px" %}
+            <div class="h27-post-body">
+              <p class="h27-post-meta">{{ post.lab | default: "Blog" }} · <time datetime="{{ post.date | date_to_xmlschema }}">{% include post-date.html date=post.date lang=h_lang %}</time></p>
+              <h3>{{ post.title }}</h3>
+              <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 20 }}</p>
+              <span class="h27-post-read">{{ h.blog.read_more }}</span>
+            </div>
+          </a>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% include contacto-portada.html %}

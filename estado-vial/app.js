@@ -217,10 +217,19 @@
         window.dispatchEvent(new CustomEvent('vial-corte',{detail:{data:state.data,shapes:state.geo}}));
         if (state.lastCut && state.data.corte && state.lastCut !== state.data.corte.cut_id) state.bounded = false;
         state.lastCut = state.data.corte && state.data.corte.cut_id;
+        if (document.documentElement.lang === 'en') {
+          var cut = state.data.corte || {};
+          var parts = /^(\d{4}-\d{2}-\d{2})-(am|md|pm)/.exec(cut.cut_id || '');
+          $('ev-cut').textContent = parts ? parts[1] + ' · ' + ({am:'Morning',md:'Midday',pm:'Evening'})[parts[2]] : '—';
+          $('ev-cut-time').textContent = cut.evaluado_en ? new Date(cut.evaluado_en).toLocaleString('en-US',{timeZone:TZ}) + ' Bogotá' : '—';
+          $('ev-fetched').textContent = new Date().toLocaleString('en-US');
+          return;
+        }
         render();
       })
       .catch(function () {
         if (!state.data) {
+          if (!$('ev-summary')) { $('ev-cut').textContent='Unavailable'; $('v-tipo').textContent='Could not load road reports. Please try again later.'; return; }
           $('ev-summary').textContent = 'No fue posible cargar el estado vial en este momento. Intente de nuevo en unos minutos.';
           $('ev-status').textContent = 'Sin conexión con el grafo vial.';
         }
@@ -238,7 +247,7 @@
       });
     });
     var t;
-    $('ev-q').addEventListener('input', function (e) {
+    if ($('ev-q')) $('ev-q').addEventListener('input', function (e) {
       clearTimeout(t);
       t = setTimeout(function () { state.q = e.target.value.trim(); if (state.data) { renderList(); renderMap(); } }, 200);
     });

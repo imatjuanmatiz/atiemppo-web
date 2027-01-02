@@ -1,0 +1,121 @@
+<section class="hero" id="inicio"><style>
+#inicio.hero{margin:auto;padding:32px clamp(16px,3vw,28px) 48px;max-width:1190px;font-family:"Instrument Sans",Arial,sans-serif;color:#0b1526}
+.sc-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+#inicio .sc-intro h1{font-size:clamp(32px,4vw,50px);letter-spacing:-.055em;line-height:1.1;margin:0;color:#0b1526}
+.sc-intro h1 span{color:#204ee2}
+#inicio .sicetac-access{margin:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#inicio .sicetac-access a{font-size:14px}
+#inicio .sc-whatsapp{background:#087469;color:white;border-radius:9px;padding:12px;text-decoration:none;font-weight:650;font-size:15px}
+.sc-stage,.sc-stage *{box-sizing:border-box}.sc-stage{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3%;background:#f2f6fe;border-radius:24px;padding:26px 4%;position:relative;isolation:isolate}
+.sc-chat{background:#0b151c;color:#f3f8fa;border-radius:21px;box-shadow:0 14px 32px #0c23392b;overflow:hidden;font-size:15px;line-height:1.32;min-width:0}
+.sc-head,.sc-foot{display:flex;gap:12px;align-items:center;background:#1c2a33;padding:13px 18px}
+.sc-head i{background:#087469;border-radius:50%;padding:9px 12px;font:700 17px Arial;color:white}
+.sc-head small,.sc-msg small{display:block;color:#bfd0d6;font-size:13px}
+.sc-body{padding:14px;min-height:354px;background:radial-gradient(#ffffff0b 1px,transparent 1px) 0 0/13px 13px}
+.sc-q{margin-left:auto;background:#075846;width:fit-content;border-radius:13px 2px 13px 13px;padding:10px 12px}
+.sc-q small{color:#abdfed;margin-left:10px}
+.sc-msg{background:#202f39;border-radius:2px 12px 12px;margin:10px 6% 0 0;padding:12px}
+.sc-msg b{color:#8ee5c6}
+.sc-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-variant-numeric:tabular-nums;margin:7px 0;font-size:clamp(13px,1.35vw,16px)}
+.sc-prices span{display:flex;flex-direction:column}
+.sc-road{margin:10px 0;padding-left:18px;line-height:1.6}
+.sc-foot{font-size:14px;justify-content:space-between;color:#b7cbd3;min-height:52px}
+.sc-foot button{border:none;background:transparent;color:white;font:inherit;cursor:pointer;padding:5px}
+.sc-map svg{display:block;width:100%;max-height:445px}
+.sc-map{min-width:0;text-align:center;color:#405778;font-size:13px}
+.sc-map text{font:700 16px "Instrument Sans",Arial;fill:#0b1526;stroke:#f2f6fe;stroke-width:5;paint-order:stroke}
+.sc-track{height:3px;background:#41505b}.sc-track div{height:100%;background:#56dcaa}
+.sc-note{margin:14px auto;font-size:14px;color:#42536b;text-align:center}
+#inicio [hidden]{display:none!important}
+@media(max-width:840px){.sc-stage{grid-template-columns:1fr;padding:12px;gap:12px}.sc-map{grid-row:1}.sc-map svg{height:235px}.sc-chat{font-size:14px}.sc-msg{margin-right:0;padding:9px}.sc-body{padding:10px}.sc-prices{font-size:13px}.sc-intro{gap:14px}#inicio .sicetac-access a{font-size:13px}.sc-map text{font-size:20px}.sc-foot{padding:9px}.sc-head{padding:10px}}
+.sc-road li::marker{color:#ffbe59;font-weight:700}
+.sc-road li{list-style:decimal;padding-left:4px}
+.sc-road li.active{color:#ffce80}
+.sc-map .sc-label text{font-size:16px;fill:#784000;stroke-width:5}
+.sc-map .sc-label .num{fill:white;stroke:none;font-size:14px}
+#sc-line{vector-effect:non-scaling-stroke}
+@media(max-width:840px){.sc-map .sc-label text{font-size:16px}.sc-map .sc-label .num{font-size:17px}}
+.sc-map #sc-cities text{font-size:29px;stroke-width:8}
+.sc-map #sc-works text{font-size:24px;stroke-width:8}
+.sc-map #sc-works .num{font-size:23px;stroke:none}
+@media(max-width:840px){.sc-map svg{height:auto;max-height:335px}.sc-map #sc-cities text{font-size:34px}}
+</style>
+{% if include.lang == 'en' %}<div class="sc-intro"><h1>SICETAC <span>al Instante</span></h1><a class="sc-whatsapp" href="https://wa.me/573134503694?text=Hello%2C%20please%20check%20SICETAC%20for%20this%20route%3A">Ask SICETAC on WhatsApp <span aria-hidden="true">↗</span></a></div>{% else %}<div class="sc-intro"><h1>SICETAC <span>al Instante</span></h1><a class="sc-whatsapp" href="https://wa.me/573134503694?text=Hola%2C%20quiero%20consultar%20SICETAC%20al%20Instante.%20Mi%20ruta%20es%3A">Consultar SICETAC por WhatsApp <span aria-hidden="true">↗</span></a></div>{% endif %}
+<div class="sc-stage">
+<div class="sc-chat">
+{% if include.lang == 'en' %}<div class="sc-head"><i>S</i><div><strong>SICETAC Instant · ATIEMPPO</strong><small>WhatsApp · Example from Jan 1, 2027</small></div></div>{% else %}<div class="sc-head"><i>S</i><div><strong>SICETAC Instant · ATIEMPPO</strong><small>WhatsApp · Ejemplo del 1 ene 2027</small></div></div>{% endif %}
+<div class="sc-body">
+{% if include.lang == 'en' %}<div class="sc-q"><span>Bogotá to Barranquilla</span><small>9:36 a. m. ✓✓</small></div>{% else %}<div class="sc-q"><span>Bogotá a Barranquilla</span><small>9:36 a. m. ✓✓</small></div>{% endif %}
+{% if include.lang == 'en' %}<div class="sc-wait sc-msg">Typing…</div>{% else %}<div class="sc-wait sc-msg">Escribiendo…</div>{% endif %}
+<div class="sc-cost">
+{% if include.lang == 'en' %}<div class="sc-msg"><b>Bogotá, D. C. → Barranquilla</b><small>C3S3 · General cargo · Stake bed</small>{% else %}<div class="sc-msg"><b>Bogotá, D. C. → Barranquilla</b><small>C3S3 · General · Estacas</small>{% endif %}
+{% if include.lang == 'en' %}<div style="margin-top:9px">Official SICETAC · December 2026</div>{% else %}<div style="margin-top:9px">SICETAC oficial · Diciembre 2026</div>{% endif %}
+{% if include.lang == 'en' %}<div class="sc-prices"><span><small>2 h</small>$7,481,715</span><span><small>4 h</small>$7,661,495</span><span><small>8 h</small>$8,021,055</span></div>{% else %}<div class="sc-prices"><span><small>2 h</small>$7.481.715</span><span><small>4 h</small>$7.661.495</span><span><small>8 h</small>$8.021.055</span></div>{% endif %}
+{% if include.lang == 'en' %}<div class="sc-sim"><b>Provisional estimate · January 2027</b>{% else %}<div class="sc-sim"><b>Simulación provisional · Enero 2027</b>{% endif %}
+{% if include.lang == 'en' %}<div class="sc-prices"><span>$7,590,391<small>+1.45 %</small></span><span>$7,773,959<small>+1.47 %</small></span><span>$8,141,095<small>+1.50 %</small></span></div>{% else %}<div class="sc-prices"><span>$7.590.391<small>+1,45 %</small></span><span>$7.773.959<small>+1,47 %</small></span><span>$8.141.095<small>+1,50 %</small></span></div>{% endif %}
+{% if include.lang == 'en' %}<small>Includes wage and diesel adjustments. The official figure takes precedence.</small></div></div>{% else %}<small>Incluye ajustes salariales y del ACPM. No sustituye el valor oficial.</small></div></div>{% endif %}
+{% if include.lang == 'en' %}<div class="sc-msg sc-market"><b>Estimated market rate</b> · $7,787,487<small>Average for October and November 2026.</small></div>{% else %}<div class="sc-msg sc-market"><b>Valor en plaza estimado</b> · $7.787.487<small>Promedio de octubre y noviembre de 2026.</small></div>{% endif %}
+</div>
+{% if include.lang == 'en' %}<div class="sc-msg sc-news"><b>Road updates · 3 work zones</b><small>Jan 1, 2027 · 7:04 a. m. COT</small>{% else %}<div class="sc-msg sc-news"><b>Novedades en vía · 3 obras</b><small>1 ene 2027 · 7:04 a. m. COT</small>{% endif %}
+<ul class="sc-road"><li>Bosconia – El Copey<br/><small>K01+400 · K10+640</small></li><li>San Roque (Curumaní) – La Loma<br/><small>K02+900 · K04+885</small></li><li>La Loma – Bosconia<br/><small>PR 41+750</small></li></ul>
+{% if include.lang == 'en' %}These reports do not establish whether the route is clear or affected.</div>{% else %}El cruce no confirma afectación ni vía libre.</div>{% endif %}
+</div>
+<div class="sc-track"><div></div></div>
+{% if include.lang == 'en' %}<div class="sc-foot"><button type="button">Ⅱ Pause</button><button type="button">Roadworks →</button><button aria-label="Replay animation" type="button">↻ Replay</button></div>{% else %}<div class="sc-foot"><button type="button">Ⅱ Pausar</button><button type="button">Ver obras →</button><button aria-label="Repetir animación" type="button">↻ Repetir</button></div>{% endif %}
+</div>
+<div class="sc-map">
+{% if include.lang == 'en' %}<svg aria-label="Illustrative route from Bogotá to Barranquilla in Colombia" role="img" viewbox="-160 -40 820 820">{% else %}<svg aria-label="Trazado ilustrativo de Bogotá a Barranquilla en el mapa de Colombia" role="img" viewbox="-160 -40 820 820">{% endif %}
+<defs><pattern height="9" id="scdots" patternunits="userSpaceOnUse" width="9"><circle cx="2" cy="2" fill="#adc6eb" r="2.65"></circle></pattern></defs>
+<g id="sc-route"><path d="M139.83 564.99 L120.13 554.10 L97.55 538.86 L84.49 546.18 L45.45 539.80 L34.24 520.01 L25.67 520.74 L-20.34 494.48 L-26.58 480.20 L-9.42 476.75 L-11.46 453.70 L-0.67 437.04 L22.15 433.96 L41.52 405.05 L59.13 380.92 L42.17 369.97 L50.85 343.27 L40.47 301.19 L50.33 289.11 L43.07 250.21 L24.45 225.71 L30.34 203.35 L45.17 206.65 L53.84 192.98 L43.16 165.88 L48.75 159.16 L72.51 160.62 L107.03 128.51 L125.97 123.61 L126.42 108.40 L134.90 69.53 L161.28 48.18 L190.27 47.31 L193.93 37.72 L229.92 41.56 L266.12 18.33 L284.04 8.04 L306.31 -14.12 L322.61 -11.30 L334.68 0.80 L325.75 16.29 L296.20 24.00 L284.53 47.00 L266.73 60.19 L253.36 77.28 L247.73 110.11 L234.97 137.01 L258.72 140.09 L264.62 161.24 L274.77 171.36 L278.40 189.88 L272.93 206.90 L274.55 216.51 L285.88 220.34 L296.83 236.39 L355.99 231.96 L382.71 237.82 L415.08 277.41 L433.68 272.49 L466.81 274.95 L493.03 269.70 L509.29 277.61 L501.01 302.38 L490.74 317.83 L487.14 350.82 L496.40 381.38 L509.47 395.05 L511.05 405.35 L487.74 428.25 L504.43 438.39 L516.66 454.47 L530.69 500.35 L522.01 506.01 L513.04 478.88 L500.26 464.29 L485.05 480.15 L395.42 479.12 L395.99 507.90 L422.94 512.66 L421.39 530.28 L412.19 525.52 L386.28 533.09 L386.05 566.52 L406.46 583.30 L413.66 609.64 L412.57 629.59 L391.89 755.72 L368.87 731.26 L355.14 730.17 L384.81 683.36 L349.58 661.82 L321.97 665.77 L305.36 657.81 L280.01 669.97 L245.76 664.21 L218.66 615.98 L197.37 604.13 L182.69 582.42 L152.10 560.63 L139.83 564.99 Z" fill="url(#scdots)"></path>
+<path d="M199.15 343.96 L199.38 343.99 L199.48 343.44 L200.30 342.71 L201.62 334.71 L201.32 334.47 L201.26 333.50 L201.57 332.60 L202.13 332.18 L202.58 331.18 L202.21 330.82 L202.80 329.40 L202.83 328.22 L203.33 328.25 L203.98 326.33 L206.05 324.13 L206.17 324.21 L206.81 323.58 L207.26 322.70 L207.59 320.77 L208.58 319.76 L208.42 319.19 L208.56 318.68 L209.55 317.57 L209.71 316.43 L210.11 315.81 L211.07 315.13 L211.49 314.22 L212.06 313.71 L211.85 313.38 L212.73 311.51 L213.21 311.10 L213.53 309.84 L214.22 308.47 L214.09 308.20 L213.39 307.93 L213.74 307.36 L213.42 307.12 L213.57 306.73 L213.32 306.17 L212.24 306.56 L211.90 307.18 L211.56 307.12 L211.32 306.14 L210.50 304.55 L210.47 304.13 L210.88 303.59 L211.12 302.58 L210.45 300.12 L210.91 299.42 L211.53 299.24 L211.51 299.04 L211.78 299.11 L212.54 297.91 L213.78 296.81 L214.27 295.26 L215.20 293.74 L215.29 292.56 L215.58 292.20 L215.81 292.12 L215.92 292.31 L216.34 291.38 L216.87 290.99 L216.72 290.48 L217.30 289.23 L217.33 288.69 L217.80 288.70 L218.18 287.63 L217.99 287.34 L218.15 287.06 L218.06 286.34 L217.82 286.30 L217.99 285.75 L217.73 285.29 L217.12 284.97 L216.80 284.01 L217.03 283.41 L216.67 283.06 L216.58 283.20 L216.47 282.79 L216.81 282.37 L216.32 281.96 L216.70 280.49 L216.39 280.23 L216.45 279.52 L216.27 279.31 L216.54 278.94 L216.28 278.79 L216.37 278.34 L216.14 278.12 L216.47 277.71 L216.32 277.41 L217.02 276.84 L217.14 276.08 L216.89 276.03 L217.00 275.67 L216.74 275.59 L216.55 274.28 L216.28 274.16 L215.97 273.42 L215.39 273.36 L214.54 272.60 L214.64 272.28 L214.23 271.60 L213.18 271.46 L212.52 271.69 L212.39 271.36 L211.30 272.01 L210.76 271.65 L210.76 272.04 L210.40 271.73 L209.62 271.66 L209.71 271.37 L209.29 271.03 L209.28 270.14 L208.75 270.05 L208.54 270.21 L207.85 269.56 L207.44 269.63 L206.07 269.14 L205.69 268.56 L205.87 267.93 L205.27 267.44 L205.29 267.00 L203.82 264.09 L203.80 263.39 L202.39 262.37 L202.30 261.71 L202.18 261.49 L201.97 261.54 L201.45 259.96 L199.22 257.94 L207.38 250.26 L208.11 249.84 L208.62 248.87 L211.61 245.84 L213.73 242.35 L214.15 242.11 L214.29 241.39 L214.93 240.38 L216.50 238.47 L216.87 237.00 L220.68 230.56 L223.18 229.94 L223.52 228.70 L223.16 227.47 L223.49 225.91 L222.86 224.51 L223.13 223.83 L223.04 221.79 L224.01 217.17 L224.02 216.08 L223.87 215.02 L223.44 214.40 L223.43 212.24 L222.54 210.72 L222.69 209.97 L223.90 208.74 L224.71 205.80 L225.27 204.62 L226.07 204.40 L226.83 203.74 L227.48 202.75 L230.53 201.74 L230.65 200.21 L225.62 190.32 L225.11 190.08 L225.13 189.37 L221.44 182.47 L220.82 180.88 L220.84 180.58 L221.35 180.04 L221.21 177.87 L221.69 174.12 L220.73 172.11 L219.53 167.34 L219.65 160.61 L217.83 156.84 L217.49 154.18 L217.97 151.20 L220.35 145.81 L220.08 145.08 L220.04 143.73 L218.89 140.01 L219.18 139.47 L219.14 137.74 L220.88 136.99 L222.24 135.16 L224.11 134.73 L225.06 134.09 L225.26 133.36 L225.17 131.78 L225.50 130.66 L221.54 116.79 L219.93 115.15 L216.64 110.28 L212.53 105.79 L208.67 99.95 L207.71 98.32 L205.42 91.96 L204.42 91.83 L204.15 91.35 L204.64 90.18 L203.96 88.49 L199.21 81.35 L197.91 79.89 L196.90 77.82 L195.50 75.75 L195.61 74.00 L195.18 70.80 L195.61 67.17 L197.69 63.87 L198.30 63.88 L198.53 63.50 L198.15 61.40 L197.39 59.66 L196.52 58.66 L195.98 57.49 L195.91 56.30 L194.92 53.70 L193.03 51.85 L192.75 52.28 L191.91 52.34 L191.01 51.71 L188.86 52.80 L185.84 53.39 L182.56 53.32 L179.26 52.78 L178.15 52.40 L176.97 52.34 L175.51 51.95 L174.86 51.44 L174.02 51.35 L172.45 51.78 L171.58 51.70 L170.65 52.44 L169.57 52.85 L168.56 54.23 L167.95 54.29 L167.70 54.24 L167.60 53.20 L167.21 53.15 L167.26 52.66 L166.14 52.37 L165.43 51.97 L165.54 51.79 L165.13 51.53" fill="none" id="sc-line" stroke="#204ee2" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path>
+</g><g id="sc-cities"><circle cx="199" cy="344" fill="#204ee2" r="6" stroke="white" stroke-width="2"></circle>
+<circle fill="#204ee2" id="sc-ring" opacity=".19"></circle><circle fill="#204ee2" id="sc-tip" r="6" stroke="white" stroke-width="2"></circle>
+<text x="218" y="354">Bogotá</text><text text-anchor="end" x="145" y="48">Barranquilla</text>
+</g><g id="sc-works"><g class="sc-label"><path d="M207.19772999999986 96.95787000000003 L310 60" fill="none" stroke="#ab5a00" stroke-width="2.4"></path><circle class="halo" cx="207.19772999999986" cy="96.95787000000003" fill="#ff9700" opacity=".45"></circle><circle cx="207.19772999999986" cy="96.95787000000003" fill="#dc7200" r="6" stroke="white" stroke-width="1.6"></circle><circle cx="325" cy="60" fill="#995200" r="17"></circle><text class="num" text-anchor="middle" x="325" y="68">1</text><text x="350" y="68">Bosconia – El Copey</text></g><g class="sc-label"><path d="M225.2085699999998 129.47542333333334 L310 170" fill="none" stroke="#ab5a00" stroke-width="2.4"></path><circle class="halo" cx="225.2085699999998" cy="129.47542333333334" fill="#ff9700" opacity=".45"></circle><circle cx="225.2085699999998" cy="129.47542333333334" fill="#dc7200" r="6" stroke="white" stroke-width="1.6"></circle><circle cx="325" cy="170" fill="#995200" r="17"></circle><text class="num" text-anchor="middle" x="325" y="178">2</text><text x="350" y="178">San Roque – La Loma</text></g><g class="sc-label"><path d="M216.16612 109.76657 L310 115" fill="none" stroke="#ab5a00" stroke-width="2.4"></path><circle class="halo" cx="216.16612" cy="109.76657" fill="#ff9700" opacity=".45"></circle><circle cx="216.16612" cy="109.76657" fill="#dc7200" r="6" stroke="white" stroke-width="1.6"></circle><circle cx="325" cy="115" fill="#995200" r="17"></circle><text class="num" text-anchor="middle" x="325" y="123">3</text><text x="350" y="123">La Loma – Bosconia</text></g></g></svg>
+{% if include.lang == 'en' %}Illustrative route · GraphHopper · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{% else %}Trazado ilustrativo · GraphHopper · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{% endif %}
+</div></div>
+{% if include.lang == 'en' %}<div class="sc-note">WhatsApp example from January 1, 2027. Trip costs in Colombian pesos (COP) and road reports refer to that date.</div>{% else %}<div class="sc-note">Recreación de una consulta por WhatsApp del 1 de enero de 2027. Los valores por viaje y las novedades corresponden a ese ejemplo.</div>{% endif %}
+<script>
+(()=>{
+const stage=document.querySelector('.sc-stage'),get=s=>stage.querySelector(s),line=get('#sc-line'),len=line.getTotalLength(),btn=stage.querySelectorAll('button'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let t=reduce.matches?13:0,play=!reduce.matches,visible=false,last,raf;
+{% if include.lang == 'en' %}const msg='Bogotá to Barranquilla';{% else %}const msg='Bogotá a Barranquilla';{% endif %}
+const marks=stage.querySelectorAll('.sc-label'),rows=stage.querySelectorAll('.sc-road li');
+function works(){
+ get('#sc-works').style.opacity=t>=16?1:0;
+ const count=t<16?0:Math.min(3,1+Math.floor((t-16)/2));
+ marks.forEach((m,i)=>{
+  m.style.opacity=i<count?1:0;rows[i].style.visibility=i<count?'visible':'hidden';
+  rows[i].classList.toggle('active',i===count-1);
+  m.querySelector('.halo').setAttribute('r',8+(i===count-1?13:4)*(.5+.5*Math.cos((t-16-i*2)*4)));
+ })
+}
+let prev=-1;function draw(){
+ const progress=Math.min(1,Math.max(0,(t-1.4)/5.6)),pt=line.getPointAtLength(progress*len);
+ line.style.strokeDasharray=progress*len+' '+(len+1);
+ for(const el of [get('#sc-tip'),get('#sc-ring')]){el.setAttribute('cx',pt.x);el.setAttribute('cy',pt.y)}
+ get('#sc-ring').setAttribute('r',12+5*Math.sin(t*4));
+ get('.sc-track div').style.width=t/24*100+'%';
+ const tick=Math.floor(t*20);if(prev===tick)return;prev=tick;works();
+ get('.sc-q span').textContent=msg.slice(0,Math.min(msg.length,1+Math.floor(t*14)));
+ get('.sc-q small').hidden=t<1.5;
+ get('.sc-wait').hidden=t<1.5||t>=5;
+ get('.sc-cost').hidden=t<5||t>=16;
+ get('.sc-sim').hidden=t<7.5;get('.sc-market').hidden=t<10;
+ get('.sc-news').hidden=t<16;
+{% if include.lang == 'en' %} btn[1].textContent=t>=16?'← Costs':'Roadworks →';{% else %} btn[1].textContent=t>=16?'← Ver costos':'Ver obras →';{% endif %}
+{% if include.lang == 'en' %} btn[0].textContent=play?'Ⅱ Pause':'▷ Play'{% else %} btn[0].textContent=play?'Ⅱ Pausar':'▷ Reproducir'{% endif %}
+}
+// Advance the query quickly, then allow time to read prices and each road update.
+function frame(now){t=(t+Math.min(.12,(now-last)/1000)*(t<5?2.5:t<10?1.75:1.4))%24;last=now;draw();raf=requestAnimationFrame(frame)}
+function sync(){cancelAnimationFrame(raf);prev=-1;draw();if(play&&visible){last=performance.now();raf=requestAnimationFrame(frame)}}
+btn[0].onclick=()=>{play=!play;sync()};btn[1].onclick=()=>{if(stage.getBoundingClientRect().top<72)window.scrollBy(0,stage.getBoundingClientRect().top-76);play=t<16&&!reduce.matches;t=t>=16?13:play?15:22;sync()};btn[2].onclick=()=>{t=0;play=true;sync()};
+reduce.onchange=()=>{play=false;t=13;sync()};
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(stage);sync()
+})();
+</script>
+{% if include.lang == 'en' %}<nav aria-label="SICETAC and road updates" class="sicetac-access">{% else %}<nav aria-label="Accesos a SICETAC y novedades en vías" class="sicetac-access">{% endif %}
+{% if include.lang == 'en' %}<a class="sicetac-access-primary" href="https://sicealinstante.vercel.app/" hreflang="es">Check a route online <span aria-hidden="true">↗</span></a>{% else %}<a class="sicetac-access-primary" href="https://sicealinstante.vercel.app/" hreflang="es">SICETAC al Instante en web <span aria-hidden="true">↗</span></a>{% endif %}
+{% if include.lang == 'en' %}<a href="/en/estado-vial/">Road updates <span aria-hidden="true">→</span></a>{% else %}<a href="/estado-vial/">Estado vial en web <span aria-hidden="true">→</span></a>{% endif %}
+{% if include.lang == 'en' %}<a href="https://clientes.atiemppo.com/clientes" hreflang="es">Open the ATIEMPPO portal <span aria-hidden="true">↗</span></a>{% else %}<a href="https://clientes.atiemppo.com/clientes" hreflang="es">Ir al portal ATIEMPPO <span aria-hidden="true">↗</span></a>{% endif %}
+</nav></section>

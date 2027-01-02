@@ -60,7 +60,7 @@ for(const fig of document.querySelectorAll('.escena-at')){
   }
  }
  const stages=base?[sample(book),sample(sources),sample(brain)]:[sample(()=>{m.textAlign='center';m.font='bold 500px Arial';m.fillText('?',400,410)}),sample(sources),sample(options)];
- const captions=base?['Reunimos documentos y estudios','Contrastamos las fuentes y los datos','Conectamos y actualizamos el conocimiento']:['Partimos de tu pregunta','Cruzamos fuentes, datos y experiencia','Ejemplo · Comparamos tres alternativas'];
+ const captions=base?[(document.documentElement.lang==='en'?"We gather research and documents":'Reunimos documentos y estudios'),(document.documentElement.lang==='en'?"We compare data across sources":'Contrastamos las fuentes y los datos'),(document.documentElement.lang==='en'?"We connect findings and keep them current":'Conectamos y actualizamos el conocimiento')]:[(document.documentElement.lang==='en'?"We start with your question":'Partimos de tu pregunta'),(document.documentElement.lang==='en'?"We combine data, research and experience":'Cruzamos fuentes, datos y experiencia'),(document.documentElement.lang==='en'?"Example · Comparing three options":'Ejemplo · Comparamos tres alternativas')];
  const dust=Array.from({length:4100},()=>({at:stages.map(a=>a[floor(rnd()*a.length)]),dx:rnd()*230-115,dy:rnd()*240-120,lag:rnd()*.36,phase:rnd()*tau,glyph:floor(rnd()*12)}));
  const atlas=document.createElement('canvas');atlas.width=192;atlas.height=48;
  const g=atlas.getContext('2d');g.font='bold 10px monospace';
@@ -93,7 +93,7 @@ for(const fig of document.querySelectorAll('.escena-at')){
    dot(ctx,x,y,28+6*sin(t*4),'#ed81322b');dot(ctx,x,y,base?10:21,warm);
   }else if(k===1){
    ctx.fillStyle=ink;ctx.font='600 24px "Instrument Sans",Arial';ctx.textAlign='center';
-   ['Fuentes','Datos','Relaciones'].forEach((v,i)=>ctx.fillText(v,[149,400,650][i],393));
+   [(document.documentElement.lang==='en'?"Sources":'Fuentes'),(document.documentElement.lang==='en'?"Data":'Datos'),(document.documentElement.lang==='en'?"Connections":'Relaciones')].forEach((v,i)=>ctx.fillText(v,[149,400,650][i],393));
    beam([232,243],[303,243],f%1,true);beam([499,243],[562,243],f%1,true);
   }else if(base){
    cloud.forEach((a,i)=>{
@@ -111,14 +111,14 @@ for(const fig of document.querySelectorAll('.escena-at')){
     dot(ctx,x,y,19,'white');dot(ctx,x,y,hit&&f>1.98?14:9,hit&&f>1.98?warm:blue);
    });
    ctx.font='600 24px "Instrument Sans",Arial';ctx.textAlign='center';ctx.fillStyle=ink;
-   ['Red actual','Nueva bodega','Operador local'].forEach((v,i)=>ctx.fillText(v,598,[68,195,344][i]));
+   [(document.documentElement.lang==='en'?"Current network":'Red actual'),(document.documentElement.lang==='en'?"New warehouse":'Nueva bodega'),(document.documentElement.lang==='en'?"Local operator":'Operador local')].forEach((v,i)=>ctx.fillText(v,598,[68,195,344][i]));
   }
   ctx.globalAlpha=1;
  }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let time=reduced.matches?12.45:0,running=!reduced.matches,visible=false,last,frame;
  function tick(now){time=(time+Math.max(0,Math.min(.1,(now-last)/1000)))%15;last=now;paint(time);frame=requestAnimationFrame(tick)}
- function sync(){cancelAnimationFrame(frame);paint(time);btn.textContent=running?'Ⅱ':'▶';btn.setAttribute('aria-label',running?'Pausar animación':'Reproducir animación');if(visible&&running){last=performance.now();frame=requestAnimationFrame(tick)}}
+ function sync(){cancelAnimationFrame(frame);paint(time);btn.textContent=running?'Ⅱ':'▶';btn.setAttribute('aria-label',running?(document.documentElement.lang==='en'?"Pause animation":'Pausar animación'):(document.documentElement.lang==='en'?"Play animation":'Reproducir animación'));if(visible&&running){last=performance.now();frame=requestAnimationFrame(tick)}}
  btn.onclick=()=>{running=!running;sync()};
  reduced.onchange=()=>{running=false;time=12.45;sync()};
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()},{threshold:.15}).observe(fig);sync();
