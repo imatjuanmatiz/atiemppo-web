@@ -71,6 +71,12 @@
 <header class="h27-section-head"><p class="eyebrow">04 · {{ c.freight }}</p><h2>{{ c.port }}</h2></header>
 <div class="copy"><p>{{ c.arrival }}</p><p>{{ c.estimate }}</p><a class="h27-btn h27-btn--primary" data-track-cta="radar_portuario" href="{{ wa }}?text={{ c.port_msg | url_encode }}">{{ c.port_cta }} ↗</a></div></div></section>
 </div>
+<section class="h27-section h27-section--alt" id="bruno-reportes"><div class="container ag-pair">
+<header class="h27-section-head"><p class="eyebrow">05 · {{ c.data }}</p><h2>{{ c.reports }}</h2></header>
+<div class="copy"><p>{{ c.question }}</p><p>{{ c.speed }}</p>
+<h3>{{ c.how_data }}</h3><p>{{ c.metadata }}</p>
+<div class="h27-hero-actions"><a class="h27-btn h27-btn--primary" hreflang="es" href="/reportes/#bruno" data-track-cta="bruno_reportes">{{ c.try }} →</a>
+<a class="h27-link" href="{{ wa }}?text={{ c.reports_msg | url_encode }}" data-track-cta="bruno_reportes_empresa">{{ c.apply }} ↗</a></div></div></div></section>
 </main>
 {% include footer.html %}
 </body></html>
