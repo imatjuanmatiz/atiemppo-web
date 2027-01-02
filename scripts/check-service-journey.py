@@ -24,8 +24,11 @@ for prefix in ('', '/en'):
         for script in detail.select('script[type="application/ld+json"]'):
             json.loads(script.string)
     agents = page(prefix+'/agentes/')
-    for anchor in ['vial-core','catalogo','especialistas','seo-transporte','radar-portuario']:
+    for anchor in ['vial-core','catalogo','especialistas','seo-transporte','radar-portuario','bruno-reportes']:
         assert agents.find(id=anchor), anchor
+    assert agents.select_one('#bruno-reportes a[href="/reportes/#bruno"]')
+    assert agents.select_one('#bruno-reportes a[href^="https://wa.me/573188022396?"]')
+    assert page('/reportes/').select_one('#bruno [data-preguntar-bruno]')
     assert agents.select_one(f'#vial-core a[href="{prefix}/estado-vial/"]')
     assert agents.select_one('#vial-core a[href^="https://chat.whatsapp.com/"]')
     assert agents.select_one('#vial-core a[href^="https://wa.me/573134503694"]')
