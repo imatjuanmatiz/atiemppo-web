@@ -32,6 +32,7 @@
       <button class="global-menu-toggle" type="button" popovertarget="global-menu" popovertargetaction="toggle" aria-controls="global-menu" aria-expanded="false" aria-label="{{ nav_copy.open }}" data-open-label="{{ nav_copy.open }}" data-close-label="{{ nav_copy.close }}"><span aria-hidden="true">☰</span> {{ nav_copy.menu }}</button>
     </div>
     <nav class="global-menu" id="global-menu" popover="auto" aria-label="{{ nav_copy.label }}">
+      <a href="{{ nav_copy.home }}"{% if nav_path == '/' %} aria-current="page"{% endif %}>{{ nav_copy.home_label | capitalize }}</a>
       {%- for item in site.data.navigation.items -%}
         {% unless item[nav_lang] %}{% continue %}{% endunless %}
         {%- assign item_path = item.path -%}
