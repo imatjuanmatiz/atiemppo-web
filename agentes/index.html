@@ -126,19 +126,26 @@ translations:
 <figcaption><div><strong aria-live="off">El generador comparte su necesidad</strong><p>Ejemplo del piloto · Sin reserva de vehículo</p></div><button aria-label="Pausar animación" type="button">Ⅱ</button></figcaption>
 </figure>
 <style>
+/* atica-movil */
+@media(max-width:880px){
+.home-2027 .h27-hero-grid:has(.red-piloto){display:flex;flex-direction:column;align-items:stretch;gap:16px}
+.h27-hero-grid:has(.red-piloto)>div:first-child{display:contents}
+.h27-hero-grid:has(.red-piloto) :is(.h27-hero-lead,.h27-hero-actions,.h27-hero-utility){order:3}
+.h27-hero-grid .red-piloto{order:2}
+}
 .red-piloto{margin:0;min-width:0;width:100%;align-self:center;color:#0b1526;font-family:"Instrument Sans",Arial,sans-serif}
 .red-piloto canvas{display:block;width:100%;height:auto}
 .red-ruta{text-align:center;font-size:clamp(16px,1.5vw,21px);font-weight:650;letter-spacing:-.025em}
 .red-ruta span{color:#204ee2}
 .red-piloto figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #d4e0f2;padding:16px 0;min-height:108px}
-.red-piloto figcaption strong{font-size:clamp(16px,1.45vw,21px);line-height:1.25;display:block}
+.red-piloto figcaption strong{min-height:2.5em;font-size:clamp(16px,1.45vw,21px);line-height:1.25;display:block}
 .red-piloto figcaption p{margin:6px 0 0;font-size:14px;color:#42536b}
 .red-piloto button{border:1px solid #809ad5;color:#204ee2;background:white;cursor:pointer;flex:none;width:44px;height:44px;border-radius:50%;font-size:18px}
 .red-piloto button:focus-visible{outline:3px solid #204ee2;outline-offset:3px}
 @media(max-width:880px){.red-piloto{max-width:600px;justify-self:center}.h27-hero-grid:has(.red-piloto) .h27-proof-strip{display:none}}
 @media(max-width:880px){.viendo-red .bruno-menu--floating:not(:focus-within){visibility:hidden}}
 </style>
-<script defer="" src="/assets/js/red-agentes.js?v=20270101en"></script>
+<script defer="" src="/assets/js/red-agentes.js?v=infinito02"></script>
 </div>
 </section>
 <section aria-labelledby="atica-titulo" class="atica-casos" id="atica">

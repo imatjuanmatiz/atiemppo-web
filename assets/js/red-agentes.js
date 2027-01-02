@@ -1,117 +1,120 @@
 (()=>{
-const fig=document.querySelector('.red-piloto'),c=fig.querySelector('canvas').getContext('2d'),btn=fig.querySelector('button'),title=fig.querySelector('strong');
-c.scale(2,2);
-const blue='#204ee2',ink='#0b1526',orange='#df622b',tau=Math.PI*2;
-const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
-let seed=79;
-const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+const fig=document.querySelector('.red-piloto'),canvas=fig.querySelector('canvas'),c=canvas.getContext('2d'),btn=fig.querySelector('button'),caption=fig.querySelector('strong'),en=document.documentElement.lang==='en',pref=matchMedia('(prefers-reduced-motion: reduce)');
+const {sin,cos,PI,hypot,exp,floor}=Math,T=PI*2,blue='#204ee2',green='#087469',orange='#ec691e',ink='#0b2147';
+const mix=(a,b,u)=>a+(b-a)*u,clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x)),blend=(a,b,q)=>[mix(a[0],b[0],q),mix(a[1],b[1],q)];
 const stages=[
- [0,(document.documentElement.lang==='en'?"A shipper requests transport":'El generador busca transporte para su carga')],
- [3,(document.documentElement.lang==='en'?"Agents compare the route and cargo type":'Los agentes comparan la ruta y el tipo de carga')],
- [7,(document.documentElement.lang==='en'?"One carrier matches both criteria":'Una transportadora coincide en ambos criterios')],
- [10,(document.documentElement.lang==='en'?"The shipper accepts the introduction":'El generador acepta la presentación')],
- [12,(document.documentElement.lang==='en'?"The carrier also agrees":'La transportadora también acepta')],
- [14,(document.documentElement.lang==='en'?"Introduced. Capacity still needs confirmation.":'Se presentan las dos empresas. Falta confirmar el cupo.')]
+ [0,'Un generador necesita mover carga seca','A shipper needs to move dry freight'],
+ [2.6,'Su agente comparte la solicitud con ÁTICA','The shipper sends a request to ÁTICA'],
+ [5,'Tres agentes comparan origen y destino','Three agents compare the pickup and delivery points'],
+ [7.6,'Dos cubren la ruta. ¿Quién lleva carga seca?','Two serve this route. Who handles dry freight?'],
+ [10,'Una transportadora coincide en ruta y carga','One carrier matches both route and freight'],
+ [12.8,'El generador acepta la presentación','The shipper agrees to an introduction'],
+ [14.6,'La transportadora también acepta','The carrier also agrees'],
+ [16.5,'ÁTICA conecta a las empresas. Falta confirmar el cupo.','ÁTICA introduces the companies. Capacity is pending.'],
+ [21.5,'La red sigue abierta a nuevas solicitudes','The network stays open for new requests']
 ];
-const A=[161,224],B=[559,224],M=[360,224];
-const chain=[A,[208,207],[247,232],[299,205],M];
-const branches=[
- [M,[394,161],[452,158],[500,104],[559,104]],
- [M,[417,245],[463,216],[508,235],B],
- [M,[403,286],[445,316],[492,300],[559,344]]
-];
-const background=[];
-for(const side of [0,1]){
- const pts=[];
- for(let i=0;i<86;i++){
-  const x=rand()*184+136,y=rand()*296+75;
-  pts.push([side?720-x:x,y]);
+let seed=742;
+const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+function dot(p,r,color,a=1){c.globalAlpha=a;c.beginPath();c.arc(...p,r,0,T);c.fillStyle=color;c.fill()}
+function edge(p,q,w,color,a=1){c.globalAlpha=a;c.beginPath();c.moveTo(...p);c.lineTo(...q);c.lineWidth=w;c.strokeStyle=color;c.stroke()}
+function light(p,r,color,a=1){dot(p,r*3.1,color,a*.09);dot(p,r*1.8,color,a*.19);dot(p,r+1.7,'white',a);dot(p,r,color,a);dot(p,r*.36,'white',a)}
+function text(s,x,y,size,color=ink,alpha=1){c.globalAlpha=alpha;c.font='600 '+size+'px "Instrument Sans",Arial';c.textAlign='center';c.fillStyle=color;c.fillText(s,x,y)}
+const nodes=[],links=[],adj=[];
+function node(x,y,side){adj.push([]);return nodes.push({x,y,side,seed:rand()*T})-1}
+function link(i,j){if(adj[i].includes(j))return;adj[i].push(j);adj[j].push(i);links.push([i,j])}
+const source=node(140,225,-1),hub=node(360,225,0),targets=[node(531,145,1),node(590,220,1),node(520,302,1)];
+for(const s of [-1,1]){
+ for(let i=0;i<137;i++){
+  const r=Math.sqrt((i+.3)/137),a=i*2.39996+rand()*.18;
+  node(360+s*(177+130*r*cos(a)),225+127*r*sin(a),s)
  }
- for(let i=0;i<pts.length;i++)for(let j=0;j<i;j++)
-  if(Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1])<44)background.push([pts[i],pts[j]]);
+ for(let i=1;i<=3;i++)node(360+s*19*i,225+sin(i*4)*9,s)
 }
-function dot([x,y],r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
-function line(a,b,col,w=1){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
-function label(text,x,y,size,col=ink){
- c.font='600 '+size+'px "Instrument Sans",Arial';c.textAlign='center';c.lineWidth=7;c.strokeStyle='white';c.strokeText(text,x,y);c.fillStyle=col;c.fillText(text,x,y)
+for(let i=0;i<nodes.length;i++){
+ const n=nodes[i];
+ nodes.map((m,j)=>[j,hypot(n.x-m.x,n.y-m.y)]).filter(([j])=>j!==i).sort((a,b)=>a[1]-b[1]).slice(0,i<5?6:4).forEach(([j])=>link(i,j))
 }
-function symbol(truck){
- const el=document.createElement('canvas');el.width=240;el.height=190;const p=el.getContext('2d');p.scale(2,2);
- p.fill(new Path2D(truck?'M4 20H73V64H4Z M77 32H99L115 51V70H77Z M5 66H112V71H5Z':'M3 32L60 5L117 32V39H3Z M10 42H110V87H10Z'));
- if(truck){
-  p.clearRect(82,38,15,14);
-  for(const x of [23,51,95]){p.beginPath();p.arc(x,74,10,0,tau);p.fill();p.clearRect(x-3,71,6,6)}
- }else{p.clearRect(40,52,40,36);for(let i=0;i<4;i++)p.fillRect(44,55+8*i,32,4)}
- const pixels=p.getImageData(0,0,240,190).data;p.clearRect(0,0,120,95);
- p.font='bold 5px monospace';
- for(let y=1;y<95;y+=4)for(let x=1;x<120;x+=3){
-  if(pixels[4*(2*y*240+2*x)+3]){p.fillStyle=rand()<.5?blue:ink;p.fillText('01+x#='[Math.floor(rand()*6)],x,y+2)}
- }
- return el
-}
-const truck=symbol(true),warehouse=symbol(false);
-function pulse(path,u,color,width){
- for(let i=1;i<path.length;i++){
-  const v=Math.min(1,Math.max(0,u*(path.length-1)-i+1));if(!v)break;
-  const a=path[i-1],b=path[i],p=[a[0]+v*(b[0]-a[0]),a[1]+v*(b[1]-a[1])];
-  line(a,p,color,width);dot(a,3.6,color);
-  if(v<1){dot(p,12,'#204ee229');dot(p,5,color);dot(p,2,'white')}
+// Distances and paths use only edges of the displayed graph.
+const depth=nodes.map(()=>Infinity),parent=[],queue=[source];depth[source]=0;
+for(const a of queue)for(const b of adj[a])if(depth[b]===Infinity){depth[b]=depth[a]+1;parent[b]=a;queue.push(b)}
+const paths=targets.map(j=>{const a=[];while(j!==undefined){a.unshift(j);j=parent[j]}return a});
+function beam(path,amount,col,opacity,reverse=false){
+ const route=reverse?path.slice().reverse():path;
+ const u=amount*(route.length-1);
+ for(let k=0;k<route.length-1;k++){
+  const f=clamp(u-k);if(!f)break;
+  const a=pts[route[k]],b=blend(a,pts[route[k+1]],f);
+  edge(a,b,6,col,.11*opacity);edge(a,b,2.6,col,.91*opacity);
+  if(k===floor(u))light(b,4.8,col,opacity)
  }
 }
-function agent(pos,active,accepted,t){
- const color=active?blue:'#8395b3';
- if(active)dot(pos,24+4*Math.sin(5*t),'#204ee218');
- dot(pos,18,color);dot(pos,15,'white');dot(pos,10,color);
- if(accepted){
-  const [x,y]=pos;line([x-5,y],[x-1,y+4],'white',2.4);line([x-1,y+4],[x+6,y-4],'white',2.4)
- }else dot(pos,3,'white')
-}
-function paint(t){
- c.clearRect(0,0,720,448);c.lineCap='round';c.lineJoin='round';
- const selected=t>=7,joined=t>=14;
- const msg=stages.filter(([start])=>t>=start).pop()[1];if(title.textContent!==msg)title.textContent=msg;
- c.globalAlpha=1-ease((t-18)/1.0);
- for(const [a,b] of background){line(a,b,'#dce7fc',.85);dot(a,1.8,'#abc2f0')}
- label((document.documentElement.lang==='en'?"Shippers":'Generadores de carga'),152,42,25);label((document.documentElement.lang==='en'?"Carriers":'Transportadoras'),576,42,25);
- for(const y of [104,224,344]){
-  c.save();if(y!==224)c.globalAlpha*=.36;
-  c.drawImage(warehouse,19,y-42,103,82);line([122,y],[161,y],blue,1.8);c.restore();
-  if(y!==224)agent([161,y],false,false,t);
-  c.save();if(selected&&y!==224)c.globalAlpha*=.28;
-  c.drawImage(truck,600,y-42,106,84);line([559,y],[600,y],blue,1.8);c.restore();
- }
- for(const path of [chain,...branches])pulse(path,1,'#b6caf6',1.5);
- pulse(chain,ease((t-.45)/2.55),blue,3);
- branches.forEach((path,i)=>{
-  c.save();if(selected&&i!==1)c.globalAlpha*=.18;
-  pulse(path,ease((t-3-i*.25)/1.8),blue,2.8);
-  if(t>5&&!selected)pulse([...path].reverse(),ease((t-5-i*.12)/1.7),ink,2);
-  c.restore();
-  agent(path[4],t>=4.8+i*.25&&(!selected||i===1),i===1&&t>=12,t);
+const pts=[];
+function draw(t){
+ c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,720,448);c.lineCap='round';
+ const morph=ease((t-15.2)/3.1)*(1-ease((t-21.5)/2.5)),clock=T*t/24,activity=ease((t-2)/1.7)*(1-ease((t-20)/4));
+ const match=ease((t-9.5)/1.2)*(1-ease((t-20)/2)),selected=targets[1];
+ const isActive=[1,1-ease((t-7.1)/.6),1,1-ease((t-9.4)/.7)];
+ const wave=[];
+ nodes.forEach(({x,y,side,seed},i)=>{
+  const f=i<5?0:1;
+  pts[i]=[x+side*morph*(16-(Math.abs(x-360)-177)*.19)+f*6*sin(seed+clock*3),225+(y-225)*(1-.27*morph)+f*6*cos(seed+clock*2)];
+  wave[i]=Math.max(activity*exp(-(((t-2.4-depth[i]*.147)/.52)**2)),(.38+.42*activity)*Math.max(0,cos(depth[i]*.44-clock*8+seed*.24))**6)
  });
- if(t>10)pulse(chain,ease((t-10)/1.85),orange,2.7);
- if(t>12)pulse([...branches[1]].reverse(),ease((t-12)/1.85),orange,2.7);
- if(joined){
-  const path=chain.concat(branches[1].slice(1));
-  pulse(path,1,blue,3.5);pulse(path,(t-14)%2/2,orange,2);
+ for(const [i,j] of links){
+  const v=(wave[i]+wave[j])*.5;
+  edge(pts[i],pts[j],.85+v*1.4,v>.52?green:blue,.15+.66*v);
+  if(v>.42){const f=(clock*8/T+nodes[i].seed)%1;dot(blend(pts[i],pts[j],f),2.2,green,v)}
  }
- agent(A,true,t>=10,t);
- dot(M,30,'#fff');dot(M,23,t>=3?orange:ink);dot(M,9,'white');
- label('ÁTICA',360,184,24,ink);
- if(selected){
-  label((document.documentElement.lang==='en'?"Other route":'Otra ruta'),474,78,21,'#42536b');label((document.documentElement.lang==='en'?"Other cargo":'Otra carga'),468,375,21,'#42536b');
-  label((document.documentElement.lang==='en'?"Route and cargo match":'Ruta y carga compatibles'),362,292,21,blue)
+ nodes.forEach(({seed},i)=>{const v=wave[i];dot(pts[i],1.45+v*2.5+seed*.15,v>.58?green:blue,.41+.59*v);if(seed<.39)light(pts[i],3+v*1.4,green,.9)});
+ // Both orbital contours deform continuously into the two lobes of a lemniscate.
+ function curve(u,l){
+  const a=u*T,s=u<.5?1:-1,k=a%(PI),spread=l*(3.9+1.35*sin(6*a+clock*5));
+  const x=mix(179-145*cos(2*k),324*sin(k),morph),y=mix(-146*sin(2*k),-141*sin(2*k),morph);
+  return [360+s*(x-spread*cos(2*k)),225+s*(y-spread*sin(2*k))]
  }
- label(t>=10?(document.documentElement.lang==='en'?"Accepts":'Acepta'):(document.documentElement.lang==='en'?"Request":'Solicitud'),150,413,23,t>=10?blue:ink);
- label(t>=12?(document.documentElement.lang==='en'?"Accepts":'Acepta'):(document.documentElement.lang==='en'?"Offer":'Oferta'),575,413,23,t>=12?blue:ink);
- c.globalAlpha=1;
+ for(let l=-3;l<=3;l++){
+  let prev;
+  for(let j=0;j<480;j++){
+   const u=j/480,p=curve(u,l);
+   if(j%240)edge(prev,p,l===0?1.75:.8,blue,l===0?.78:.26);
+   if(!(j%3))dot(p,l===0?1.8:1.12,blue,.65);
+   prev=p
+  }
+ }
+ for(let i=0;i<6;i++){
+  const u=(t/8+i/6)%1,color=i%3===1?blue:green;
+  for(let j=1;j<=22;j++){
+   const v=(u-j/660+1)%1;
+   if(floor(v*2)!==floor(u*2))break;
+   if(floor(v*2)===floor((v+1/660)*2))edge(curve(v,0),curve(v+1/660,0),4-j*.11,color,(1-j/23)*(morph+(1-morph)*ease(Math.min(u%.5,.5-u%.5)/.025)))
+  }
+  light(curve(u,0),4.2,color,morph+(1-morph)*ease(Math.min(u%.5,.5-u%.5)/.025))
+ }
+ if(t>2.4&&t<16.8)paths.forEach((route,i)=>beam(route,clamp((t-2.4)/(3.1+i*.44)),blue,(1-match)*isActive[i+1]*.66));
+ if(match){
+  beam(paths[1],clamp((t-9.5)/1.6),orange,match*.96);
+  if(t>12.7)beam(paths[1],clamp((t-12.7)/1.8),green,match);
+  if(t>14.5)beam(paths[1],clamp((t-14.5)/1.8),green,match,true)
+ }
+ for(const [i,id] of [source,...targets].entries()){
+  const a=1-(1-isActive[i])*.86*(1-ease((t-20)/2)),hot=(id===source||id===selected)&&match>.45;
+  const color=hot?orange:green,p=pts[id];
+  light(p,8+sin(clock*12+i)*1.3,color,a);
+  if(hot&&t>=(i===0?12.8:14.6)){dot(p,11,green);edge([p[0]-5,p[1]],[p[0]-1,p[1]+4],2.5,'white');edge([p[0]-1,p[1]+4],[p[0]+6,p[1]-4],2.5,'white')}
+ }
+ dot(pts[hub],31,blue,.11);dot(pts[hub],24,'white');light(pts[hub],12,match>.45?orange:blue);
+ text(en?'Shippers':'Generadores de carga',177,36,23);text(en?'Carriers':'Transportadoras',543,36,23);
+ text('ÁTICA',360,63,21,blue);
+ const status=t<2.6?['Solicitud','Request']:t<7.6?['Origen y destino','Origin and destination']:t<10?['Tipo de carga','Cargo type']:t<12.8?['Ruta y carga compatibles','Route and cargo match']:t<16.5?['Aceptación de ambas partes','Mutual consent']:['Red de agentes','Agent network'];
+ text(status[en?1:0],360,423,24,match>.45?'#af470c':blue);
+ const stage=stages.filter(a=>t>=a[0]).pop(),str=stage[en?2:1];if(caption.textContent!==str)caption.textContent=str;
+ c.globalAlpha=1
 }
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let t=reduced.matches?16:0,on=!reduced.matches,visible=false,last,id;
-function tick(now){t=(t+Math.max(0,Math.min(.12,(now-last)/1000)))%19;last=now;paint(t);id=requestAnimationFrame(tick)}
-function sync(){cancelAnimationFrame(id);btn.textContent=on?'Ⅱ':'▶';btn.setAttribute('aria-label',on?(document.documentElement.lang==='en'?"Pause animation":'Pausar animación'):(document.documentElement.lang==='en'?"Play animation":'Reproducir animación'));paint(t);if(on&&visible){last=performance.now();id=requestAnimationFrame(tick)}}
-btn.onclick=()=>{on=!on;sync()};
-reduced.onchange=()=>{on=false;t=16;sync()};
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;document.body.classList.toggle("viendo-red",visible);sync()},{threshold:.12}).observe(fig);
-document.fonts.ready.then(sync);sync();
+let time=pref.matches?18.7:0,playing=!pref.matches,visible=false,last,id;
+function tick(now){time=(time+Math.min(.1,(now-last)/1000))%24;last=now;draw(time);id=requestAnimationFrame(tick)}
+function sync(){cancelAnimationFrame(id);btn.textContent=playing?'Ⅱ':'▶';btn.setAttribute('aria-label',playing?(en?'Pause':'Pausar'):(en?'Play':'Reproducir'));draw(time);if(playing&&visible&&!document.hidden){last=performance.now();id=requestAnimationFrame(tick)}}
+btn.onclick=()=>{playing=!playing;sync()};
+pref.onchange=()=>{playing=!pref.matches;time=18.7;sync()};
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;document.body.classList.toggle('viendo-red',visible);sync()},{threshold:.1}).observe(fig);
+document.addEventListener('visibilitychange',sync);document.fonts.ready.then(sync);sync()
 })();
