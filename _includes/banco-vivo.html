@@ -1,0 +1,45 @@
+<style>
+.memoria{margin:0;min-width:0;width:100%;color:#0b1526;font-family:"Instrument Sans",Arial,sans-serif}
+.memoria canvas{display:block;width:100%;height:clamp(280px,24vw,390px)}
+.memoria button{font:600 15px "Instrument Sans",Arial,sans-serif;cursor:pointer;border:0;background:transparent;color:#435675;min-height:44px}
+.memoria button:focus-visible{outline:2px solid #204ee2}
+.memoria .mplay{border:1px solid #bdd0f6;border-radius:50%;color:#204ee2;flex:none;width:44px;font-size:17px}
+.memoria figcaption{display:flex;align-items:center;gap:14px;min-height:72px;font-size:17px;line-height:1.35;font-weight:600}
+.memoria.compact canvas{height:auto;aspect-ratio:1.8}
+.memoria.compact figcaption{justify-content:center}
+.memoria.compact{max-width:690px;justify-self:center}
+{% unless include.compact %}
+@font-face{font-family:"Instrument Sans";src:url(/assets/fonts/instrument-sans.woff2);font-weight:400 700}
+.page-main .knowledge-page{background:white;padding:clamp(24px,3vw,48px) 0}
+.knowledge-page .knowledge-heading{grid-template-columns:1fr 1fr;gap:6%;align-items:center;margin-bottom:28px}
+.knowledge-heading .kicker{font:650 14px "Instrument Sans",Arial;color:#204ee2;letter-spacing:.05em}
+.knowledge-heading h1{font:680 clamp(34px,3.65vw,58px)/1.04 "Instrument Sans",Arial;letter-spacing:-.05em;color:#0b1526}
+.knowledge-heading h1 em{color:#204ee2;display:block}
+.knowledge-heading .knowledge-heading-copy p{font:400 clamp(17px,1.43vw,21px)/1.45 "Instrument Sans",Arial;color:#42536b}
+body.m-reading .bruno-menu--floating:not(:focus-within):not(:has([aria-expanded=true])){visibility:hidden}
+.memoria.wide{border-block:1px solid #dbe5fa;margin:0 0 46px;background:linear-gradient(white 36%,#f6f9ff 85%,white);padding:18px 0}
+.memoria.wide .m-question{font:600 clamp(18px,1.75vw,26px)/1.2 "Instrument Sans",Arial;letter-spacing:-.03em;text-align:center;color:#0b1526}
+.memoria .m-stage{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.memoria .m-stage button{border-top:2px solid #d3e0f8}
+.memoria .m-stage button[aria-current=true]{color:#204ee2;border-color:#204ee2}
+.memoria button:hover{background:#eaf2ff;color:#204ee2}
+.memoria .m-story{display:block;min-height:2.7em;font:500 clamp(16px,1.43vw,21px)/1.35 "Instrument Sans",Arial;color:#2b4563;text-align:center;max-width:75ch;margin:auto}
+@media(max-width:850px){.knowledge-page .knowledge-heading{grid-template-columns:1fr;gap:18px}.memoria.wide canvas{height:clamp(218px,46vw,300px)}.memoria.wide figcaption{gap:6px}.memoria .m-stage button{font-size:13px;padding:1px}.memoria .m-story{min-height:4.1em}}
+@media(max-width:580px){.memoria .m-stage{grid-template-columns:repeat(3,1fr)}.memoria.wide{margin-bottom:20px}.memoria .m-stage button{min-height:40px}.memoria.wide canvas{height:220px}}
+{% endunless %}
+</style>
+{% unless include.compact %}
+<div class="knowledge-heading">
+ <div><p class="kicker">Banco de Conocimiento</p><h1>¿Dónde queda <em>lo que sabe tu equipo?</em></h1></div>
+ <div class="knowledge-heading-copy"><p>Organizamos los documentos, datos y decisiones de tu empresa para que las personas y los agentes puedan consultarlos y volver a la fuente.</p></div>
+</div>
+{% endunless %}
+<figure class="memoria {% if include.compact %}compact{% else %}wide{% endif %}">
+{% unless include.compact %}<div class="m-question">¿Podemos comparar nuestra espera en bodega con el promedio nacional?</div>{% endunless %}
+<canvas role="img" aria-label="{% if include.lang == 'en' %}Documents and data feed a growing network. Agents follow its links back to the sources.{% else %}Documentos y datos alimentan una red que crece. Los agentes recorren sus conexiones para volver a las fuentes.{% endif %}"></canvas>
+{% unless include.compact %}<span class="m-story" aria-live="off"></span>{% endunless %}
+<figcaption>
+{% if include.compact %}<span class="m-story" aria-live="off"></span>{% else %}<div class="m-stage">{% assign stages = 'Reunir,Estructurar,Relacionar,Contrastar,Aprender' | split:',' %}{% for step in stages %}<button type="button">{{ step }}</button>{% endfor %}</div>{% endif %}
+<button class="mplay" type="button" aria-label="{% if include.lang == 'en' %}Pause{% else %}Pausar{% endif %}">Ⅱ</button></figcaption>
+</figure>
+<script defer src="/assets/js/banco-vivo.js?v=1"></script>

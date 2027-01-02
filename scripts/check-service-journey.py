@@ -28,6 +28,9 @@ for prefix in ('', '/en'):
         assert agents.find(id=anchor), anchor
     assert agents.select_one('#bruno-reportes a[href="/reportes/#bruno"]')
     assert agents.select_one('#bruno-reportes a[href^="https://wa.me/573188022396?"]')
+    assert agents.select_one('.ag5 nav a[href="#banco-conocimiento"]')
+    assert agents.select_one('#banco-conocimiento a[href="/banco-de-conocimiento/"]')
+    assert page('/banco-de-conocimiento/').select_one('.memoria.wide')
     assert page('/reportes/').select_one('#bruno [data-preguntar-bruno]')
     assert agents.select_one(f'#vial-core a[href="{prefix}/estado-vial/"]')
     assert agents.select_one('#vial-core a[href^="https://chat.whatsapp.com/"]')

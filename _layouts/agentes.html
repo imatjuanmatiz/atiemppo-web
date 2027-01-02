@@ -69,6 +69,18 @@
 <h3>{{ c.how_data }}</h3><p>{{ c.metadata }}</p>
 <div class="h27-hero-actions"><a class="h27-btn h27-btn--primary" hreflang="es" href="/reportes/#bruno" data-track-cta="bruno_reportes">{{ c.try }} →</a>
 <a class="h27-link" href="{{ wa }}?text={{ c.reports_msg | url_encode }}" data-track-cta="bruno_reportes_empresa">{{ c.apply }} ↗</a></div></div></div></section>
+<section class="h27-section" id="banco-conocimiento"><div class="container ag-pair">
+<header class="h27-section-head"><p class="eyebrow">06 · {% if page.lang == 'es' %}Conocimiento de tu empresa{% else %}Your company’s expertise{% endif %}</p><h2>{{ c.knowledge }}</h2></header>
+<div class="copy">
+{% if page.lang == 'es' %}
+<p>¿Dónde quedó el acuerdo sobre los tiempos de descargue de un cliente? Conectamos tus actas, contratos y registros para que tu equipo y sus agentes encuentren la respuesta y puedan revisar el documento original.</p>
+<p>Tu empresa define quién puede consultar cada fuente y quién se encarga de mantenerla al día.</p>
+{% else %}
+<p>Where did your team record a customer’s unloading agreement? We connect meeting notes, contracts and operational records so your team and its agents can find the answer and check the original document.</p>
+<p>Your company decides who can access each source and who keeps it up to date.</p>
+{% endif %}
+<a class="h27-btn h27-btn--primary" data-track-cta="agentes_banco" hreflang="es" href="/banco-de-conocimiento/">{% if page.lang == 'es' %}Conoce el Banco de Conocimiento{% else %}Explore the Knowledge Bank (Spanish){% endif %} →</a>
+</div></div></section>
 </main>
 {% include footer.html %}
 </body></html>
