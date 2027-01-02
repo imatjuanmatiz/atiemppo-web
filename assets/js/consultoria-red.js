@@ -77,7 +77,7 @@ function draw(){
  c.fillStyle=ink;c.font='600 '+Math.min(17,Math.max(11,w/49))+'px "Instrument Sans",Arial';c.textAlign='center';
  for(let g=0;g<3;g++)c.fillText(copy[phase][g],center(g),Math.min(h-9,y+R+28),w*.31)
 }
-function tick(now){time=(time+Math.min(.1,(now-last)/1000))%24;last=now;draw();id=requestAnimationFrame(tick)}
+function tick(now){time=(time+Math.max(0,Math.min(.1,(now-last)/1000)))%24;last=now;draw();id=requestAnimationFrame(tick)}
 function sync(){cancelAnimationFrame(id);play.textContent=playing?'Ⅱ':'▶';play.setAttribute('aria-label',playing?(es?'Pausar':'Pause'):(es?'Reproducir':'Play'));draw();if(visible&&playing&&!document.hidden){last=performance.now();id=requestAnimationFrame(tick)}}
 buttons.forEach((b,i)=>b.onclick=()=>{time=i*4;sync()});play.onclick=()=>{playing=!playing;sync()};
 pref.onchange=()=>{playing=!pref.matches;sync()};document.addEventListener('visibilitychange',sync);

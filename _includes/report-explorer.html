@@ -40,7 +40,7 @@
 {% endif %}
 {% assign featured_url = featured.url | relative_url %}
 
-<div class="report-wrap" data-report-explorer data-bruno-edicion="{{ site.time | date: '%s' }}">
+<div class="report-wrap" id="bruno" data-report-explorer data-bruno-edicion="{{ site.time | date: '%s' }}">
   <section class="report-viewer" id="explorar-reporte" aria-labelledby="report-viewer-title">
     <div class="report-viewer-heading">
       <div class="report-viewer-select" hidden data-report-controls>

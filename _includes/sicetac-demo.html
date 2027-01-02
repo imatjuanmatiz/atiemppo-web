@@ -45,6 +45,11 @@
 #inicio .sc-intro h1{max-width:none;flex:1 1 450px;text-wrap:balance}
 .sicetac-page #inicio .sc-intro h1{font-size:clamp(32px,3.6vw,44px)}
 @media(max-width:840px){body.sice-reading .bruno-menu--floating:not(:focus-within){visibility:hidden}}
+#inicio .sc-options{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+#inicio .sc-options a{text-align:center;flex:1 0 auto;box-sizing:border-box;max-width:100%}
+#inicio .sc-options .sc-web{background:#204ee2}
+#inicio .sc-options .sc-lab{background:white;border:1px solid #204ee2;color:#204ee2}
+#inicio .sc-options .sc-lab:hover{background:#eff4ff}
 #inicio .sc-whatsapp:hover{background:#05594f}
 </style>
 {% assign english_demo = false %}{% if include.lang == 'en' %}{% assign english_demo = true %}{% endif %}
@@ -54,14 +59,18 @@
 <div class="sc-intro">
 <div class="sc-intro-copy">
 {% if include.guide %}
-<h1>{% if english_demo %}SICETAC <span>freight costs in Colombia</span>{% else %}Guía SICETAC <span>en Colombia: cómo leer costos por ruta y vehículo</span>{% endif %}</h1>
-<p class="sc-lead">{% if english_demo %}Understand how to read the official SICETAC reference cost, provisional simulations and estimated market rates before comparing routes.{% else %}Aprende a distinguir el costo de referencia SICETAC oficial, la estimación en plaza y las simulaciones provisionales antes de comparar tarifas o analizar tu red.{% endif %}</p>
+<h1>{% if english_demo %}SICETAC <span>freight costs in Colombia</span>{% else %}SICETAC en Colombia <span>por ruta y vehículo</span>{% endif %}</h1>
+<p class="sc-lead">{% if english_demo %}Prepare a quote with ATIEMPPO. Compare the reference cost with estimated market rates and see how two extra hours at delivery affect the trip.{% else %}En ATIEMPPO te ayudamos a preparar una cotización. Consulta el costo de referencia de tu viaje, compáralo con el valor estimado en plaza y revisa cuánto cambia si el descargue tarda dos horas más.{% endif %}</p>
 {% else %}
 <h1>{% if english_demo %}SICETAC <span>Instant</span>{% else %}SICETAC <span>al Instante</span>{% endif %}</h1>
 <p class="sc-lead">{% if english_demo %}Send origin, destination and vehicle type on WhatsApp or run the query on the web.{% else %}Envía origen, destino y vehículo por WhatsApp o haz la consulta en la web. Revisa ejemplos de preguntas, horas y peajes en el <a href="/sicetac-al-instante/manual/">manual de consulta</a>.{% endif %}</p>
 {% endif %}
 </div>
+<div class="sc-options">
+<a class="sc-whatsapp sc-web" href="https://sicealinstante.vercel.app/" target="_blank" rel="noopener">{% if english_demo %}Check a route online (ES){% else %}Consultar en la web{% endif %} ↗</a>
 <a class="sc-whatsapp" data-track-cta="sicetac_whatsapp_direct" href="{% if english_demo %}{{ site.data.sicetac.whatsapp_url_en }}{% else %}{{ site.data.sicetac.whatsapp_url }}{% endif %}">{% if english_demo %}Ask SICETAC on WhatsApp{% else %}Consultar SICETAC por WhatsApp{% endif %} <span aria-hidden="true">↗</span></a>
+<a class="sc-whatsapp sc-lab" href="https://sicetac-lab.vercel.app/" target="_blank" rel="noopener">{% if english_demo %}Simulate in SICETAC Lab (ES){% else %}Simular en SICETAC Lab{% endif %} ↗</a>
+</div>
 </div>
 <div class="sc-stage">
 <div class="sc-chat">

@@ -13,7 +13,7 @@ const storageData = new Map();
 const storage = { getItem: key => storageData.get(key), setItem: (key, value) => storageData.set(key, value) };
 function page(url, session = storage) {
   const location = new URL(url);
-  const window = { location, sessionStorage: session, addEventListener() {} };
+  const window = { history: { replaceState() {} }, location, sessionStorage: session, addEventListener() {} };
   const context = { window, URL, URLSearchParams, navigator: { userAgent: 'Synthetic test' } };
   vm.runInNewContext(attribution, context);
   return context;
@@ -44,6 +44,10 @@ function mount(context, lang = 'es', inline = false) {
     { value: 'conferencias', text: 'Conferencia para mi evento' },
     { value: 'acompanamiento-ia', text: 'Acompañamiento a mi equipo con IA' }
   ];
+  for (const o of options) o.dataset = o.value ? {
+    hint: 'Describe tu tarea', label: 'Solicitar propuesta de workshop',
+    whatsapp: (lang === 'en' ? 'Hi ATIEMPPO ' : 'Hola ATIEMPPO ') + o.text
+  } : {whatsapp:'General'};
   const service = { options, selectedIndex: 0,
     get value() { return options[this.selectedIndex].value; },
     set value(value) { this.selectedIndex = options.findIndex(o => o.value === value); },
@@ -57,24 +61,24 @@ function mount(context, lang = 'es', inline = false) {
   const submit = { disabled: false, textContent: 'Send' };
   const translatedPath = inline ? '/cursos/' : '/contacto/';
   const languageLink = { href: 'https://atiemppo.com' + (lang === 'es' ? '/en' : '') + translatedPath, addEventListener() {} };
-  const bruno = { href: 'https://wa.me/573188022396?text=General' };
+  const bruno = { dataset: {}, href: 'https://wa.me/573188022396?text=General' };
   const nodes = { '[name="servicio"]': service, '[name="mensaje"]': message,
     '[name="origen"]': origin, 'input[name="user_agent"]': userAgent, 'button[type="submit"]': submit };
   const dataset = { googleScriptUrl: 'https://receiver.example/exec' };
   if (inline) dataset.contactInline = '';
   const form = { dataset,
     querySelector: selector => nodes[selector], addEventListener(name, handler) { events[name] = handler; } };
-  context.document = { documentElement: { lang },
+  context.document = { addEventListener() {}, documentElement: { lang },
     getElementById: id => id === 'contactForm' ? form : id === 'contact-message-help' ? help : null,
     querySelector: selector => selector === '.global-language' ? languageLink : null,
-    querySelectorAll: selector => selector === '[data-bruno-menu] a[href]' ? [bruno] : [], createElement: () => ({}) };
+    querySelectorAll: selector => selector.includes('[data-chat-current]') ? [bruno] : [], createElement: () => ({}) };
   vm.runInNewContext(contact, context);
   return { form, service, serviceEvents, events, message, help, origin, submit, languageLink, bruno };
 }
 const test = mount(destination);
 equal(test.service.value, 'taller-equipo');
 equal(test.submit.textContent, 'Solicitar propuesta de workshop');
-ok(test.message.placeholder.includes('tarea'));
+ok(test.help.textContent.includes('tarea'));
 equal(new URL(test.languageLink.href).pathname, '/en/contacto/');
 equal(new URL(test.languageLink.href).search, '?servicio=taller-equipo');
 ok(new URL(test.bruno.href).searchParams.get('text').includes('Workshop para mi equipo'));
@@ -96,11 +100,11 @@ equal(unknown.service.value, '');
 equal(new URL(unknown.languageLink.href).search, '');
 const english = mount(page('https://atiemppo.com/en/contacto/?servicio=conferencias'), 'en');
 equal(new URL(english.languageLink.href).pathname, '/contacto/');
-ok(new URL(english.bruno.href).searchParams.get('text').startsWith('Hi Bruno'));
+ok(new URL(english.bruno.href).searchParams.get('text').startsWith('Hi ATIEMPPO'));
 english.events.formdata({ formData: new Map([['mensaje', 'A public event']]) });
 const inline = mount(page('https://atiemppo.com/cursos/?servicio=taller-equipo#contacto'), 'es', true);
 equal(new URL(inline.languageLink.href).pathname, '/en/cursos/');
 equal(new URL(inline.languageLink.href).hash, '#contacto');
 equal(inline.service.value, 'taller-equipo');
-equal(inline.bruno.href, 'https://wa.me/573188022396?text=General');
+ok(new URL(inline.bruno.href).searchParams.get('text').includes('Workshop para mi equipo'));
 console.log(JSON.stringify({ checks, errors: [], mode: 'synthetic-dom', network_calls: 0, forms_submitted: 0 }));

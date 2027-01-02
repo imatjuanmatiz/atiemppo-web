@@ -86,7 +86,7 @@ function draw(){
  dot([0,0],14+beat*20,blue,.12);dot([0,0],10,'white');spark([0,0],6+beat*2,navy);
  c.globalAlpha=1
 }
-function tick(now){time=(time+Math.min(.08,(now-last)/1000))%10;last=now;draw();id=requestAnimationFrame(tick)}
+function tick(now){time=(time+Math.max(0,Math.min(.08,(now-last)/1000)))%10;last=now;draw();id=requestAnimationFrame(tick)}
 function sync(){cancelAnimationFrame(id);btn.textContent=playing?'Ⅱ':'▶';btn.setAttribute('aria-label',document.documentElement.lang==='en'?(playing?'Pause animation':'Play animation'):(playing?'Pausar animación':'Reproducir animación'));draw();if(playing&&visible&&!document.hidden){last=performance.now();id=requestAnimationFrame(tick)}}
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);btn.onclick=()=>{playing=!playing;sync()};pref.onchange=()=>{playing=!pref.matches;sync()};document.addEventListener('visibilitychange',sync);sync()
 })();

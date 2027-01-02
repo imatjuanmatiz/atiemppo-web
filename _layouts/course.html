@@ -123,8 +123,12 @@
       <p class="experience-lead">{% if page.lead %}{{ page.lead }}{% else %}{{ page.description }}{% endif %}</p>
       <p>{{ course_learn_note | split: course_experiences_label | first }}<a href="{{ course_experiences }}">{{ course_experiences_label }}</a>{{ course_learn_note | split: course_experiences_label | last }}</p>
       <div class="service-entry-actions">
+        {% if page.lang == 'en' %}
         <a class="service-entry-button service-entry-button--primary" href="#contacto">{{ course_task_cta }}</a>
-        {% include service-resource-links.html lang=page.lang %}
+        {% else %}
+        <a class="service-entry-button service-entry-button--primary" href="#cursos-lista">Ver los cursos</a>
+        <a href="/formacion-ia/#pedir-ficha">Pedir las fichas del taller y la formación individual</a>
+        {% endif %}
       </div>
       <p><a href="{{ course_sicetac }}">{{ course_sicetac_label }}</a></p>
       <p><a href="{{ course_talks }}">{{ course_talks_label }}</a></p>
@@ -167,6 +171,6 @@
   {% endif %}
 </main>
 {% include footer.html %}
-{% unless page.course %}<script src="/assets/js/contact.js?v=20261211-servicios" defer></script>{% endunless %}
+{% unless page.course %}<script src="/assets/js/contact.js?v=20270102" defer></script>{% endunless %}
 </body>
 </html>

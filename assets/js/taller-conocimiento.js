@@ -96,7 +96,7 @@ function draw(t){
  const text=captions[t<3?0:t<7?1:t<10?2:t<13?3:4];if(caption.textContent!==text)caption.textContent=text;bar.value=t
 }
 let time=reduced.matches?14:.45,playing=!reduced.matches,visible=false,last,id;
-function tick(now){time=(time+Math.min(.1,(now-last)/1000))%20;last=now;draw(time);id=requestAnimationFrame(tick)}
+function tick(now){time=(time+Math.max(0,Math.min(.1,(now-last)/1000)))%20;last=now;draw(time);id=requestAnimationFrame(tick)}
 function sync(){cancelAnimationFrame(id);toggle.textContent=playing?'Ⅱ':'▶';toggle.setAttribute('aria-label',playing?(en?'Pause':'Pausar'):(en?'Play':'Reproducir'));draw(time);if(visible&&playing&&!document.hidden){last=performance.now();id=requestAnimationFrame(tick)}}
 toggle.onclick=()=>{playing=!playing;sync()};replay.onclick=()=>{time=0;playing=true;sync()};
 reduced.onchange=()=>{playing=false;time=14;sync()};

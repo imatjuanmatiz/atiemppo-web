@@ -1,28 +1,32 @@
+# Contacto comercial. El canal de consulta de rutas se configura en sicetac.yml.
 phone: '+573188022396'
 display_phone: '+57 318 802 2396'
 whatsapp_url: 'https://wa.me/573188022396'
 es:
-  cta: Hablar con Bruno por WhatsApp
-  short_cta: Hablar con Bruno
+  cta: Contactar a ATIEMPPO
+  short_cta: Contactar a ATIEMPPO
   appointment: Agenda una conversación
-  description: Bruno es el asistente de ATIEMPPO en WhatsApp. Te orienta sobre el Workshop de IA, Consultoría Acelerada o SICETAC y coordina tu reunión con el equipo.
-  message: Hola, quiero solicitar propuesta del Workshop de IA + Bruno o Consultoría Acelerada con IA.
-  menu_label: Motivos para escribir a Bruno
+  description: Cuéntale a Juan Pablo Matiz y al equipo de ATIEMPPO qué necesitas resolver.
+  message: Hola, quisiera hablar con el equipo de ATIEMPPO sobre una necesidad de mi empresa.
+  menu_label: Motivos para contactar a ATIEMPPO
   options:
-    - id: courses
-      label: Workshop de IA y datos
-      message: Hola, quiero solicitar una propuesta del Workshop de IA y datos para mi equipo.
-    - id: consulting
-      label: Consultoría Acelerada con IA
-      message: Hola, quiero conversar sobre una Consultoría Acelerada con IA para un reto de mi empresa.
-    - id: agents
-      label: Agentes y proyectos de IA propios
-      message: Hola, quiero evaluar un agente o proyecto de IA a la medida para mi empresa.
+    - id: advice
+      label: Solicitar una asesoría
+      message: Hola, quisiera una asesoría de ATIEMPPO para mi empresa.
     - id: talks
-      label: Conferencia para evento o junta
-      message: Hola, busco una conferencia de IA y transporte para un evento o junta.
+      label: Invitar a Juan Pablo a una conferencia
+      message: Hola, quiero invitar a Juan Pablo Matiz a una conferencia. El tema que tenemos en mente es…
+    - id: consulting
+      label: Revisar un proyecto de consultoría
+      message: Hola, quiero revisar un proyecto de consultoría logística con ATIEMPPO.
+    - id: agents
+      label: Conocer los agentes de ATIEMPPO
+      message: Hola, quisiera conocer los agentes de ATIEMPPO y evaluar cuál le sirve a mi equipo.
+    - id: courses
+      label: Organizar un taller o capacitación
+      message: Hola, quiero organizar una capacitación para mi equipo.
     - id: sicetac
-      label: Consultar SICETAC al Instante
+      label: Consultar una ruta en SICETAC
       href: /sicetac-al-instante/
   contexts:
     - prefix: /cursos/
@@ -41,28 +45,31 @@ es:
       option: courses
       message: Hola, tengo una pregunta sobre fletes / SICETAC
 en:
-  cta: Chat with Bruno on WhatsApp
-  short_cta: Chat with Bruno
+  cta: Contact ATIEMPPO
+  short_cta: Contact ATIEMPPO
   appointment: Schedule a conversation
-  description: Bruno is ATIEMPPO's WhatsApp assistant. He helps you explore our AI Workshop, AI-Accelerated Consulting or SICETAC tools and book a meeting.
+  description: Tell Juan Pablo Matiz and the ATIEMPPO team what you want to work on.
   message: Hi, I would like information about ATIEMPPO's AI Workshop or AI-Accelerated Consulting.
-  menu_label: Reasons to message Bruno
+  menu_label: Reasons to contact ATIEMPPO
   options:
-    - id: courses
-      label: AI & Data Workshop
-      message: Hi, I would like a proposal for the AI & data workshop for my team.
-    - id: consulting
-      label: AI-Accelerated Consulting
-      message: Hi, I want to discuss AI-Accelerated Consulting for a business challenge.
-    - id: agents
-      label: Custom AI agents & projects
-      message: Hi, I want to explore a custom AI agent for my company.
+    - id: advice
+      label: Request advice
+      message: Hello, I would like advice for my business.
     - id: talks
-      label: Keynote or board talk
-      message: Hi, I am looking for a keynote talk on AI and transport.
+      label: Invite Juan Pablo to speak
+      message: Hello, I would like to invite Juan Pablo Matiz to speak at our event.
+    - id: consulting
+      label: Discuss a consulting project
+      message: Hello, I would like to discuss a logistics consulting project.
+    - id: agents
+      label: Explore our agents
+      message: Hello, I would like to explore agents for my transport team.
+    - id: courses
+      label: Plan team training
+      message: Hello, I would like to plan a workshop for my team.
     - id: sicetac
-      label: Look up SICETAC
-      href: /en/sicetac-al-instante/
+      label: Check a SICETAC route
+      href: /sicetac-al-instante/
   contexts:
     - prefix: /en/cursos/
       option: courses

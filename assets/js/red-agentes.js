@@ -111,7 +111,7 @@ function draw(t){
  c.globalAlpha=1
 }
 let time=pref.matches?18.7:0,playing=!pref.matches,visible=false,last,id;
-function tick(now){time=(time+Math.min(.1,(now-last)/1000))%24;last=now;draw(time);id=requestAnimationFrame(tick)}
+function tick(now){time=(time+Math.max(0,Math.min(.1,(now-last)/1000)))%24;last=now;draw(time);id=requestAnimationFrame(tick)}
 function sync(){cancelAnimationFrame(id);btn.textContent=playing?'Ⅱ':'▶';btn.setAttribute('aria-label',playing?(en?'Pause':'Pausar'):(en?'Play':'Reproducir'));draw(time);if(playing&&visible&&!document.hidden){last=performance.now();id=requestAnimationFrame(tick)}}
 btn.onclick=()=>{playing=!playing;sync()};
 pref.onchange=()=>{playing=!pref.matches;time=18.7;sync()};

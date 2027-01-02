@@ -49,7 +49,13 @@
     submit.textContent = option.dataset.send;
     status.textContent = originalNote;
     chat.forEach(a => {
-      if (active === 'sicetac' && sicetac) { a.href = sicetac; return; }
+      if (!a.dataset.label) a.dataset.label = a.textContent;
+      a.textContent = a.dataset.label;
+      if (active === 'sicetac' && sicetac) {
+        a.href = sicetac;
+        a.textContent = en ? 'Check SICETAC on WhatsApp ↗' : 'Consultar SICETAC por WhatsApp ↗';
+        return;
+      }
       const url = new URL(general);
       url.searchParams.set('text', option.dataset.whatsapp);
       a.href = url.href;

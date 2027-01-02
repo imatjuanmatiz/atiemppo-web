@@ -88,19 +88,19 @@
 .consult-promise strong{color:#204ee2}
 @media(max-width:880px){.maestra-at,.ejemplo-at{grid-template-columns:1fr;gap:22px}.maestra-at figure{order:2}.escena-at{max-width:560px;margin-inline:auto}}
 </style>
-<script defer="" src="/assets/js/consultoria-red.js?v=1"></script></head>
+<script defer="" src="/assets/js/consultoria-red.js?v=2"></script></head>
 <body>
   {% include header.html lang=page.lang %}
   <main class="home-2027 consult" id="main-content">
     {% if page.lang == 'es' %}<section aria-labelledby="consult-hero-title" class="container consult-hero">
 <div>
 <h1 id="consult-hero-title">Consultoría acelerada con IA en logística y transporte</h1>
-<p class="consult-promise">Tú traes la pregunta. <strong>Juntos construimos la respuesta.</strong></p>
-<p class="consult-definition">Tu equipo conoce la operación. Nuestros consultores y agentes de IA cruzan tus datos con fuentes del sector para comparar alternativas y construir contigo una propuesta que puedas poner a prueba.</p>
-
+<p class="consult-promise">Antes de ofrecer una tarifa, <strong>revisemos cuánto te deja el viaje completo.</strong></p>
+<p class="consult-definition">Nuestros agentes cruzan tus despachos con el RNDC y el SICETAC. Con tus equipos comercial y operativo, nuestros consultores comparan el costo de las esperas, el regreso vacío y las opciones de carga de retorno. Juntos definimos qué negociar y qué probar en la ruta.</p>
 <div class="consult-actions">
-<a class="h27-btn h27-btn--primary" href="#preguntas">Explorar las preguntas ↓</a>
-<a class="h27-link" data-select-service="consultoria" data-track-cta="consultoria_hero_cta" href="#contacto">Cuéntanos tu pregunta ↗</a>
+<a class="h27-btn h27-btn--primary" data-select-service="consultoria" data-track-cta="consultoria_hero_cta" href="#contacto">Conversemos sobre tu caso →</a>
+<a class="h27-link" href="#preguntas">Ver otros casos de consultoría ↓</a>
+
 </div>
 </div>
 {% include consultoria-red.html %}</section><section class="container ejemplo-at" id="simulador"><div><p class="consult-label">Prueba una decisión de costos</p><h2 class="titular-at">¿Sigue siendo un ahorro si aumenta la espera?</h2><p class="texto-at">Mueve el control de minutos para ver cómo una demora en el descargue puede cambiar el resultado de toda una red de transporte.</p></div>{% include consultoria-simulador.html lang=page.lang %}</section>{% else %}<section class="container consult-hero" aria-labelledby="consult-hero-title">
@@ -169,7 +169,7 @@
     {% include contact.html lang=page.lang spotlight=true default_service="consultoria" %}
   </main>
   {% include footer.html lang=page.lang %}
-  <script src="/assets/js/contact.js?v=20261211-servicios" defer></script>
+  <script src="/assets/js/contact.js?v=20270102" defer></script>
   <script src="/assets/js/consultoria.js?v=20261212" defer></script>
 </body>
 </html>

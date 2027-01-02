@@ -49,7 +49,7 @@ function render(){
  }
  ctx.globalAlpha=1
 }
-function tick(now){time=(time+Math.min(.08,(now-last)/1000))%20;last=now;render();id=requestAnimationFrame(tick)}
+function tick(now){time=(time+Math.max(0,Math.min(.08,(now-last)/1000)))%20;last=now;render();id=requestAnimationFrame(tick)}
 function sync(){
  cancelAnimationFrame(id);play.textContent=playing?'Ⅱ':'▶';play.setAttribute('aria-label',playing?(en?'Pause':'Pausar'):(en?'Play':'Reproducir'));render();
  if(playing&&visible&&!document.hidden){last=performance.now();id=requestAnimationFrame(tick)}

@@ -13,4 +13,4 @@
 {% if page.url contains '/en/' %}{% assign rvnames = "Columns|Lines|Areas|Map" | split: "|" %}{% else %}{% assign rvnames = "Columnas|Líneas|Áreas|Mapa" | split: "|" %}{% endif %}
 <figure class="rv"><canvas role="img" aria-label="{% if page.url contains '/en/' %}Dots form charts and a map of Colombia with freight routes{% else %}Los puntos forman gráficas y un mapa de Colombia con rutas de carga{% endif %}"></canvas>
 <figcaption><nav>{% for label in rvnames %}<button type="button">{{ label }}</button>{% endfor %}</nav><small>{% if page.url contains '/en/' %}Illustrative example{% else %}Ejemplo ilustrativo{% endif %}</small><button type="button" class="rv-play">Ⅱ</button></figcaption></figure>
-<script defer src="/assets/js/reportes-onda.js?v=1"></script>
+<script defer src="/assets/js/reportes-onda.js?v=20270102"></script>

@@ -19,7 +19,7 @@ args = parser.parse_args()
 root = args.build.resolve()
 source = Path(__file__).resolve().parents[1]
 paired_routes = [
-    "/", "/experiencias/", "/sesion-personalizada/", "/acompanamiento-ia/",
+    "/", "/sicetac/", "/estado-vial/", "/cursos/", "/experiencias/", "/sesion-personalizada/", "/acompanamiento-ia/",
     "/conferencias/", "/workshop/", "/contacto/", "/consultoria/",
     "/inteligencia-planeacion-transporte/", "/sicetac-al-instante/",
     "/base-completa-sicetac/", "/indices-sicetac/", "/sicetac-api/",
@@ -74,22 +74,38 @@ for es_route in paired_routes:
         check(soup is not None, route, "missing language equivalent")
         if soup is None:
             continue
+        redirect = soup.select_one('meta[http-equiv="refresh"]')
+        if redirect:
+            destination = urlsplit(redirect["content"].split("url=")[-1])
+            target = soup_for(destination.path)
+            check(target is not None and not target.select_one('meta[http-equiv="refresh"]'),
+                  route, "redirect must reach a real page")
+            if destination.fragment:
+                check(target and target.find(id=destination.fragment), route, "missing redirect anchor")
+            continue
         check(bool(soup.html) and soup.html.get("lang", "").split("-")[0] == lang,
               route, "wrong document language")
         check(len(soup.select("main")) == 1, route, "expected one main landmark")
         check(len(soup.select("h1")) == 1, route, "expected one H1")
         check(len(soup.select(".global-footer")) == 1, route, "expected shared footer")
-        check(len(soup.select(".bruno-link--floating")) == 1, route, "expected shared Bruno contact")
+        check(len(soup.select(".bruno-menu--floating .bruno-link")) == 1, route, "expected floating contact")
+        prefix = "/en" if lang == "en" else ""
+        check(soup.select_one(f'#global-menu a[href="{prefix}/sicetac/"]'), route, "missing SICETAC overview")
+        if es_route != "/":
+            check(soup.select_one(f'.global-context-nav a[href="{prefix}/#explorar"]'), route, "missing service return")
+        for link in soup.select("[data-chat-service]"):
+            number = "573134503694" if link["data-chat-service"] == "sicetac" else "573188022396"
+            check(link["href"].startswith("https://wa.me/" + number + "?text="), route, "wrong WhatsApp channel")
         check(bool(soup.select('link[href*="site-foundation.css"]')), route, "expected shared identity styles")
         switch = soup.select_one(".global-language")
         check(switch is not None and urlsplit(switch.get("href", "")).path == counterpart,
               route, "language switch must keep the same page", counterpart)
         check(switch is not None and switch.get("hreflang") == ("en" if lang == "es" else "es"),
               route, "wrong switch language")
-        if lang == "en":
-            account = soup.select_one(".global-account")
-            check(account is not None and account.get("hreflang") == "es"
-                  and "ES" in account.get_text(), route, "Spanish portal needs a visible language notice")
+        contact = soup.select_one(".global-cta")
+        check(contact and contact["href"] in ("#contacto", prefix + "/contacto/")
+              and contact.get_text(strip=True) == ("Contact us" if lang == "en" else "Contáctanos"),
+              route, "wrong commercial contact")
         for link in soup.select("main a[href]"):
             url = urlsplit(urljoin("https://atiemppo.com" + route, link["href"]))
             if url.scheme not in ("http", "https") or url.netloc not in ("atiemppo.com", "www.atiemppo.com"):

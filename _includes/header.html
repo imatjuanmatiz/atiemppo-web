@@ -51,6 +51,29 @@
     </nav>
   </div>
 </header>
+{% unless nav_path == '/' %}
+<nav class="global-context-nav" aria-label="{% if nav_lang == 'en' %}Service links{% else %}Volver y explorar servicios{% endif %}">
+  <a href="{{ nav_copy.home }}#explorar">{% if nav_lang == 'en' %}← All services{% else %}← Todos los servicios{% endif %}</a>
+  {% for item in site.data.navigation.items %}
+    {% assign group_paths = item.sections %}
+    {% assign group_home = item.path %}
+    {% if nav_lang == 'en' %}
+      {% assign group_paths = item.en_sections | default: item.sections %}
+      {% assign group_home = item.en_path | default: item.path %}
+    {% endif %}
+    {% for route in group_paths %}
+      {% assign start_path = nav_path | slice: 0, route.size %}
+      {% if start_path == route and nav_path != group_home %}
+        <a href="{{ nav_copy.prefix }}{{ group_home }}">{{ item[nav_lang] }}</a>
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+  {% if nav_path == '/agentes/' %}
+    <a href="#especialistas">{% if nav_lang == 'en' %}Port and sales agents{% else %}Radar Portuario y SEO para transporte{% endif %}</a>
+  {% endif %}
+</nav>
+{% endunless %}
 <script src="/assets/js/navigation.js?v=20261114-mwg" defer></script>
 <script type="speculationrules">
 {

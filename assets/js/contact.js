@@ -79,8 +79,17 @@
       var data = option ? option.dataset : {};
       if (help) help.textContent = data.hint || defaultHelp;
       if (submitButton) submitButton.textContent = data.label || defaultSubmitLabel;
-      if (data.whatsapp) document.querySelectorAll('[data-chat-current],.global-footer-contact a[href^="https://wa.me/"]').forEach(function (link) {
-        var url = new URL(link.href);
+      if (data.whatsapp) document.querySelectorAll("[data-chat-current]").forEach(function (link) {
+        var routeLink = document.querySelector('[data-chat-service="sicetac"]');
+        if (!link.dataset.commercial) link.dataset.commercial = link.href;
+        if (!link.dataset.label) link.dataset.label = link.textContent;
+        link.textContent = link.dataset.label;
+        if (service.value === "sicetac" && routeLink) {
+          link.textContent = en ? "Check SICETAC on WhatsApp ↗" : "Consultar SICETAC por WhatsApp ↗";
+          link.href = routeLink.href;
+          return;
+        }
+        var url = new URL(link.dataset.commercial);
         url.searchParams.set("text", data.whatsapp);
         link.href = url.href;
       });
