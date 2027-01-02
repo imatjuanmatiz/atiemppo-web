@@ -1,0 +1,28 @@
+<style>
+.consult .consult-hero{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding-block:clamp(26px,3.5vw,54px) 30px}
+.consult .consult-hero>div:first-child{display:grid;grid-template-columns:1fr 1fr;column-gap:5%;align-content:center}
+.consult .consult-hero #consult-hero-title{grid-row:1/3;margin:0;font-size:clamp(38px,3.75vw,62px);align-self:center;text-wrap:balance}
+#consult-hero-title strong{color:#204ee2;font-weight:600;display:block}
+.consult .consult-hero .consult-actions{margin:0;gap:18px;flex-wrap:wrap}
+.consult .consult-hero p.consult-definition{max-width:62ch;font-size:clamp(16px,1.25vw,19px)}
+.cr{margin:0;background:linear-gradient(white,#f5f9ff 80%,white);border-block:1px solid #dbe5fa;padding:14px 0}
+.cr canvas{width:100%;height:clamp(200px,18vw,280px);display:block}
+.cr figcaption,.cr header{display:flex;align-items:center;gap:12px}
+.cr header{justify-content:space-between;font-size:clamp(16px,1.5vw,22px);font-weight:600;letter-spacing:-.03em}
+.cr small{color:#087469;font-size:13px;white-space:nowrap;letter-spacing:0}
+.cr small:before{display:inline-block;content:'';height:8px;width:8px;background:#087469;border-radius:50%;margin-right:8px;box-shadow:0 0 0 4px #08746918}
+.cr button{cursor:pointer;border:0;background:transparent;color:#465b78;font:600 14px 'Instrument Sans',sans-serif;min-height:42px}
+.cr button:focus-visible{outline:2px solid #204ee2}
+.cr nav{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.cr nav button{border-top:2px solid #d5e2fa}
+.cr nav button[aria-current=true]{border-color:#204ee2;color:#204ee2}
+.cr nav button:hover{background:#e8efff}.cr .play{border:1px solid #ccd9fb;border-radius:50%;width:42px;color:#204ee2}
+.cr output{display:block;color:#334964;text-align:center;font-size:16px;min-height:2em;margin-bottom:6px}
+@media(max-width:880px){.consult .consult-hero>div:first-child{display:contents}.consult .consult-hero{gap:16px}.consult .consult-hero #consult-hero-title{font-size:clamp(31px,6.4vw,44px)}.cr{order:1}.consult .consult-hero p.consult-definition{order:2;margin:0}.consult .consult-hero .consult-actions{order:3}.cr nav{grid-template-columns:repeat(3,1fr)}.cr nav button{font-size:12px;padding:2px}.cr header{align-items:start}.cr output{font-size:14px;min-height:3em}.cr figcaption{gap:5px}.cr small{font-size:11px}.cr canvas{height:180px}}
+</style>
+{% if page.lang == 'es' %}{% assign steps = 'Preguntar|Documentar|Contrastar|Analizar|Compartir|Crear' | split:'|' %}{% else %}{% assign steps = 'Ask|Document|Compare|Analyze|Share|Create' | split:'|' %}{% endif %}
+<figure class="cr">
+<header><span>{% if page.lang == 'es' %}¿Cómo llegamos a un nuevo mercado?{% else %}How do we enter a new market?{% endif %}</span><small>{% if page.lang == 'es' %}Agentes de IA{% else %}AI agents{% endif %}</small></header>
+<canvas role="img" aria-label="{% if page.lang == 'es' %}Agentes conectan fuentes, comparan escenarios y ayudan al equipo a diseñar una red de distribución.{% else %}Agents connect sources, compare scenarios and help the team design a distribution network.{% endif %}"></canvas>
+<output aria-live="off"></output>
+<figcaption><nav>{% for step in steps %}<button type="button">{{step}}</button>{% endfor %}</nav><button class="play" type="button">Ⅱ</button></figcaption></figure>

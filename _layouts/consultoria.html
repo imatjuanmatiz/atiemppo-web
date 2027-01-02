@@ -86,31 +86,31 @@
 .ejemplo-at{border-top:1px solid #d4e0f2}
 @media(max-width:880px){.maestra-at,.ejemplo-at{grid-template-columns:1fr;gap:22px}.maestra-at figure{order:2}.escena-at{max-width:560px;margin-inline:auto}}
 </style>
-<script defer="" src="/assets/js/escenas.js?v=20270101en"></script></head>
+<script defer="" src="/assets/js/consultoria-red.js?v=1"></script></head>
 <body>
   {% include header.html lang=page.lang %}
   <main class="home-2027 consult" id="main-content">
     {% if page.lang == 'es' %}<section aria-labelledby="consult-hero-title" class="container consult-hero">
 <div>
-<h1 id="consult-hero-title"><span class="consult-label">Consultoría acelerada con IA en logística y transporte</span> ¿Qué pregunta necesitas responder para tomar una decisión?</h1>
-<p class="consult-definition">Trae tu pregunta, aunque todavía no sepas qué estudio necesitas. Combinamos experiencia logística, agentes de IA y fuentes de datos para comparar alternativas en días.</p>
-<p class="consult-intro">Por ejemplo, si vas a entrar a un mercado nuevo, ¿te conviene atenderlo con tu red actual, abrir una bodega o contratar un operador local? Con tu equipo revisamos costos, capacidad y servicio para sustentar una recomendación.</p>
+<h1 id="consult-hero-title"><span class="consult-label">Consultoría acelerada con IA en logística y transporte</span> {% if page.lang == 'es' %}Tú traes la pregunta. <strong>Juntos construimos la respuesta.</strong>{% else %}Bring us your question. <strong>We’ll build the answer together.</strong>{% endif %}</h1>
+<p class="consult-definition">{% if page.lang == 'es' %}Tu equipo conoce la operación. Nuestros consultores y agentes de IA cruzan tus datos con fuentes del sector para comparar alternativas y construir contigo una propuesta que puedas poner a prueba.{% else %}Your team knows the operation. Our consultants and AI agents combine your data with industry sources to compare alternatives and build a proposal you can test.{% endif %}</p>
+
 <div class="consult-actions">
 <a class="h27-btn h27-btn--primary" href="#preguntas">Explorar las preguntas ↓</a>
 <a class="h27-link" data-select-service="consultoria" data-track-cta="consultoria_hero_cta" href="#contacto">Cuéntanos tu pregunta ↗</a>
 </div>
 </div>
-<figure class="escena-at" data-escena="pregunta"><canvas aria-label="La pregunta de tu equipo moviliza fuentes y datos para comparar la red actual con abrir una bodega o contratar un operador local. Ejemplo ilustrativo." height="720" role="img" width="1200"></canvas><figcaption><button aria-label="Pausar animación" type="button">Ⅱ</button><span></span></figcaption></figure></section><section class="container ejemplo-at" id="simulador"><div><p class="consult-label">Prueba una decisión de costos</p><h2 class="titular-at">¿Sigue siendo un ahorro si aumenta la espera?</h2><p class="texto-at">Mueve el control de minutos para ver cómo una demora en el descargue puede cambiar el resultado de toda una red de transporte.</p></div>{% include consultoria-simulador.html lang=page.lang %}</section>{% else %}<section class="container consult-hero" aria-labelledby="consult-hero-title">
+{% include consultoria-red.html %}</section><section class="container ejemplo-at" id="simulador"><div><p class="consult-label">Prueba una decisión de costos</p><h2 class="titular-at">¿Sigue siendo un ahorro si aumenta la espera?</h2><p class="texto-at">Mueve el control de minutos para ver cómo una demora en el descargue puede cambiar el resultado de toda una red de transporte.</p></div>{% include consultoria-simulador.html lang=page.lang %}</section>{% else %}<section class="container consult-hero" aria-labelledby="consult-hero-title">
       <div>
-        <h1 id="consult-hero-title"><span class="consult-label">{{ page.service }} {{ page.specialty }}</span> {{ page.question }}</h1>
-        {% if page.definition %}<p class="consult-definition">{{ page.definition }}</p>{% endif %}
-        <p class="consult-intro">{{ page.intro }}</p>
+        <h1 id="consult-hero-title"><span class="consult-label">{{ page.service }} {{ page.specialty }}</span> {% if page.lang == 'es' %}Tú traes la pregunta. <strong>Juntos construimos la respuesta.</strong>{% else %}Bring us your question. <strong>We’ll build the answer together.</strong>{% endif %}</h1>
+        <p class="consult-definition">{% if page.lang == 'es' %}Tu equipo conoce la operación. Nuestros consultores y agentes de IA cruzan tus datos con fuentes del sector para comparar alternativas y construir contigo una propuesta que puedas poner a prueba.{% else %}Your team knows the operation. Our consultants and AI agents combine your data with industry sources to compare alternatives and build a proposal you can test.{% endif %}</p>
+
         <div class="consult-actions">
           <a class="h27-btn h27-btn--primary" href="#preguntas">{{ page.explore }} ↓</a>
           <a class="h27-link" href="#contacto" data-select-service="consultoria" data-track-cta="consultoria_hero_cta">{{ page.contact }} ↗</a>
         </div>
       </div>
-      <figure class="escena-at" data-escena="pregunta"><canvas aria-label="Comparing the current network, a new warehouse and a local operator" width="1200" height="720"></canvas><figcaption><button type="button" aria-label="Pause animation">Ⅱ</button><span></span></figcaption></figure></section>
+      {% include consultoria-red.html %}</section>
 <section class="container ejemplo-at" id="simulador"><div><p class="consult-label">Try a cost scenario</p><h2 class="titular-at">Will you still save money if unloading takes longer?</h2><p class="texto-at">Move the slider to see how waiting time affects your transport network.</p></div>{% include consultoria-simulador.html lang=page.lang %}
     </section>
 
