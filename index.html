@@ -106,6 +106,8 @@ translations:
       "description": {{ oferta.seo.description | jsonify }},
       "image": "https://atiemppo.com/assets/images/bruno-andes.webp",
       "mentions": [
+        {"@type":"WebPage","url":"https://atiemppo.com/sicetac/","name":"Guía de consulta SICETAC"},
+        {"@type":"WebPage","url":"https://atiemppo.com/sicetac-al-instante/","name":"SICETAC al Instante"},
         {% for card in oferta.services %}{ "@id": "https://atiemppo.com{{ card.url }}#service" }{% unless forloop.last %},{% endunless %}{% endfor %}
       ],
       "isPartOf": { "@id": "https://atiemppo.com/#website" },

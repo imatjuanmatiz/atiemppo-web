@@ -7,8 +7,8 @@ lang: es
 translations:
   es: /sicetac/
   en: /en/sicetac/
-title: "SICETAC: qué es y cómo consultar el valor en plaza | ATIEMPPO"
-description: "Qué es SICETAC, cómo leer el valor de referencia y el valor en plaza de una ruta, y qué reportes y cursos usar con tus datos de transporte."
+title: "Consultar SICETAC en Colombia por ruta y vehículo | ATIEMPPO"
+description: "Consulta SICETAC por ruta y tipo de vehículo en Colombia. Compara el costo de referencia con el valor en plaza y revisa el efecto de las horas logísticas."
 tags:
   - sicetac
   - sisetac
@@ -33,7 +33,7 @@ tags:
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.description }}"/>
 <meta name="keywords" content="{{ site.data.sicetac.search_tags | join: ', ' | escape }}"/>
-<meta name="ai-content-declaration" content="human-authored"/>
+
 <meta name="llms-txt" content="https://atiemppo.com/llms.txt"/>
 <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt"/>
 <meta property="og:title" content="{{ page.title }}"/>
@@ -124,8 +124,9 @@ tags:
 
   <section class="seo-section" id="que-hacemos" aria-labelledby="que-hacemos-titulo">
     <div class="seo-wrap">
-      <h2 id="que-hacemos-titulo">Qué hacemos con SICETAC</h2>
-      <p class="lede">SICETAC es el sistema de costos eficientes del Ministerio de Transporte de Colombia. Aquí se puede consultar el valor SICETAC y el valor en plaza (la tarifa de mercado) de una ruta en <a href="/sicetac-al-instante/">SICETAC al Instante</a>. ATIEMPPO no es el sitio oficial del Ministerio.</p>
+      <h2 id="que-hacemos-titulo">¿Cómo consultar SICETAC por ruta y vehículo?</h2>
+      <p class="lede">En <a href="/sicetac-al-instante/">SICETAC al Instante</a>, indica el origen, el destino, el tipo de vehículo y la carrocería. Por ejemplo, puedes consultar Bogotá a Barranquilla en un C3S3 de estacas y comparar los costos con 2, 4 y 8 horas logísticas.</p>
+      <p>El SICETAC es el sistema de costos eficientes del Ministerio de Transporte de Colombia. El costo de referencia y el valor en plaza estimado son cifras distintas. Revisa el período de cada una antes de compararlas.</p>
       <p>ATIEMPPO ayuda a consultar esa referencia, a ver cómo se mueve y a usarla en una ruta, en una red o con un equipo. Somos independientes del Ministerio: esto no es la aplicación oficial ni una certificación.</p>
       <p class="alias">{{ site.data.sicetac.alias_line }}</p>
       <ul class="sicetac-actions">
@@ -133,6 +134,7 @@ tags:
         <li><a class="btn btn-outline" href="{{ site.data.sicetac.whatsapp_url }}">Consultar SICETAC por WhatsApp</a></li>
       </ul>
       <ul class="sicetac-links">
+        <li><a href="/">Inteligencia logística de ATIEMPPO</a></li>
         <li><a href="/sicetac-api/">API SICETAC</a></li>
         <li><a href="/cursos/">Cursos de datos e IA</a></li>
         <li><a href="/consultoria/">Consultoría con los datos de tu red</a></li>
