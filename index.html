@@ -129,12 +129,12 @@ translations:
     {
       "@type": "Service",
       "@id": "https://atiemppo.com/#agents-service",
-      "name": "Agentes y proyectos de IA a la medida",
+      "name": "Agentes y capacidades",
       "provider": { "@id": "https://atiemppo.com/#organization" },
       "areaServed": ["Colombia", "América Latina"],
       "url": "https://atiemppo.com/agentes/",
       "serviceType": "Diseño y desarrollo de agentes de IA corporativos",
-      "description": "Agentes especializados sobre el conocimiento de tu empresa: cotizadores con lineamientos propios, alertas viales por corredor y conexión con datos internos."
+      "description": "Vial Core, Bruno en WhatsApp, visibilidad en buscadores y asistentes de IA para transportadoras y Radar Portuario Anticipado."
     },
     {
       "@type": "Service",
@@ -152,7 +152,7 @@ translations:
       "name": "ATICA-SICE",
       "provider": { "@id": "https://atiemppo.com/#organization" },
       "areaServed": ["Colombia"],
-      "url": "https://atiemppo.com/#atica-sice",
+      "url": "https://atiemppo.com/atica/#atica-sice",
       "serviceType": "Complemento ChatGPT y servidor MCP de costos SICETAC",
       "description": "Complemento disponible en ChatGPT y compatible con MCP para consultar costos de referencia SICETAC y comparar escenarios de horas logísticas desde agentes de IA."
     },
@@ -162,7 +162,7 @@ translations:
       "name": "ÁTICA · Red de agentes de transporte (en piloto)",
       "provider": { "@id": "https://atiemppo.com/#organization" },
       "areaServed": ["Colombia"],
-      "url": "https://atiemppo.com/agentes/",
+      "url": "https://atiemppo.com/atica/",
       "serviceType": "Piloto de red de agentes para generadores de carga y transportadoras",
       "description": "En piloto: agentes especializados que identifican coincidencias por ruta y tipo de carga entre generadores y transportadoras. El contacto requiere aceptación de ambas partes y la transportadora confirma el cupo por separado."
     },
@@ -207,6 +207,7 @@ translations:
 <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/images/bruno-andes-784.webp 784w, /assets/images/bruno-andes.webp 1448w" imagesizes="(max-width: 880px) 100vw, (max-width: 1350px) 50vw, 680px" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   {% include logistica-head.html %}
+<script>if(location.hash==='#atica-sice') location.replace('/atica/#atica-sice');</script>
 </head>
 <body class="at-contrast">
   {% include header.html translation="/en/" %}

@@ -23,7 +23,7 @@ paired_routes = [
     "/conferencias/", "/workshop/", "/contacto/", "/consultoria/",
     "/inteligencia-planeacion-transporte/", "/sicetac-al-instante/",
     "/base-completa-sicetac/", "/indices-sicetac/", "/sicetac-api/",
-    "/reportes/", "/quienes-somos/", "/blog/", "/agentes/",
+    "/reportes/", "/quienes-somos/", "/blog/", "/agentes/", "/atica/",
     "/novedades-en-vias/", "/formacion/profe-bruno-ia-aplicada/",
     "/sesiones/", "/sesiones/registro/", "/sesiones/registro/confirmado/",
     "/blog/conferencias/", "/blog/colfecar-en-tu-region-cali/",

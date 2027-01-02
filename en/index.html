@@ -135,7 +135,7 @@ translations:
       "name": "ATICA-SICE",
       "provider": { "@id": "https://atiemppo.com/#organization" },
       "areaServed": ["Colombia"],
-      "url": "https://atiemppo.com/#atica-sice",
+      "url": "https://atiemppo.com/en/atica/#atica-sice",
       "serviceType": "ChatGPT app and MCP connector for SICETAC costs",
       "description": "Live ChatGPT connector and MCP integration to look up SICETAC route costs and compare logistics-hour scenarios."
     },
@@ -145,7 +145,7 @@ translations:
       "name": "ÁTICA · Transport agent network (pilot)",
       "provider": { "@id": "https://atiemppo.com/#organization" },
       "areaServed": ["Colombia"],
-      "url": "https://atiemppo.com/en/agentes/",
+      "url": "https://atiemppo.com/en/atica/",
       "serviceType": "Pilot agent network connecting shippers and carriers",
       "description": "In pilot: specialized agents compare routes and cargo types for shippers and carriers. Both parties must agree to an introduction and the carrier confirms capacity separately."
     },
@@ -190,6 +190,7 @@ translations:
 <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/images/bruno-andes-784.webp 784w, /assets/images/bruno-andes.webp 1448w" imagesizes="(max-width: 880px) 100vw, (max-width: 1350px) 50vw, 680px" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 {% include logistica-head.html %}
+<script>if(location.hash==='#atica-sice') location.replace('/en/atica/#atica-sice');</script>
 </head>
 <body class="at-contrast">
   {% include header.html lang="en" translation="/" %}

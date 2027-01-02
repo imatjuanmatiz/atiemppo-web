@@ -1,0 +1,76 @@
+{% assign c = site.data.agentes[page.lang] %}
+{% assign prefix = site.data.navigation[page.lang].prefix %}
+{% assign wa = site.data.bruno_contact.whatsapp_url %}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+{% include analytics.html %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ c.title }} · {{ c.team }} | ATIEMPPO</title>
+<meta name="description" content="{{ c.description }}">
+<link rel="canonical" href="https://atiemppo.com{{ page.url }}">
+{% for pair in page.translations %}<link rel="alternate" hreflang="{{ pair[0] }}" href="https://atiemppo.com{{ pair[1] }}">{% endfor %}
+<link rel="alternate" hreflang="x-default" href="https://atiemppo.com/agentes/">
+<meta property="og:title" content="{{ c.title }} | ATIEMPPO">
+<meta property="og:description" content="{{ c.description }}">
+<meta property="og:url" content="https://atiemppo.com{{ page.url }}">
+<meta property="og:image" content="https://atiemppo.com/assets/images/atiemppo/bruno-openclaw.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/site-foundation.css?v=20261021">
+<link rel="stylesheet" href="/assets/css/home-2026.css">
+<link rel="stylesheet" href="/assets/css/home-2027.css?v=20261209">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":{{ c.title | jsonify }},"description":{{ c.description | jsonify }},"inLanguage":"{{ page.lang }}","url":"https://atiemppo.com{{ page.url }}","mainEntity":{"@type":"ItemList","itemListElement":[{% for item in site.data.agentes_index %}{"@type":"ListItem","position":{{ forloop.index }},"name":"{{ item.name }}","url":"https://atiemppo.com{{ page.url }}#{{ item.id }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]}}
+</script>
+<style>
+.ag-list section,.ag-list [id]{scroll-margin-top:120px}
+.ag-list .h27-hero{padding:clamp(32px,5vw,74px) 0}
+.ag-list .h27-hero-lead{max-width:58ch}
+.ag-list .idx a{display:flex;align-items:center;gap:18px;padding:17px 0;color:#10203b;border-bottom:1px solid #c9d8ee;font-size:clamp(18px,2vw,24px);font-weight:600;text-decoration:none}
+.ag-list .idx span,.ag-list .idx a:hover{color:#204ee2}
+.ag-list .idx span{font-size:15px}
+.ag-list .idx a:after{content:'↓';margin-left:auto;color:#204ee2}
+.ag-pair{display:grid;grid-template-columns:2fr 3fr;gap:5%;align-items:start}
+.ag-pair .h27-section-head{margin:0}
+.ag-pair .copy p{font-size:18px;line-height:1.55;color:#384b65;margin:0 0 16px}
+.ag-pair .copy h3{font-size:23px;line-height:1.2;margin:26px 0 10px}
+.ag-list .h27-hero-actions{align-items:center;gap:18px;flex-wrap:wrap}
+.ag-list .h27-btn{white-space:normal;text-align:center}
+.ag-list .demo-grupo{margin-bottom:0}
+@media(max-width:820px){.ag-list .ag-pair,.ag-list .h27-hero-grid{grid-template-columns:1fr;gap:20px}.ag-pair .copy p{font-size:16px}}
+</style>
+<script>if(['#atica','#atica-sice'].includes(location.hash)) location.replace('{{ prefix }}/atica/'+location.hash);</script>
+</head>
+<body>
+{% include header.html lang=page.lang %}
+<main class="home-2027 ag-list" id="main-content">
+<section class="h27-hero"><div class="container h27-hero-grid">
+<div><p class="eyebrow">ATIEMPPO · {{ c.team }}</p><h1>{{ c.title }}</h1><p class="h27-hero-lead">{{ c.intro }}</p></div>
+<nav class="idx" aria-label="{{ c.title }}">
+{% for item in site.data.agentes_index %}<a href="#{{ item.id }}"><span>0{{ forloop.index }}</span>{{ c[item.key] | default: item.name }}</a>{% endfor %}
+</nav></div></section>
+<section class="h27-section h27-section--alt" id="vial-core"><div class="container ag-pair">
+<header class="h27-section-head"><p class="eyebrow">01 · {{ c.road }}</p><h2>Vial Core</h2></header>
+<div class="copy"><p>{{ c.road_text }}</p><p>{{ c.route }}</p>
+<div class="h27-hero-actions"><a class="h27-btn h27-btn--primary" href="{{ prefix }}/estado-vial/">{{ c.map }} →</a>
+<a class="h27-link" href="https://chat.whatsapp.com/DC2nQ5FjQ04KmiWdOKU0XH?mode=gi_t">{{ c.group }} ↗</a>
+<a class="h27-link" href="{% if page.lang == 'es' %}{{ site.data.sicetac.whatsapp_url }}{% else %}{{ site.data.sicetac.whatsapp_url_en }}{% endif %}">{{ c.instant }} ↗</a></div></div></div></section>
+<section class="h27-section" id="catalogo"><div class="container">
+<div class="ag-pair"><header class="h27-section-head"><p class="eyebrow">02 · {{ c.team }}</p><h2>{{ c.bruno }}</h2><p><a class="h27-link" href="#especialista-bruno">{{ c.demo }} ↓</a></p></header>
+<div class="copy"><p>{{ c.story }}</p><p>{{ c.tools }}</p>
+<h3 id="fabrica-agentes">{{ c.how }}</h3><p>{{ c.setup }}</p><p>{{ c.days }}</p>
+<a class="h27-btn h27-btn--primary" href="{{ wa }}?text={{ c.message | url_encode }}" data-track-cta="bruno_grupo_empresa">{{ c.request }} ↗</a></div></div>
+{% if page.lang == 'es' %}{% include bruno-demo-es.html %}{% else %}{% include bruno-demo-en.html %}{% endif %}
+</div></section>
+<div id="especialistas">
+<section class="h27-section h27-section--alt" id="seo-transporte"><div class="container ag-pair">
+<header class="h27-section-head"><p class="eyebrow">03 · {{ c.seo }}</p><h2>{{ c.search }}</h2></header>
+<div class="copy"><p>{{ c.method }}</p><p>{{ c.audit }}</p><a class="h27-btn h27-btn--primary" data-track-cta="diagnostico_seo" href="{{ wa }}?text={{ c.seo_msg | url_encode }}">{{ c.ask }} ↗</a></div></div></section>
+<section class="h27-section" id="radar-portuario"><div class="container ag-pair">
+<header class="h27-section-head"><p class="eyebrow">04 · {{ c.freight }}</p><h2>{{ c.port }}</h2></header>
+<div class="copy"><p>{{ c.arrival }}</p><p>{{ c.estimate }}</p><a class="h27-btn h27-btn--primary" data-track-cta="radar_portuario" href="{{ wa }}?text={{ c.port_msg | url_encode }}">{{ c.port_cta }} ↗</a></div></div></section>
+</div>
+</main>
+{% include footer.html %}
+</body></html>

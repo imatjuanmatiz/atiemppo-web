@@ -12,16 +12,25 @@ for prefix in ('', '/en'):
     home = page(prefix)
     routes = [prefix + '/' + key + '/' for key in (
         'sicetac', 'workshop' if prefix else 'formacion-ia', 'consultoria',
-        'reportes', 'estado-vial', 'agentes')]
+        'reportes', 'agentes', 'atica')]
     for selector in ['#explorar nav a', '#herramientas .paso .acciones a']:
         assert [a['href'] for a in home.select(selector)] == routes, selector
     assert home.select_one('[data-track-cta="contacto_servicios"][href="#contacto"]')
+    if not prefix:
+        assert [a.get_text(strip=True) for a in home.select('#explorar nav a')][-2:] == ['Agentes y capacidades', 'ÁTICA · Red agéntica']
     for path in routes:
         detail = page(path)
         assert detail.select_one(f'.global-context-nav a[href="{prefix}/#explorar"]'), path
         for script in detail.select('script[type="application/ld+json"]'):
             json.loads(script.string)
-    assert page(prefix+'/agentes/').select_one('#especialistas')
+    agents = page(prefix+'/agentes/')
+    for anchor in ['vial-core','catalogo','especialistas','seo-transporte','radar-portuario']:
+        assert agents.find(id=anchor), anchor
+    assert agents.select_one(f'#vial-core a[href="{prefix}/estado-vial/"]')
+    assert agents.select_one('#vial-core a[href^="https://chat.whatsapp.com/"]')
+    assert agents.select_one('#vial-core a[href^="https://wa.me/573134503694"]')
+    assert page(prefix+'/atica/').select_one('#atica-sice')
+    assert page(prefix+'/estado-vial/').select_one(f'.global-context-nav a[href="{prefix}/agentes/"]')
     assert page(prefix+'/consultoria/').select_one('a[href="#contacto"][data-select-service="consultoria"]')
     for key in ('advice','talks','agents','courses','consulting','sicetac'):
         number = '573134503694' if key == 'sicetac' else '573188022396'
