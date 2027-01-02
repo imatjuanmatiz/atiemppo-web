@@ -25,6 +25,7 @@
 {% include header.html %}
 <main id="main-content"{% if ruta_directivos %} class="home-2027 ruta-directivos"{% endif %}>{% if ruta_directivos %}
   {% include ruta-directivos.html %}
+  {% include decision-cards.html topic="training" lang=page.lang personal=true %}
   {% include solicitud-ficha.html ruta="directivos" %}
   {% else %}
   <nav class="experience-context container" aria-label="{{ ec.context_label }}"><a href="{{ ec.prefix }}/experiencias/">{{ ec.title }}</a><span aria-hidden="true">/</span><span>{{ detail.label }}</span></nav>
