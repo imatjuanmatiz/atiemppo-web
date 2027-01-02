@@ -53,7 +53,7 @@ function acciones(f){
     if(r.status===429){estado.textContent='Ya recibimos esta solicitud o alcanzaste el límite de envíos. Revisa tu correo.';return}
     if(!r.ok)throw Error();
     const x=await r.json();
-    estado.textContent=x.envio==='aceptado'?'El servidor de correo aceptó el envío. Revisa tu bandeja de entrada y la carpeta de spam.':'Solicitud registrada. El envío está pendiente de revisión. Puedes descargar el PDF aquí.';
+    estado.textContent=x.envio==='aceptado'?'El servidor de correo aceptó el envío. Revisa tu bandeja de entrada y la carpeta de spam.':'Solicitud registrada. El PDF está en cola para envío. También puedes descargarlo aquí.';
    }catch{estado.textContent='No pudimos confirmar la solicitud. Descarga el reporte o escríbenos a juanmatiz@atiemppo.co.'}
   };email.focus()
  }
