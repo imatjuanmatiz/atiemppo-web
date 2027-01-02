@@ -94,18 +94,7 @@ translations:
 <body class="sicetac-page">
 {% include header.html %}
 <main id="main-content">
-  <section class="hero">
-    <div class="sicetac-wrap">
-      <nav aria-label="Breadcrumb">
-        <ol class="crumb">
-          <li><a href="/en/">Home</a></li>
-          <li><span aria-current="page">SICETAC</span></li>
-        </ol>
-      </nav>
-      <p class="kicker">Road freight in Colombia</p>
-      <h1>SICETAC: lookup, costs and reports</h1>
-    </div>
-  </section>
+  {% include sicetac-demo.html lang="en" guide=true %}
 
   <section class="seo-section" id="que-hacemos" aria-labelledby="que-hacemos-titulo">
     <div class="seo-wrap">
@@ -115,7 +104,7 @@ translations:
       <p class="alias">{{ site.data.sicetac.en.alias_line }}</p>
       <ul class="sicetac-actions">
         <li><a class="btn btn-primary" href="/en/sicetac-al-instante/">Look up SICETAC on the web</a></li>
-        <li><a class="btn btn-outline" href="{{ site.data.sicetac.whatsapp_url }}">Look up SICETAC on WhatsApp</a></li>
+        <li><a class="btn btn-outline" href="{{ site.data.sicetac.whatsapp_url_en }}">Look up SICETAC on WhatsApp</a></li>
       </ul>
       <ul class="sicetac-links">
         <li><a href="/en/sicetac-api/">SICETAC API</a></li>

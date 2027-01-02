@@ -1,8 +1,11 @@
+{% assign sice_direct = false %}
+{% if page.url == '/sicetac/' or page.url == '/en/sicetac/' or page.url == '/sicetac-al-instante/' or page.url == '/en/sicetac-al-instante/' %}{% assign sice_direct = true %}{% endif %}
 {%- assign footer_lang = include.lang | default: page.lang | default: 'es' -%}
 {%- assign footer_prefix = page.url | slice: 0, 4 -%}
 {%- if footer_prefix == '/en/' -%}{%- assign footer_lang = 'en' -%}{%- endif -%}
 {%- assign footer_nav = site.data.navigation[footer_lang] -%}
 {%- assign footer_copy = footer_nav.footer -%}
+{% assign sice_chat = site.data.sicetac.whatsapp_url %}{% if footer_lang == 'en' %}{% assign sice_chat = site.data.sicetac.whatsapp_url_en %}{% endif %}
 <footer class="global-footer" data-language="{{ footer_lang }}">
   <div class="global-footer-inner">
     <div class="global-footer-brand">
@@ -36,7 +39,7 @@
       <h2 class="global-footer-heading">{{ footer_copy.contact }}</h2>
       <ul class="global-footer-links">
         <li><a href="mailto:juanmatiz@atiemppo.co">juanmatiz@atiemppo.co</a></li>
-        <li><a href="{{ site.data.bruno_contact.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Bruno · {{ site.data.bruno_contact.display_phone }}</a></li>
+        {% if sice_direct %}<li><a href="{{ sice_chat }}">SICETAC · {{ site.data.sicetac.whatsapp_display }}</a></li>{% else %}<li><a href="{{ site.data.bruno_contact.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Bruno · {{ site.data.bruno_contact.display_phone }}</a></li>{% endif %}
         <li>Calle 146 #7-64 of. 401</li>
         <li>Bogotá, Colombia</li>
         <li><a href="/soporte/" hreflang="es">{{ footer_copy.support }}{% if footer_lang == 'en' %} <span class="global-footer-language">({{ footer_copy.spanish }})</span>{% endif %}</a></li>
@@ -49,7 +52,9 @@
     <a href="{{ footer_nav.prefix }}/llms.txt">llms.txt</a>
   </div>
 </footer>
-{% if include.portada_servicios %}
+{% if sice_direct %}
+<div class="bruno-menu bruno-menu--floating"><a class="bruno-link" href="{{ sice_chat }}" data-track-cta="sicetac_whatsapp_floating"><span><strong>SICETAC · WhatsApp ↗</strong><small>{% if footer_lang == 'en' %}Check a route{% else %}Consultar una ruta{% endif %}</small></span></a></div>
+{% elsif include.portada_servicios %}
   {% assign p = site.data.servicios_portada[footer_lang] %}
   {% assign h = site.data.home_2027[footer_lang] %}
   {% include whatsapp-portada.html %}

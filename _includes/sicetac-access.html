@@ -16,6 +16,6 @@
 <nav class="sicetac-access" aria-label="{{ access_label }}">
   <a class="sicetac-access-primary" href="https://sicealinstante.vercel.app/" hreflang="es">{{ web_label }} <span aria-hidden="true">↗</span></a>
   <a href="{{ roads_url }}">{{ roads_label }} <span aria-hidden="true">→</span></a>
-  <a href="https://wa.me/573134503694?text=Hola%2C%20quiero%20consultar%20SICETAC%20al%20Instante.%20Mi%20ruta%20es%3A">{{ whatsapp_label }} <span aria-hidden="true">↗</span></a>
+  <a href="{% if include.lang == 'en' %}{{ site.data.sicetac.whatsapp_url_en }}{% else %}{{ site.data.sicetac.whatsapp_url }}{% endif %}">{{ whatsapp_label }} <span aria-hidden="true">↗</span></a>
   <a href="https://clientes.atiemppo.com/clientes" hreflang="es">{{ portal_label }} <span aria-hidden="true">↗</span></a>
 </nav>

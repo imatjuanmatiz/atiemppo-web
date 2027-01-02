@@ -18,7 +18,9 @@
   const close = shell.querySelector('.at-dismiss');
   const lang = document.querySelector('.global-language');
   const langBase = lang?.href;
-  const chat = document.querySelectorAll('[data-chat-current],.global-footer-contact a[href^="https://wa.me/"]');
+  const chat = document.querySelectorAll('[data-chat-current]');
+  const general = chat[0]?.href;
+  const sicetac = document.querySelector('[data-chat-service="sicetac"]')?.href;
   const choices = Array.from(selector.options);
   const standalone = location.protocol === 'file:';
   const embedded = location.protocol === 'about:';
@@ -47,7 +49,8 @@
     submit.textContent = option.dataset.send;
     status.textContent = originalNote;
     chat.forEach(a => {
-      const url = new URL(a.href);
+      if (active === 'sicetac' && sicetac) { a.href = sicetac; return; }
+      const url = new URL(general);
       url.searchParams.set('text', option.dataset.whatsapp);
       a.href = url.href;
     });

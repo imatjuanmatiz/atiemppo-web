@@ -39,8 +39,21 @@
 .sc-map #sc-works text{font-size:24px;stroke-width:8}
 .sc-map #sc-works .num{font-size:23px;stroke:none}
 @media(max-width:840px){.sc-map svg{height:auto;max-height:335px}.sc-map #sc-cities text{font-size:34px}}
+#inicio .sc-intro h1{max-width:none;flex:1 1 450px;text-wrap:balance}
+.sicetac-page #inicio .sc-intro h1{font-size:clamp(32px,3.6vw,44px)}
+@media(max-width:840px){body.sice-reading .bruno-menu--floating:not(:focus-within){visibility:hidden}}
+#inicio .sc-whatsapp:hover{background:#05594f}
 </style>
-{% if include.lang == 'en' %}<div class="sc-intro"><h1>SICETAC <span>al Instante</span></h1><a class="sc-whatsapp" href="https://wa.me/573134503694?text=Hello%2C%20please%20check%20SICETAC%20for%20this%20route%3A">Ask SICETAC on WhatsApp <span aria-hidden="true">↗</span></a></div>{% else %}<div class="sc-intro"><h1>SICETAC <span>al Instante</span></h1><a class="sc-whatsapp" href="https://wa.me/573134503694?text=Hola%2C%20quiero%20consultar%20SICETAC%20al%20Instante.%20Mi%20ruta%20es%3A">Consultar SICETAC por WhatsApp <span aria-hidden="true">↗</span></a></div>{% endif %}
+{% assign english_demo = false %}{% if include.lang == 'en' %}{% assign english_demo = true %}{% endif %}
+{% if include.guide %}
+<nav aria-label="{% if english_demo %}Breadcrumb{% else %}Miga de pan{% endif %}"><ol class="crumb"><li>{% if english_demo %}<a href="/en/">Home</a>{% else %}<a href="/">Inicio</a>{% endif %}</li><li aria-current="page">SICETAC</li></ol></nav>
+{% endif %}
+<div class="sc-intro">
+{% if include.guide %}
+<h1>{% if english_demo %}SICETAC <span>freight costs in Colombia</span>{% else %}Consulta SICETAC <span>por ruta y vehículo</span>{% endif %}</h1>
+{% else %}<h1>SICETAC <span>al Instante</span></h1>{% endif %}
+<a class="sc-whatsapp" data-track-cta="sicetac_whatsapp_direct" href="{% if english_demo %}{{ site.data.sicetac.whatsapp_url_en }}{% else %}{{ site.data.sicetac.whatsapp_url }}{% endif %}">{% if english_demo %}Ask SICETAC on WhatsApp{% else %}Consultar SICETAC por WhatsApp{% endif %} <span aria-hidden="true">↗</span></a>
+</div>
 <div class="sc-stage">
 <div class="sc-chat">
 {% if include.lang == 'en' %}<div class="sc-head"><i>S</i><div><strong>SICETAC Instant · ATIEMPPO</strong><small>WhatsApp · Example from Jan 1, 2027</small></div></div>{% else %}<div class="sc-head"><i>S</i><div><strong>SICETAC Instant · ATIEMPPO</strong><small>WhatsApp · Ejemplo del 1 ene 2027</small></div></div>{% endif %}
@@ -111,11 +124,11 @@ function frame(now){t=(t+Math.min(.12,(now-last)/1000)*(t<5?2.5:t<10?1.75:1.4))%
 function sync(){cancelAnimationFrame(raf);prev=-1;draw();if(play&&visible){last=performance.now();raf=requestAnimationFrame(frame)}}
 btn[0].onclick=()=>{play=!play;sync()};btn[1].onclick=()=>{if(stage.getBoundingClientRect().top<72)window.scrollBy(0,stage.getBoundingClientRect().top-76);play=t<16&&!reduce.matches;t=t>=16?13:play?15:22;sync()};btn[2].onclick=()=>{t=0;play=true;sync()};
 reduce.onchange=()=>{play=false;t=13;sync()};
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(stage);sync()
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;document.body.classList.toggle('sice-reading',visible);sync()}).observe(stage);sync()
 })();
 </script>
-{% if include.lang == 'en' %}<nav aria-label="SICETAC and road updates" class="sicetac-access">{% else %}<nav aria-label="Accesos a SICETAC y novedades en vías" class="sicetac-access">{% endif %}
+{% unless include.guide %}{% if include.lang == 'en' %}<nav aria-label="SICETAC and road updates" class="sicetac-access">{% else %}<nav aria-label="Accesos a SICETAC y novedades en vías" class="sicetac-access">{% endif %}
 {% if include.lang == 'en' %}<a class="sicetac-access-primary" href="https://sicealinstante.vercel.app/" hreflang="es">Check a route online <span aria-hidden="true">↗</span></a>{% else %}<a class="sicetac-access-primary" href="https://sicealinstante.vercel.app/" hreflang="es">SICETAC al Instante en web <span aria-hidden="true">↗</span></a>{% endif %}
 {% if include.lang == 'en' %}<a href="/en/estado-vial/">Road updates <span aria-hidden="true">→</span></a>{% else %}<a href="/estado-vial/">Estado vial en web <span aria-hidden="true">→</span></a>{% endif %}
 {% if include.lang == 'en' %}<a href="https://clientes.atiemppo.com/clientes" hreflang="es">Open the ATIEMPPO portal <span aria-hidden="true">↗</span></a>{% else %}<a href="https://clientes.atiemppo.com/clientes" hreflang="es">Ir al portal ATIEMPPO <span aria-hidden="true">↗</span></a>{% endif %}
-</nav></section>
+</nav>{% endunless %}</section>

@@ -87,7 +87,9 @@
         {%- if option.id == bruno_context_option and bruno_context_message != '' -%}
           {%- assign option_message = bruno_context_message -%}
         {%- endif -%}
-        {%- if option.href -%}
+        {%- if option.id == 'sicetac' -%}
+      <a href="{% if bruno_lang == 'en' %}{{ site.data.sicetac.whatsapp_url_en }}{% else %}{{ site.data.sicetac.whatsapp_url }}{% endif %}">{{ option.label }} ↗</a>
+        {%- elsif option.href -%}
       <a href="{{ option.href }}">{{ option.label }}</a>
         {%- else -%}
       <a href="{{ site.data.bruno_contact.whatsapp_url }}?text={{ option_message | url_encode }}" target="_blank" rel="noopener noreferrer">{{ option.label }}</a>

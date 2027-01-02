@@ -8,7 +8,7 @@
     <div focusgroup="menu nomemory" aria-labelledby="bruno-trigger-floating">
       {% for op in p.contact.options %}
         {% if op[0] != '' and op[0] != 'sesion-red' %}
-          <a href="{{ site.data.bruno_contact.whatsapp_url }}?text={{ op[4] | url_encode }}" data-chat-service="{{ op[0] }}" target="_blank" rel="noopener noreferrer">{{ op[1] }}</a>
+          <a href="{% if op[0] == 'sicetac' %}{{ sice_chat }}{% else %}{{ site.data.bruno_contact.whatsapp_url }}?text={{ op[4] | url_encode }}{% endif %}" data-chat-service="{{ op[0] }}" target="_blank" rel="noopener noreferrer">{{ op[1] }}</a>
         {% endif %}
       {% endfor %}
       <a href="{{ h.hero.utility_url }}">{{ p.quick }}</a>
