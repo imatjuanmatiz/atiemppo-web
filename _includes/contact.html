@@ -2,6 +2,10 @@
 {% if include.lang == "en" %}
 <section class="contact{% if include.spotlight %} contact--spotlight{% endif %}" id="contacto"><div class="container"><div class="contact-panel">
       <div class="contact-copy">
+        {% if include.vision %}
+        <h2>{{ include.vision.prompt }}</h2>
+        <p>{{ include.vision.closing }}</p>
+        {% else %}
         <p class="eyebrow">Next step</p>
         <{% if page.layout == "contact" %}h1{% else %}h2{% endif %}>How can we help?</{% if page.layout == "contact" %}h1{% else %}h2{% endif %}>
         <p>Tell us the question, team or process you want to improve. We reply with a clear scope and recommended next step—no obligation.</p>
@@ -14,6 +18,7 @@
           </ul>
         </div>
         <p class="bruno-contact-description">{{ site.data.bruno_contact[include.lang].description }}</p>
+        {% endif %}
         <div class="contact-links">
           <a href="mailto:juanmatiz@atiemppo.co?subject=ATIEMPPO%20—%20proposal%20request">juanmatiz@atiemppo.co</a>
         </div>
@@ -29,6 +34,10 @@
 {% else %}
 <section class="contact{% if include.spotlight %} contact--spotlight{% endif %}" id="contacto"><div class="container"><div class="contact-panel">
       <div class="contact-copy">
+        {% if include.vision %}
+        <h2>{{ include.vision.prompt }}</h2>
+        <p>{{ include.vision.closing }}</p>
+        {% else %}
         <p class="eyebrow">Siguiente paso</p>
         <{% if page.layout == "contact" %}h1{% else %}h2{% endif %}>¿Qué te gustaría trabajar con nosotros?</{% if page.layout == "contact" %}h1{% else %}h2{% endif %}>
         <p>Cuéntanos qué quiere lograr tu equipo o qué decisión necesitas acelerar. Te respondemos con una propuesta clara de alcance y siguientes pasos.</p>
@@ -41,6 +50,7 @@
           </ul>
         </div>
         <p class="bruno-contact-description">{{ site.data.bruno_contact[include.lang].description }}</p>
+        {% endif %}
         <div class="contact-links">
           <a href="mailto:juanmatiz@atiemppo.co?subject=ATIEMPPO%20—%20propuesta%20workshop%20o%20consultor%C3%ADa">juanmatiz@atiemppo.co</a>
         </div>

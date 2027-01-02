@@ -20,9 +20,9 @@
 .cr output{display:block;color:#334964;text-align:center;font-size:16px;min-height:2em;margin-bottom:6px}
 @media(max-width:880px){.consult .consult-hero>div:first-child{display:contents}.consult .consult-hero{gap:16px}.consult .consult-hero #consult-hero-title{font-size:clamp(31px,6.4vw,44px)}.cr{order:1}.consult .consult-hero p.consult-definition{order:2;margin:0}.consult .consult-hero .consult-actions{order:3}.cr nav{grid-template-columns:repeat(3,1fr)}.cr nav button{font-size:12px;padding:2px}.cr header{align-items:start}.cr output{font-size:14px;min-height:3em}.cr figcaption{gap:5px}.cr small{font-size:11px}.cr canvas{height:180px}}
 </style>
-{% if page.lang == 'es' %}{% assign steps = 'Preguntar|Documentar|Contrastar|Analizar|Compartir|Crear' | split:'|' %}{% else %}{% assign steps = 'Ask|Document|Compare|Analyze|Share|Create' | split:'|' %}{% endif %}
+{% if page.lang == 'es' %}{% assign steps = 'Entender|Investigar|Contrastar|Evaluar|Acordar|Actuar' | split:'|' %}{% else %}{% assign steps = 'Define|Research|Compare|Assess|Agree|Act' | split:'|' %}{% endif %}
 <figure class="cr">
-<header><span>{% if page.lang == 'es' %}¿Cómo llegamos a un nuevo mercado?{% else %}How do we enter a new market?{% endif %}</span><small>{% if page.lang == 'es' %}Agentes de IA{% else %}AI agents{% endif %}</small></header>
-<canvas role="img" aria-label="{% if page.lang == 'es' %}Agentes conectan fuentes, comparan escenarios y ayudan al equipo a diseñar una red de distribución.{% else %}Agents connect sources, compare scenarios and help the team design a distribution network.{% endif %}"></canvas>
+<header><span>{% if page.lang == 'es' %}Cómo trabajan nuestros agentes con tu equipo{% else %}How our agents work with your team{% endif %}</span><small>{% if page.lang == 'es' %}Agentes de IA{% else %}AI agents{% endif %}</small></header>
+<canvas role="img" aria-label="{% if page.lang == 'es' %}Agentes conectan fuentes, comparan escenarios y ayudan al equipo a definir un plan de acción.{% else %}Agents connect sources, compare scenarios and help the team define an action plan.{% endif %}"></canvas>
 <output aria-live="off"></output>
 <figcaption><nav>{% for step in steps %}<button type="button">{{step}}</button>{% endfor %}</nav><button class="play" type="button">Ⅱ</button></figcaption></figure>

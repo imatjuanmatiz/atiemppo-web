@@ -1,19 +1,19 @@
 (()=>{
 const fig=document.querySelector('.cr'),canvas=fig.querySelector('canvas'),c=canvas.getContext('2d'),buttons=[...fig.querySelectorAll('nav button')],play=fig.querySelector('.play'),out=fig.querySelector('output'),es=document.documentElement.lang==='es',pref=matchMedia('(prefers-reduced-motion: reduce)');
 const copy=es?[
-['Demanda','¿Dónde?','Servicio','¿A qué clientes queremos llegar y en cuánto tiempo?'],
-['Pedidos','Tarifas','Entregas','Los agentes organizan pedidos, tarifas y tiempos de entrega en paralelo.'],
-['Red actual','Nueva bodega','Operador local','Comparamos las tres alternativas con los mismos pedidos y plazos.'],
-['Costo','Capacidad','Tiempo','Probamos qué cambia si crece la demanda o se alargan las esperas.'],
-['Comercial','Logística','Finanzas','Compartimos los hallazgos y ajustamos los supuestos con cada área.'],
-['Origen','Punto de apoyo','Clientes','Diseñamos juntos una prueba piloto y definimos cómo medir sus resultados.']
+['Prioridades','Decisión','Alcance','Acordamos qué decisión necesita tomar tu equipo y cómo medir el resultado.'],
+['Operación','Mercado','Estudios','Bruno coordina la búsqueda en fuentes que tu empresa autoriza y en estudios del sector.'],
+['Tu empresa','Sector','Región','Revisamos las definiciones y los períodos antes de comparar las cifras.'],
+['Impacto','Costo','Plazo','Evaluamos qué aporta cada alternativa y qué exige ponerla en marcha.'],
+['Equipo','Consultores','Dirección','Tu equipo cuestiona los supuestos y valida la recomendación con nosotros.'],
+['Responsables','Acciones','Seguimiento','Definimos el primer paso y cómo comprobar si la solución funciona.']
 ]:[
-['Demand','Where?','Service','Which customers do we want to reach and how quickly?'],
-['Orders','Rates','Deliveries','Agents organize orders, rates and delivery times in parallel.'],
-['Current network','New warehouse','Local operator','We compare all three options using the same orders and deadlines.'],
-['Cost','Capacity','Time','We test how higher demand or longer waits affect the decision.'],
-['Sales','Logistics','Finance','We share our findings and refine the assumptions with each team.'],
-['Origin','Local hub','Customers','Together we design a pilot and decide how to measure its results.']];
+['Priorities','Decision','Scope','We agree on the decision and how to measure success.'],
+['Operations','Markets','Studies','Bruno coordinates research using authorized sources and industry studies.'],
+['Company','Industry','Region','We check definitions and reporting periods before comparing figures.'],
+['Impact','Cost','Timing','We weigh the benefits and requirements of each option.'],
+['Team','Consultants','Leadership','We validate the assumptions with your team.'],
+['Owners','Actions','Review','We agree on the first step and how to track progress.']];
 const {sin,cos,PI,floor}=Math,tau=2*PI,clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x)),mix=(x,y,q)=>x+(y-x)*q;
 const blue='#204ee2',green='#087469',ink='#0b2346';
 let w,h,R,time=0,active=-1,playing=!pref.matches,visible=false,last,id;
