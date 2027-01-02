@@ -1,0 +1,95 @@
+---
+layout: default
+lang: es
+title: Radar Portuario Anticipado · 271 rutas | ATIEMPPO
+description: Explora cómo variaron los camiones y el pago al titular durante los 28 días posteriores a la llegada de graneleros a Buenaventura y Cartagena.
+permalink: /agentes/radar-portuario/
+---
+<style>
+#rp{max-width:1100px;margin:auto;padding:120px 5% 100px;color:#101a30;font:17px/1.55 'Instrument Sans',sans-serif}
+#rp h1{font:700 clamp(34px,5vw,58px)/1.06 'Instrument Sans',sans-serif;letter-spacing:-.045em;margin:20px 0}
+#rp p{max-width:780px;margin:12px 0;color:#40506b}
+#rp a{color:#174bcf;font-weight:600}
+#rp section{border:1px solid #d5ddea;border-radius:18px;padding:clamp(14px,3vw,32px);margin:24px 0;background:white}
+#rp .row{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+#rp label{flex:1 1 180px;min-width:0;font-size:14px;font-weight:600}
+#rp select,#rp button{font:inherit;color:inherit;background:white;border:1px solid #bac7db;border-radius:9px;padding:10px;cursor:pointer}
+#rp select{width:100%;margin-top:5px;font-size:16px}
+#rp button{font-size:14px}
+#rp button:hover{background:#edf3ff}
+#rp h2{font:700 24px/1.2 'Instrument Sans',sans-serif;margin:16px 0}
+#rp strong{font-size:30px;color:#143fb4;display:block}
+#rp small{display:block;font-size:14px;color:#455570}
+#rp #bars{display:flex;height:205px;background:linear-gradient(transparent 49.7%,#a9b6c9 49.7% 50.3%,transparent 50.3%);margin:14px 0 28px}
+#rp #bars button{position:relative;flex:1;border:0;padding:0;background:transparent;border-radius:3px}
+#rp #bars button:is(:hover,[aria-pressed=true]){background:#184ed516}
+#rp i{position:absolute;left:14%;width:72%;background:#8797ae;border-radius:2px}
+#rp [aria-pressed=true] i{background:#194fe0}
+#rp span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:12px}
+#rp input{width:100%;accent-color:#194fe0}
+#rp summary{cursor:pointer;font-weight:700}
+</style>
+<div id="rp">
+<a href="/agentes/#radar-portuario">← Agentes y capacidades</a>
+<h1>Radar Portuario Anticipado</h1>
+<p>Cuando un granelero anuncia su llegada, ¿en qué momento conviene preguntar por los retiros de carga? Explora cómo se movieron los camiones y los pagos en 271 rutas durante los 28 días siguientes al arribo.</p>
+<small>Estudio histórico · 1 de enero al 31 de octubre de 2026 · DIMAR y RNDC</small>
+<section aria-label="Explorador de rutas">
+<small>Casos destacados · Elige uno o arma tu consulta</small>
+<div class="row" id="cases"></div>
+<div class="row">
+<label>Puerto de salida<select id="port"><option>Buenaventura</option><option>Cartagena</option></select></label>
+<label>Destino<select id="dest"></select></label>
+<label>Indicador<select id="metric"><option value="camiones">Camiones distintos</option><option value="pago">Pago al titular (%)</option></select></label>
+</div>
+<h2 id="route"></h2>
+<small id="legend"></small>
+<div id="bars"></div>
+<label>Días después del arribo<input type="range" min="1" max="28" id="day"></label>
+<div aria-live="polite" id="reading"></div>
+</section>
+<h2>Cómo usar el radar en despacho</h2>
+<p>En Buenaventura observamos un promedio ajustado de 7,22 camiones adicionales hacia Candelaria el día 15. Si tu cliente espera un granelero, puedes preguntarle cuándo libera la mercancía y qué turnos tiene previstos. Confirma el arribo, el volumen y las citas antes de reservar vehículos.</p>
+<details><summary>Cómo calculamos las diferencias y la banda del 95 %</summary>
+<p>Tomamos como día cero el arribo real registrado por DIMAR. Comparamos días de salida del RNDC según hubiera llegado o no al menos un granelero al puerto el número de días seleccionado antes de la salida. Ajustamos por calendario y otras llegadas cercanas.</p>
+<p>Contamos cada placa una vez por ruta y día. Para el pago al titular usamos la mediana diaria de al menos diez pagos válidos de carga normal en vehículos 3S3 con una remesa de más de 10.200 kg. Las rutas sin muestra suficiente quedan sin estimación de pago.</p>
+<p>Las bandas aproximadas del 95 % consideran las múltiples rutas y días evaluados por indicador. Las diferencias son asociaciones históricas. Aún falta comprobar en otros períodos si permiten anticipar la demanda o el pago. El gráfico usa una escala propia para cada consulta.</p></details>
+<p><a href="https://wa.me/573188022396?text=Quiero%20revisar%20una%20ruta%20con%20el%20Radar%20Portuario">Revisar mi ruta con ATIEMPPO ↗</a></p>
+</div>
+<script src="/agentes/radar-portuario/serie.js"></script>
+<script>
+(()=>{
+const [port,dest,metric,day,bars,reading,route,legend,cases]=['port','dest','metric','day','bars','reading','route','legend','cases'].map(id=>document.getElementById(id));
+const fmt=x=>(x>0?'+':'')+x.toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2});
+function destinations(){
+ dest.replaceChildren(...Object.keys(serieRadar[port.value]).sort((a,b)=>a.localeCompare(b,'es')).map(n=>new Option(n,n)));
+}
+function draw(){
+ const data=serieRadar[port.value][dest.value][metric.value], unit=metric.value==='pago'?' %':' camiones';
+ route.textContent=port.value+' → '+dest.value;
+ bars.replaceChildren();
+ bars.hidden=!data;
+ bars.style.display=data?'flex':'none';
+ day.parentElement.hidden=!data;
+ legend.textContent=data?'Diferencia ajustada en'+unit+' · Arriba de la línea indica aumento y abajo, disminución.':'';
+ if(!data){reading.textContent='Sin muestra suficiente para estimar el pago. Consulta los camiones distintos.';return}
+ const max=Math.max(.01,...data.map(v=>v?Math.abs(v[0]):0));
+ data.forEach((v,j)=>{
+ const b=document.createElement('button'),n=j+1,x=v?.[0]||0;
+ b.title='Día '+n+' · '+(v?fmt(x)+unit:'Sin estimación');
+ b.setAttribute('aria-label',b.title);
+ b.innerHTML='<i style="'+(x<0?'top':'bottom')+':50%;height:'+Math.abs(x)*47/max+'%"></i>'+([1,7,14,21,28].includes(n)?'<span>'+n+'</span>':'');
+ b.onclick=()=>{day.value=n;read()};bars.append(b)
+ });read()
+}
+function read(){
+ const n=+day.value,v=serieRadar[port.value][dest.value][metric.value][n-1],u=metric.value==='pago'?' %':' camiones';
+ Array.from(bars.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===n-1));
+ reading.innerHTML='<b>Día '+n+'</b>'+(v?'<strong>'+fmt(v[0])+u+'</strong><small>Banda del 95 % de '+fmt(v[1])+' a '+fmt(v[2])+u+' · '+v[3]+' fechas con arribo previo y '+v[4]+' sin él.</small><p>'+(v[1]<=0&&v[2]>=0?'La banda incluye el cero. Los datos también son compatibles con que no haya cambio.':'La banda sugiere '+(v[0]>0?'un aumento':'una disminución')+' en el período estudiado.')+'</p>':' · Sin muestra suficiente para este día.');
+}
+for(const [p,d,m,n] of [[0,'Candelaria','camiones',15],[1,'Montería','camiones',13],[0,'Medellín','pago',1],[0,'Palmira','pago',11]]){
+ const b=document.createElement('button');b.textContent=d+' · día '+n;b.onclick=()=>{port.selectedIndex=p;destinations();dest.value=d;metric.value=m;day.value=n;draw()};cases.append(b)
+}
+port.onchange=()=>{destinations();draw()};dest.onchange=metric.onchange=draw;day.oninput=read;cases.firstChild.click()
+})();
+</script>
