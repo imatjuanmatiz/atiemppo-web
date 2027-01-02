@@ -1,0 +1,23 @@
+<style>
+#main-content .blog-hero{display:grid;grid-template-columns: .85fr 1.25fr;align-items:center;gap:3%;padding-block:clamp(28px,4vw,62px);background:white}
+.blog-copy h1 strong{display:block;color:#204ee2;font-weight:inherit}
+#main-content .blog-copy h1{font-size:clamp(34px,4.1vw,60px);letter-spacing:-.052em;line-height:1.04;color:#0b1526}
+#main-content .blog-copy p{font-size:clamp(16px,1.35vw,19px);line-height:1.5;margin-top:16px;color:#435470}
+#main-content .blog-copy .blog-archive-link a{color:#204ee2;font-weight:600;font-size:15px}
+.blog-loop{margin:0;min-width:0}
+.blog-loop canvas{display:block;width:100%;height:auto}
+.blog-loop figcaption{display:grid;grid-template-columns:1fr 42px 1fr;align-items:center;text-align:center;color:#0b1526;font:600 clamp(14px,1.3vw,18px) 'Instrument Sans',Arial}
+.blog-loop button{width:42px;height:42px;border-radius:50%;background:white;border:1px solid #bfcef9;color:#204ee2;font-size:16px;cursor:pointer}
+.blog-loop button:hover{background:#eef4ff}
+@media(max-width:820px){#main-content .blog-hero{grid-template-columns:1fr;gap:16px}.blog-copy{display:contents}#main-content .blog-copy h1,#main-content .blog-copy p{margin:0}.blog-copy .badge{justify-self:start}.blog-loop{grid-row:3;max-width:560px;justify-self:center;width:100%}.blog-copy h1 strong{display:inline}}
+</style>
+<figure class="blog-loop">
+{% if include.lang == 'es' %}
+<canvas width="2200" height="960" role="img" aria-label="Pulsos recorren un infinito que conecta una red de conocimiento con datos que se transforman de barras a líneas."></canvas>
+<figcaption>Conocimiento<button type="button" aria-label="Pausar animación">Ⅱ</button>Datos</figcaption>
+{% else %}
+<canvas width="2200" height="960" role="img" aria-label="Pulses travel along an infinity symbol linking a knowledge network to a chart that shifts from bars to lines."></canvas>
+<figcaption>Knowledge<button type="button" aria-label="Pause animation">Ⅱ</button>Data</figcaption>
+{% endif %}
+</figure>
+<script defer src="/assets/js/blog-infinito.js"></script>

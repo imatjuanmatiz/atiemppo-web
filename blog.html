@@ -164,11 +164,13 @@ footer{background:var(--navy-d);color:#cdd8e6;padding:56px 28px 34px;margin-top:
 
 <main id="main-content">
   <section class="blog-hero">
-    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="blog-copy">
     <div class="badge"><span class="dot"></span> Laboratorio en Vivo</div>
-    <h1>Avances, experimentos y aprendizajes.</h1>
-    <p>Piezas cortas que dan contexto al trabajo de ATIEMPPO: logística, conferencias, datos, IA aplicada, Reportes Vivos y más.</p>
+    <h1>El conocimiento <strong>en movimiento</strong></h1>
+    <p>Avances, experimentos y aprendizajes de ATIEMPPO sobre logística, datos e inteligencia artificial.</p>
     <p class="blog-archive-link"><a href="/blog/conferencias/">Notas de eventos y charlas</a></p>
+    </div>
+    {% include blog-infinito.html lang="es" %}
   </section>
 
   <div class="blog-main">

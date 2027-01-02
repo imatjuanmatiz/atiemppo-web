@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: "Entre recuerdos de España y conversaciones sobre inteligencia artificial"
 description: "Con Viviana y María Clemencia, del «¿se acuerdan?» al «¿se imaginan?» en una misma conversación."
 date: 2026-12-15 19:20:00 -0500
