@@ -1,0 +1,11 @@
+<aside class="report-newsletter" id="el-dato-logistico" aria-labelledby="newsletter-title">
+  <div>
+    <h2 id="newsletter-title">El Dato Logístico</h2>
+    {% if include.lang == 'en' %}
+    <p>Our Spanish-language newsletter takes a closer look at these reports. We explain what changed, what might account for it and what it means for your transport operation.</p>
+    {% else %}
+    <p>En nuestro boletín profundizamos en los reportes que encuentras aquí. Si sube el costo de una ruta, por ejemplo, revisamos cuánto pesan el combustible, los peajes y las horas de espera en ese cambio.</p>
+    {% endif %}
+  </div>
+  <a class="report-button" href="{{ site.data.sicetac.publication.url }}" hreflang="es" data-track-cta="reportes_el_dato">{% if include.lang == 'en' %}Read and subscribe in Spanish{% else %}Leer y suscribirme a El Dato Logístico{% endif %} <span aria-hidden="true">↗</span></a>
+</aside>

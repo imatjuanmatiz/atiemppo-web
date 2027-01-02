@@ -10,10 +10,10 @@ description: "Biblioteca pública de reportes vivos de El Dato Logístico y ATIE
 {% include analytics.html %}
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
-<title>Reportes de logística y transporte · RNDC y SICETAC | ATIEMPPO</title>
-<meta content="Análisis públicos de transporte, rutas, costos y SICETAC con fuentes, cortes y metodología. Explora reportes de ATIEMPPO y su aplicación empresarial." name="description"/>
-<meta content="Reportes de logística y transporte · RNDC y SICETAC | ATIEMPPO" property="og:title"/>
-<meta content="Análisis públicos de transporte, rutas, costos y SICETAC con fuentes, cortes y metodología. Explora reportes de ATIEMPPO y su aplicación empresarial." property="og:description"/>
+<title>Reportes Vivos de transporte · RNDC y SICETAC | ATIEMPPO</title>
+<meta content="Explora datos de transporte del RNDC y SICETAC, pregúntale a Bruno por una cifra y lee el análisis de cada tema en el boletín El Dato Logístico." name="description"/>
+<meta content="Reportes Vivos de transporte · RNDC y SICETAC | ATIEMPPO" property="og:title"/>
+<meta content="Explora datos de transporte del RNDC y SICETAC, pregúntale a Bruno por una cifra y lee el análisis de cada tema en el boletín El Dato Logístico." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://atiemppo.com/reportes/" property="og:url"/>
 <link href="https://atiemppo.com/reportes/" rel="canonical"/>
@@ -22,7 +22,7 @@ description: "Biblioteca pública de reportes vivos de El Dato Logístico y ATIE
 <link href="https://atiemppo.com/reportes/" hreflang="x-default" rel="alternate"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<meta content="Reportes de logística y transporte · RNDC y SICETAC | ATIEMPPO" name="twitter:title"/><meta content="Análisis públicos de transporte, rutas, costos y SICETAC con fuentes, cortes y metodología. Explora reportes de ATIEMPPO y su aplicación empresarial." name="twitter:description"/><script type="application/ld+json">{
+<meta content="Reportes Vivos de transporte · RNDC y SICETAC | ATIEMPPO" name="twitter:title"/><meta content="Explora datos de transporte del RNDC y SICETAC, pregúntale a Bruno por una cifra y lee el análisis de cada tema en el boletín El Dato Logístico." name="twitter:description"/><script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -31,6 +31,8 @@ description: "Biblioteca pública de reportes vivos de El Dato Logístico y ATIE
       "url": "https://atiemppo.com/reportes/",
       "name": "Reportes de logística y transporte",
       "inLanguage": "es",
+      "description": "Explora datos de transporte del RNDC y SICETAC, pregúntale a Bruno por una cifra y lee el análisis de cada tema en el boletín El Dato Logístico.",
+      "relatedLink": "https://www.eldatologistico.com",
       "isPartOf": {
         "@id": "https://atiemppo.com/#website"
       },
@@ -58,7 +60,9 @@ description: "Biblioteca pública de reportes vivos de El Dato Logístico y ATIE
   ]
 }</script><link href="/assets/css/seo-content.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/site-foundation.css?v=20261021"/>
-<link rel="stylesheet" href="/assets/css/report-explorer.css"/>
+<link rel="stylesheet" href="/assets/css/report-explorer.css?v=20270102-eld"/>
+<meta property="og:image" content="https://atiemppo.com/assets/images/bruno-andes.webp"/>
+<link rel="alternate" type="text/plain" title="Reportes Vivos · Índice para IA" href="/reportes/llms.txt"/>
 </head>
 <body class="report-library-page">
 {% include header.html translation="/en/reportes/" %}
@@ -73,6 +77,7 @@ description: "Biblioteca pública de reportes vivos de El Dato Logístico y ATIE
       <a class="report-text-link" href="/reportes/definiciones/">Definiciones de los reportes RNDC y SICETAC</a>
     </div>
     {% include reportes-onda.html %}
+    {% include report-newsletter.html lang="es" %}
   </header>
 
   {% include report-explorer.html lang="es" %}
