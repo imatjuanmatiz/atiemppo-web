@@ -1,0 +1,22 @@
+<style>
+.home-2027 .h27-hero:has(.ws-network){background:white;padding-block:clamp(30px,4.6vw,78px)}
+.home-2027 #ws-hero-title{font-size:clamp(36px,3.8vw,59px);letter-spacing:-.052em;line-height:1.055;text-wrap:balance}
+#ws-hero-title span{display:block;color:#204ee2}
+.ws-network{margin:0;width:100%;min-width:0;align-self:center}
+.ws-network canvas{width:100%;height:auto;display:block}
+.ws-network figcaption{display:flex;align-items:center;gap:12px;font:600 clamp(14px,1.15vw,17px)/1.3 "Instrument Sans",Arial;color:#0b1526;min-height:60px}
+.ws-network button{border:1px solid #a9bfe9;border-radius:50%;width:44px;height:44px;flex:none;background:white;color:#204ee2;font-size:17px;cursor:pointer}
+.ws-network button:focus-visible,.ws-network button:hover{outline:2px solid #204ee2;outline-offset:2px}
+.ws-network figcaption div{flex:1}
+.ws-network progress{appearance:none;display:block;width:100%;height:3px;border:none;background:#dbe7fa;margin-top:10px;accent-color:#204ee2}
+.ws-network progress::-webkit-progress-bar{background:#dbe7fa}
+.ws-network progress::-webkit-progress-value{background:#204ee2}
+.ws-examples{max-width:760px;margin:44px auto 0}
+#trayectoria{border-top:1px solid #dae4f5}
+@media(max-width:880px){.home-2027 .h27-hero-grid:has(.ws-network){display:flex;flex-direction:column;gap:10px}.home-2027 .h27-hero-grid:has(.ws-network)>div:first-child{display:contents}.ws-network{max-width:590px;order:2}.home-2027 .h27-hero-grid:has(.ws-network) :is(.eyebrow,h1){order:1;width:100%}.home-2027 .h27-hero-grid:has(.ws-network) :is(.h27-hero-lead,.h27-hero-actions,.h27-hero-utility,.h27-proof-strip){order:3;width:100%}.home-2027 .h27-hero-grid:has(.ws-network) .eyebrow{margin-bottom:0}.ws-network figcaption{gap:8px}.home-2027 #ws-hero-title{font-size:clamp(32px,6.6vw,48px)}}
+</style>
+<figure class="ws-network">
+<canvas width="1440" height="1000" role="img" aria-label="{% if include.lang == 'en' %}A wave of data becomes a cost chart, a route and a report linked by a pulsing network.{% else %}Una onda de datos se transforma en un gráfico de costos, una ruta y un informe conectados por una red que se ilumina.{% endif %}"></canvas>
+<figcaption><button type="button" aria-label="{% if include.lang == 'en' %}Pause{% else %}Pausar{% endif %}">Ⅱ</button><div><span></span><progress aria-hidden="true" max="20" value="0"></progress></div><button type="button" aria-label="{% if include.lang == 'en' %}Replay{% else %}Repetir{% endif %}">↻</button></figcaption>
+</figure>
+<script defer src="/assets/js/taller-conocimiento.js?v=malla"></script>
