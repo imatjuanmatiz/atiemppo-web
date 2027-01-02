@@ -4,6 +4,8 @@
   if (!form) return;
   var en = document.documentElement.lang === "en";
   var service = form.querySelector('[name="servicio"]');
+  var fixed = form.querySelector("[data-consulting-lead]");
+  if (fixed) service = null;
   var message = form.querySelector('[name="mensaje"]');
   var help = document.getElementById("contact-message-help");
   var submitButton = form.querySelector('button[type="submit"]');
@@ -35,6 +37,11 @@
 
   form.addEventListener("formdata", function (event) {
     if (typeof window.atiemppoContactOrigin === "function") event.formData.set("origen", window.atiemppoContactOrigin());
+    if (fixed) {
+      var note = (event.formData.get("mensaje") || "").trim();
+      event.formData.set("mensaje", fixed.dataset.consultingLead + (note ? "\n\n" + note : ""));
+      return;
+    }
     if (!service || !service.value) return;
     var label = service.options[service.selectedIndex].text;
     event.formData.set("mensaje", (en ? "Service: " : "Servicio: ") + label + "\n\n" + (event.formData.get("mensaje") || ""));

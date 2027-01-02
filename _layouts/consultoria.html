@@ -62,29 +62,38 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/assets/css/consultoria-vision.css">
+  <link rel="stylesheet" href="/assets/css/consultoria-vision.css?v=2">
   <script defer src="/assets/js/consultoria-red.js?v=vision27"></script>
 </head>
 <body>
   {% include header.html lang=page.lang %}
   <main class="home-2027 consult vision" id="main-content">
-    <section class="container cv-pair" aria-labelledby="consult-hero-title">
-      <div>
-        <p class="cv-label">{{ copy.kicker }}</p>
-        <h1 class="cv-title" id="consult-hero-title">{{ copy.title }} <span>{{ copy.accent }}</span></h1>
-        <p class="cv-text cv-lead">{{ copy.intro }}</p>
-        <p class="cv-text">{{ copy.supporting }}</p>
-        <div class="cv-actions">
-          <a class="h27-btn h27-btn--primary" data-select-service="consultoria" data-track-cta="consultoria_hero_cta" href="#contacto">{{ copy.cta }} →</a>
-          <a class="h27-link" href="#paradigma">{{ copy.more }} ↓</a>
+    <section class="container cv-opening" aria-labelledby="consult-hero-title">
+      <div class="cv-pair">
+        <div>
+          <p class="cv-label">{{ copy.kicker }}</p>
+          <h1 class="cv-title" id="consult-hero-title">{{ copy.title }} <span>{{ copy.accent }}</span></h1>
+        </div>
+        <div>
+          <p class="cv-text cv-lead">{{ copy.intro }}</p>
+          <div class="cv-actions">
+            <a class="h27-btn h27-btn--primary" data-select-service="consultoria" data-track-cta="consultoria_hero_cta" href="#contacto">{{ copy.cta }} →</a>
+            <a class="h27-link" href="#paradigma">{{ copy.more }} ↓</a>
+          </div>
         </div>
       </div>
-      <img class="cv-photo" src="/assets/images/bruno-reunion.webp" srcset="/assets/images/bruno-reunion-704.webp 704w, /assets/images/bruno-reunion.webp 1122w" sizes="(max-width:820px) 90vw, 440px" width="1122" height="1402" fetchpriority="high" alt="{{ copy.alt | escape }}">
+      {% include consultoria-red.html %}
     </section>
     <section class="cv-proof">
       <div class="container cv-pair">
-        <div><strong>{{ copy.history }}</strong><p class="cv-text cv-lead">{{ copy.history_sub }}</p></div>
-        <div><p class="cv-text">{{ copy.biography }}</p><a class="h27-link" href="{{ nav.prefix }}/quienes-somos/">{{ copy.profile }} →</a></div>
+        <div>
+          <strong>{{ copy.history }}</strong>
+          <p class="cv-text cv-lead">{{ copy.history_sub }}</p>
+          <p class="cv-text">{{ copy.biography }}</p>
+          <p class="cv-text">{{ copy.supporting }}</p>
+          <a class="h27-link" href="{{ nav.prefix }}/quienes-somos/">{{ copy.profile }} →</a>
+        </div>
+        <img class="cv-photo" src="/assets/images/bruno-reunion.webp" srcset="/assets/images/bruno-reunion-704.webp 704w, /assets/images/bruno-reunion.webp 1122w" sizes="(max-width:820px) 90vw, 440px" width="1122" height="1402" loading="lazy" alt="{{ copy.alt | escape }}">
       </div>
     </section>
     <section class="container cv-method" id="paradigma">
@@ -92,7 +101,6 @@
         <h2 class="cv-heading">{{ copy.approach }}</h2>
         <div><p class="cv-text">{{ copy.value }}</p><p class="cv-text">{{ copy.cost }}</p></div>
       </div>
-      {% include consultoria-red.html %}
     </section>
     <section class="cv-context cv-section" id="lineas">
       <div class="container">
@@ -111,6 +119,6 @@
     {% include contact.html lang=page.lang spotlight=true default_service="consultoria" vision=copy %}
   </main>
   {% include footer.html lang=page.lang %}
-  <script src="/assets/js/contact.js?v=20270102" defer></script>
+  <script src="/assets/js/contact.js?v=20270102-lead" defer></script>
 </body>
 </html>

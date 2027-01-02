@@ -1,0 +1,22 @@
+{% assign english = false %}{% if include.lang == 'en' %}{% assign english = true %}{% endif %}
+<input type="hidden" name="servicio" id="contact-service" value="consultoria"
+       data-consulting-lead="{% if english %}Request for AI-accelerated consulting{% else %}Solicitud de consultoría acelerada con IA{% endif %}">
+<div class="form-row">
+  <div class="field">
+    <label for="contact-name">{% if english %}Name{% else %}Nombre{% endif %}</label>
+    <input id="contact-name" name="nombre" type="text" autocomplete="name" maxlength="200" required>
+  </div>
+  <div class="field">
+    <label for="contact-company">{% if english %}Company{% else %}Empresa{% endif %}</label>
+    <input id="contact-company" name="empresa" type="text" autocomplete="organization" maxlength="400" required>
+  </div>
+</div>
+<div class="field">
+  <label for="contact-email">{% if english %}Email{% else %}Correo electrónico{% endif %}</label>
+  <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+</div>
+<div class="field">
+  <label for="contact-message">{% if english %}Comments (optional){% else %}Comentarios (opcional){% endif %}</label>
+  <textarea id="contact-message" name="mensaje" rows="3" maxlength="15000" placeholder="{% if english %}Tell us how we can help with AI-accelerated consulting.{% else %}Cuéntanos cómo podemos ayudarte con una consultoría acelerada con IA.{% endif %}"></textarea>
+</div>
+<button class="btn btn-primary" type="submit">{% if english %}Request a call{% else %}Quiero que me contacten{% endif %}</button>
