@@ -28,10 +28,30 @@ permalink: /agentes/radar-portuario/
 #rp span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:12px}
 #rp input{width:100%;accent-color:#194fe0}
 #rp summary{cursor:pointer;font-weight:700}
+#rp .portrow{display:grid;grid-template-columns:32% 1fr 52px;gap:8px;align-items:center;font-size:14px;margin:14px 0}
+#rp .portrow>div{background:#f2f5fa}
+#rp .portrow div{height:17px;border-radius:3px}
+#rp .portrow>div>div{background:#a6c0fc}
+#rp .portrow>div>div>div{background:#163da3}
+#rp #rp-age:not(:empty){background:#fff1cc;color:#633900;padding:10px}
 </style>
 <div id="rp">
 <a href="/agentes/#radar-portuario">← Agentes y capacidades</a>
 <h1>Radar Portuario Anticipado</h1>
+<p>Revisa las llegadas previstas en los puertos de Colombia y consulta cuándo se ha movido más carga por carretera después del arribo de un granelero.</p>
+<a href="#historico">Ir al estudio de 271 rutas ↓</a>
+{% include radar-diario.html %}
+<script>
+(()=>{
+const age=document.querySelector('#rp-age');
+function checkDate(){
+const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Bogota'});
+age.textContent=today!==age.dataset.date?'Este corte corresponde a una fecha anterior. La agenda de hoy está pendiente de actualización.':'';
+}
+checkDate();setInterval(checkDate,60000)
+})();
+</script>
+<h2 id="historico" style="scroll-margin-top:110px">Después del arribo · 271 rutas</h2>
 <p>Cuando un granelero anuncia su llegada, ¿en qué momento conviene preguntar por los retiros de carga? Explora cómo se movieron los camiones y los pagos en 271 rutas durante los 28 días siguientes al arribo.</p>
 <small>Estudio histórico · 1 de enero al 31 de octubre de 2026 · DIMAR y RNDC</small>
 <section aria-label="Explorador de rutas">
