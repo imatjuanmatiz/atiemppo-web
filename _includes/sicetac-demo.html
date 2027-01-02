@@ -8,21 +8,21 @@
 .sc-intro h1 span{color:#204ee2}
 #inicio .sicetac-access{margin:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 #inicio .sicetac-access a{font-size:14px}
-#inicio .sc-whatsapp{background:#087469;color:white;border-radius:9px;padding:12px;text-decoration:none;font-weight:650;font-size:15px}
+#inicio .sc-whatsapp{background:#056358;color:white;border-radius:9px;padding:12px;text-decoration:none;font-weight:650;font-size:15px}
 .sc-stage,.sc-stage *{box-sizing:border-box}.sc-stage{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3%;background:#f2f6fe;border-radius:24px;padding:26px 4%;position:relative;isolation:isolate}
 .sc-chat{background:#0b151c;color:#f3f8fa;border-radius:21px;box-shadow:0 14px 32px #0c23392b;overflow:hidden;font-size:15px;line-height:1.32;min-width:0}
 .sc-head,.sc-foot{display:flex;gap:12px;align-items:center;background:#1c2a33;padding:13px 18px}
 .sc-head i{background:#087469;border-radius:50%;padding:9px 12px;font:700 17px Arial;color:white}
-.sc-head small,.sc-msg small{display:block;color:#bfd0d6;font-size:13px}
+.sc-head small,.sc-msg small{display:block;color:#e0eef4;font-size:13px}
 .sc-body{padding:14px;min-height:354px;background:radial-gradient(#ffffff0b 1px,transparent 1px) 0 0/13px 13px}
 .sc-q{margin-left:auto;background:#075846;width:fit-content;border-radius:13px 2px 13px 13px;padding:10px 12px}
-.sc-q small{color:#abdfed;margin-left:10px}
+.sc-q small{color:#ecfffa;margin-left:10px}
 .sc-msg{background:#202f39;border-radius:2px 12px 12px;margin:10px 6% 0 0;padding:12px}
 .sc-msg b{color:#8ee5c6}
 .sc-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-variant-numeric:tabular-nums;margin:7px 0;font-size:clamp(13px,1.35vw,16px)}
 .sc-prices span{display:flex;flex-direction:column}
 .sc-road{margin:10px 0;padding-left:18px;line-height:1.6}
-.sc-foot{font-size:14px;justify-content:space-between;color:#b7cbd3;min-height:52px}
+.sc-foot{font-size:14px;justify-content:space-between;color:#dfedf3;min-height:52px}
 .sc-foot button{border:none;background:transparent;color:white;font:inherit;cursor:pointer;padding:5px}
 .sc-map svg{display:block;width:100%;max-height:445px}
 .sc-map{min-width:0;text-align:center;color:#405778;font-size:13px}
@@ -72,9 +72,16 @@
 <a class="sc-whatsapp sc-lab" href="https://sicetac-lab.vercel.app/" target="_blank" rel="noopener">{% if english_demo %}Simulate in SICETAC Lab (ES){% else %}Simular en SICETAC Lab{% endif %} ↗</a>
 </div>
 </div>
+{% if include.guide %}<div class="at-decisions" style="width:100%;margin:32px auto">{% if english_demo %}<h2>SICETAC: from data to transport decisions</h2>
+<p>We study Colombian trucking costs alongside freight records from the National Freight Registry (RNDC). We use that research to build tools for carriers, shippers, logistics operators and planners.</p>
+<p>Start with a reference cost on WhatsApp. Then test scenarios, review a freight budget, track costs over time or connect the data to your own systems and AI agents.</p>
+{% else %}<h2>SICETAC: del dato a las decisiones de transporte</h2>
+<p>En ATIEMPPO estudiamos cómo cambian los costos del transporte de carga en Colombia y los contrastamos con los registros del RNDC. Con ese conocimiento creamos herramientas para transportadores, generadores de carga, operadores logísticos y equipos de planeación.</p>
+<p>Puedes empezar por el costo de referencia de un viaje en WhatsApp y pasar a simular escenarios, analizar un presupuesto completo, seguir la evolución de los costos o conectar los datos con tus sistemas y agentes de IA.</p>
+{% endif %}</div>{% endif %}
 <div class="sc-stage">
 <div class="sc-chat">
-{% if include.lang == 'en' %}<div class="sc-head"><i>S</i><div><strong>SICETAC Instant · ATIEMPPO</strong><small>WhatsApp · Example from Jan 1, 2027</small></div></div>{% else %}<div class="sc-head"><i>S</i><div><strong>SICETAC Instant · ATIEMPPO</strong><small>WhatsApp · Ejemplo del 1 ene 2027</small></div></div>{% endif %}
+{% if include.lang == 'en' %}<div class="sc-head"><i>S</i><div><strong>SICETAC Instant · ATIEMPPO</strong><small>WhatsApp · Example from Jan 1, 2027</small></div></div>{% else %}<div class="sc-head"><i>S</i><div><strong>SICETAC al Instante · ATIEMPPO</strong><small>WhatsApp · Ejemplo del 1 ene 2027</small></div></div>{% endif %}
 <div class="sc-body">
 {% if include.lang == 'en' %}<div class="sc-q"><span>Bogotá to Barranquilla</span><small>9:36 a. m. ✓✓</small></div>{% else %}<div class="sc-q"><span>Bogotá a Barranquilla</span><small>9:36 a. m. ✓✓</small></div>{% endif %}
 {% if include.lang == 'en' %}<div class="sc-wait sc-msg">Typing…</div>{% else %}<div class="sc-wait sc-msg">Escribiendo…</div>{% endif %}
@@ -105,7 +112,7 @@
 </g><g id="sc-works"><g class="sc-label"><path d="M207.19772999999986 96.95787000000003 L310 60" fill="none" stroke="#ab5a00" stroke-width="2.4"></path><circle class="halo" cx="207.19772999999986" cy="96.95787000000003" fill="#ff9700" opacity=".45"></circle><circle cx="207.19772999999986" cy="96.95787000000003" fill="#dc7200" r="6" stroke="white" stroke-width="1.6"></circle><circle cx="325" cy="60" fill="#995200" r="17"></circle><text class="num" text-anchor="middle" x="325" y="68">1</text><text x="350" y="68">Bosconia – El Copey</text></g><g class="sc-label"><path d="M225.2085699999998 129.47542333333334 L310 170" fill="none" stroke="#ab5a00" stroke-width="2.4"></path><circle class="halo" cx="225.2085699999998" cy="129.47542333333334" fill="#ff9700" opacity=".45"></circle><circle cx="225.2085699999998" cy="129.47542333333334" fill="#dc7200" r="6" stroke="white" stroke-width="1.6"></circle><circle cx="325" cy="170" fill="#995200" r="17"></circle><text class="num" text-anchor="middle" x="325" y="178">2</text><text x="350" y="178">San Roque – La Loma</text></g><g class="sc-label"><path d="M216.16612 109.76657 L310 115" fill="none" stroke="#ab5a00" stroke-width="2.4"></path><circle class="halo" cx="216.16612" cy="109.76657" fill="#ff9700" opacity=".45"></circle><circle cx="216.16612" cy="109.76657" fill="#dc7200" r="6" stroke="white" stroke-width="1.6"></circle><circle cx="325" cy="115" fill="#995200" r="17"></circle><text class="num" text-anchor="middle" x="325" y="123">3</text><text x="350" y="123">La Loma – Bosconia</text></g></g></svg>
 {% if include.lang == 'en' %}Illustrative route · GraphHopper · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{% else %}Trazado ilustrativo · GraphHopper · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{% endif %}
 </div></div>
-{% if include.lang == 'en' %}<div class="sc-note">WhatsApp example from January 1, 2027. Official SICETAC uses December 2026 inputs (including route tolls for that cut), January 2027 is a provisional simulation, and the estimated market rate averages October–November 2026.</div>{% else %}<div class="sc-note">Recreación de una consulta por WhatsApp del 1 de enero de 2027. El SICETAC oficial corresponde al corte de diciembre de 2026 (peajes vigentes a ese corte), enero de 2027 es una simulación provisional y el valor en plaza estimado promedia octubre–noviembre de 2026. {% unless include.guide %}<a href="/sicetac-al-instante/manual/" style="color:#204ee2;font-weight:600;text-decoration:underline">Ver el manual con más ejemplos de consulta →</a>{% endunless %}</div>{% endif %}
+{% if include.lang == 'en' %}<div class="sc-note">Illustrative WhatsApp recreation from January 1, 2027. Official SICETAC uses December 2026 inputs (including route tolls for that cut), January 2027 is a provisional simulation, and the estimated market rate averages October–November 2026.</div>{% else %}<div class="sc-note">Recreación de una consulta por WhatsApp del 1 de enero de 2027. El SICETAC oficial corresponde al corte de diciembre de 2026 (peajes vigentes a ese corte), enero de 2027 es una simulación provisional y el valor en plaza estimado promedia octubre–noviembre de 2026. {% unless include.guide %}<a href="/sicetac-al-instante/manual/" style="color:#204ee2;font-weight:600;text-decoration:underline">Ver el manual con más ejemplos de consulta →</a>{% endunless %}</div>{% endif %}
 <script>
 (()=>{
 const stage=document.querySelector('.sc-stage'),get=s=>stage.querySelector(s),line=get('#sc-line'),len=line.getTotalLength(),btn=stage.querySelectorAll('button'),reduce=matchMedia('(prefers-reduced-motion: reduce)');

@@ -112,6 +112,7 @@ tags:
 <main id="main-content">
   {% include sicetac-demo.html lang="es" guide=true %}
 
+  {% include decision-cards.html topic="cost" lang="es" %}
   <section class="seo-section" id="que-hacemos" aria-labelledby="que-hacemos-titulo">
     <div class="seo-wrap">
       <h2 id="que-hacemos-titulo">Cómo comparar el costo de un viaje de carga</h2>
@@ -121,25 +122,11 @@ tags:
     </div>
   </section>
 
-  <section class="seo-section seo-soft" id="siguiente-paso" aria-labelledby="siguiente-paso-titulo">
-    <div class="seo-wrap">
-      <h2 id="siguiente-paso-titulo">Siguiente paso según lo que necesitas</h2>
-      <ul class="sicetac-links">
-        <li><a href="/sicetac-al-instante/">Consultar una ruta puntual ahora (SICETAC al Instante)</a></li>
-        <li><a href="/indices-sicetac/">Analizar una red de rutas e Índice SICETAC</a></li>
-        <li><a href="/base-completa-sicetac/">Solicitar la Base completa SICETAC</a></li>
-        <li><a href="/sicetac-api/">Integrar consultas con la API SICETAC</a></li>
-        <li><a href="/consultoria/">Consultoría acelerada con IA</a></li>
-        <li><a href="/workshop/">Workshop de IA para equipos</a></li>
-        <li><a href="/sesion-personalizada/">Entrenamiento en IA para ejecutivos y directivos</a></li>
-      </ul>
-    </div>
-  </section>
 
   <section class="seo-section seo-soft" id="reportes" aria-labelledby="reportes-titulo">
     <div class="seo-wrap">
       <h2 id="reportes-titulo">Reportes vivos</h2>
-      <p>Informes públicos de ATIEMPPO sobre SICETAC. Entran en esta lista cuando el catálogo les marca el tema <code>sicetac</code>, así que se actualiza con los datos y no con un texto fijo.</p>
+      <p>Revisa la fuente y el período de cada reporte antes de comparar corredores.</p>
       {% assign sicetac_reports = site.data.reportes | where_exp: "item", "item.topics contains 'sicetac'" | sort: "updated_at" | reverse %}
       {% if sicetac_reports.size > 0 %}
       <ul class="sicetac-list">
@@ -165,7 +152,7 @@ tags:
   <section class="seo-section" id="articulos" aria-labelledby="articulos-titulo">
     <div class="seo-wrap">
       <h2 id="articulos-titulo">Artículos sobre SICETAC</h2>
-      <p>Notas en español, de la más reciente a la más antigua. <code>sicetac</code> es la etiqueta canónica. Una nota también entra si lleva alguna de las formas en que la gente escribe la búsqueda.</p>
+      <p>Lecturas recientes sobre costos y cambios en el transporte de carga.</p>
       {% assign spanish_posts = site.posts | where_exp: "post", "post.lang != 'en'" %}
       <ul class="sicetac-list">
         {% assign shown_posts = 0 %}
@@ -187,7 +174,7 @@ tags:
         {% endfor %}
       </ul>
       {% if shown_posts == 0 %}
-      <p>Todavía no hay notas con la etiqueta sicetac. El archivo completo está en <a href="/blog/">el blog</a>.</p>
+      <p>Pronto encontrarás más artículos sobre costos. El archivo completo está en <a href="/blog/">el blog</a>.</p>
       {% endif %}
     </div>
   </section>

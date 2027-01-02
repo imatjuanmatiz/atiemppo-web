@@ -6,7 +6,13 @@ let visible=false;
 
 const canvas=scene.querySelector('canvas'), c=canvas.getContext('2d');
 if(!c)return;
-c.scale(1.6,1.6);
+const compact=matchMedia('(max-width: 760px)').matches;
+if(compact){canvas.width=1000;canvas.height=563}
+c.scale(canvas.width/1000,canvas.height/563);
+const backdrop=document.createElement('canvas');
+backdrop.width=canvas.width;backdrop.height=canvas.height;
+const backdropCtx=backdrop.getContext('2d');
+let cachedPhase=-1;
 const play=scene.querySelector('button');
 let seed=745;
 const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
@@ -177,23 +183,32 @@ function network(t){
   c.strokeText(name,x,y+39);label(name,x,y+39,22,ink,'center');
  });
 }
+// Cache the settled landscape or network. Pulses and route labels stay live.
 function render(t){
  c.fillStyle='#fff';c.fillRect(0,0,1000,563);
  const m=smooth((t-5.6)/4.2)*(opened||advance>0?1:1-smooth((t-16.1)/2.9));
  const intro=smooth(t/1.45), graph=smooth((m-.64)/.36);
+ const phase=m===1?1:m===0&&t>=.5?0:-1;
+ if(phase>=0&&phase===cachedPhase){
+  c.drawImage(backdrop,0,0,1000,563);
+ }else{
  c.globalAlpha=1-smooth(m*2);
  const glow=c.createRadialGradient(816,119,15,816,119,107);
  glow.addColorStop(0,'#ffb97166');glow.addColorStop(1,'#ffda9400');circle(816,119,107,glow);
  const sun=c.createLinearGradient(0,93,0,145);sun.addColorStop(0,'#ed6937');sun.addColorStop(1,'#ffb35d');circle(816,119,25,sun);
  c.globalAlpha=1;
- for(const p of particles){
+ for(let idx=0;idx<particles.length;idx+=compact?2:1){
+  const p=particles[idx];
   const q=smooth((m-p.lag)/.57), wave=4*q*(1-q), scatter=wave+(1-intro)*(1-smooth(t*2));
   const x=p.x+(p.tx-p.x)*q+scatter*(p.dx+32*sin(t+p.y*.03));
   const y=p.y+(p.ty-p.y)*q+scatter*(p.dy+23*cos(p.x*.04+t));
   const opacity=.07+.3*p.v;
   c.globalAlpha=(.82+ .15*sin(p.x+p.y+t))*(1-q)+q*opacity;
-  c.drawImage(atlas,p.ch,(q>.62?4:p.k)*24,20,20,x,y,8,8);
+  c.drawImage(atlas,p.ch,(q>.62?4:p.k)*24,20,20,x,y,compact?11:8,compact?11:8);
  }
+ if(phase>=0){backdropCtx.drawImage(canvas,0,0);cachedPhase=phase}
+ }
+ c.globalAlpha=1;
  network(t);
  const progress=smooth((t-.55)/4.95);
  c.globalAlpha=1-smooth(m*3);
@@ -299,8 +314,11 @@ observer.observe(area);observer.observe(canvas);observer.observe(document.queryS
 document.fonts.ready.then(layout);
 
 function tick(now){
+ if(playing&&visible&&now!==prev&&now-prev<(compact?32:22)){
+  id=requestAnimationFrame(tick);return
+ }
  if(playing&&!document.hidden){
-  const dt=Math.min(.1,(now-prev)/1000);
+  const dt=Math.max(0,Math.min(.1,(now-prev)/1000));
   time+=dt*(opened&&time<9.8?Math.min(6,1+(9.8-time)*1.7):1);
   if(opened&&time>16.1&&time<19&&advance===0)time=15.6;
   if(!opened&&advance>0&&time>16.1)time=16.1;

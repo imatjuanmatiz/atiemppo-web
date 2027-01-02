@@ -11,7 +11,7 @@ def page(path):
 for prefix in ('', '/en'):
     home = page(prefix)
     routes = [prefix + '/' + key + '/' for key in (
-        'sicetac', 'workshop' if prefix else 'formacion-ia', 'consultoria',
+        'sicetac', 'formacion-ia', 'consultoria',
         'reportes', 'agentes', 'atica')]
     for selector in ['#explorar nav a', '#herramientas .paso .acciones a']:
         assert [a['href'] for a in home.select(selector)] == routes, selector

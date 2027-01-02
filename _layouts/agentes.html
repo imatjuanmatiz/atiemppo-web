@@ -42,6 +42,7 @@
 {% include header.html lang=page.lang %}
 <main class="home-2027 ag-list" id="main-content">
 {% include agentes-cinco.html %}
+{% include decision-cards.html topic="agents" lang=page.lang %}
 <section class="h27-section h27-section--alt" id="vial-core"><div class="container ag-pair">
 <header class="h27-section-head"><p class="eyebrow">01 · {{ c.road }}</p><h2>Vial Core</h2></header>
 <div class="copy"><p>{{ c.road_text }}</p><p>{{ c.route }}</p>
@@ -81,6 +82,7 @@
 {% endif %}
 <a class="h27-btn h27-btn--primary" data-track-cta="agentes_banco" hreflang="es" href="/banco-de-conocimiento/">{% if page.lang == 'es' %}Conoce el Banco de Conocimiento{% else %}Explore the Knowledge Bank (Spanish){% endif %} →</a>
 </div></div></section>
+{% include field-case.html %}
 </main>
 {% include footer.html %}
 </body></html>

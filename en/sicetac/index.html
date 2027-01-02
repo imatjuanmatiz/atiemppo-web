@@ -97,6 +97,7 @@ translations:
 <main id="main-content">
   {% include sicetac-demo.html lang="en" guide=true %}
 
+  {% include decision-cards.html topic="cost" lang="en" %}
   <section class="seo-section" id="que-hacemos" aria-labelledby="que-hacemos-titulo">
     <div class="seo-wrap">
       <h2 id="que-hacemos-titulo">What we do with SICETAC</h2>
@@ -107,22 +108,14 @@ translations:
         <li><a class="btn btn-primary" href="/en/sicetac-al-instante/">How SICETAC Instant works</a></li>
         <li><a class="btn btn-outline" href="{{ site.data.sicetac.whatsapp_url_en }}">Look up SICETAC on WhatsApp</a></li>
       </ul>
-      <ul class="sicetac-links">
-        <li><a href="/en/sicetac-api/">SICETAC API</a></li>
-        <li><a href="/en/cursos/">AI courses for data, teams and agents</a></li>
-        <li><a href="/en/consultoria/">Consulting with your network’s data</a></li>
-        <li><a href="/en/base-completa-sicetac/">Full SICETAC database</a></li>
-        <li><a href="/en/indices-sicetac/">SICETAC index for your network</a></li>
-        <li><a href="/indice-red-sicetac/#simulador" hreflang="es">Network index simulator</a></li>
-        <li><a href="https://sicetac-lab.vercel.app/" hreflang="es" rel="noopener noreferrer">SICETAC Lab, manual calculation</a></li>
-      </ul>
+      <p><a href="/indice-red-sicetac/#simulador" hreflang="es">Network index simulator (ES)</a></p>
     </div>
   </section>
 
   <section class="seo-section seo-soft" id="reportes" aria-labelledby="reportes-titulo">
     <div class="seo-wrap">
       <h2 id="reportes-titulo">Living reports</h2>
-      <p>Public ATIEMPPO reports on SICETAC. A report enters this list when the catalogue marks it with the topic <code>sicetac</code>, so the list updates with the data rather than with fixed text. The reports themselves are in Spanish.</p>
+      <p>Check the source and reporting period before comparing routes. Reports are in Spanish.</p>
       {% assign sicetac_reports = site.data.reportes | where_exp: "item", "item.topics contains 'sicetac'" | sort: "updated_at" | reverse %}
       {% if sicetac_reports.size > 0 %}
       <ul class="sicetac-list">
@@ -146,7 +139,7 @@ translations:
   <section class="seo-section" id="articulos" aria-labelledby="articulos-titulo">
     <div class="seo-wrap">
       <h2 id="articulos-titulo">Articles on SICETAC</h2>
-      <p>English notes, from newest to oldest. <code>sicetac</code> is the canonical tag. A note is included if it carries one of the ways people write the search.</p>
+      <p>Recent articles on costs and changes in road freight.</p>
       {% assign english_posts = site.posts | where: "lang", "en" %}
       <ul class="sicetac-list">
         {% assign shown_posts = 0 %}
@@ -168,7 +161,7 @@ translations:
         {% endfor %}
       </ul>
       {% if shown_posts == 0 %}
-      <p>There are no English notes with the sicetac tag yet. The Spanish notes are on <a href="/sicetac/#articulos" hreflang="es">the Spanish guide</a>.</p>
+      <p>No English articles are available yet. The Spanish notes are on <a href="/sicetac/#articulos" hreflang="es">the Spanish guide</a>.</p>
       {% endif %}
     </div>
   </section>

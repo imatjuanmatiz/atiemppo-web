@@ -1,0 +1,106 @@
+---
+layout: none
+translations:
+  es: /formacion-ia/
+  en: /en/formacion-ia/
+lang: en
+permalink: /en/formacion-ia/
+title: AI training for teams and executives | ATIEMPPO
+description: Compare a two-hour team workshop with individual AI training for executives. Learn from the agents we built and tested in 2026.
+---
+{%- assign canonical = page.url | absolute_url -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% include analytics.html %}
+  <title>{{ page.title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="alternate" hreflang="es" href="https://atiemppo.com/formacion-ia/">
+  <link rel="alternate" hreflang="en" href="https://atiemppo.com/en/formacion-ia/">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:site_name" content="ATIEMPPO">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="{{ '/assets/images/home/cursos-taller-1152.webp' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | escape }}">
+  <meta name="twitter:description" content="{{ page.description | escape }}">
+  <meta name="twitter:image" content="{{ '/assets/images/home/cursos-taller-1152.webp' | absolute_url }}">
+  <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site-foundation.css?v=20261021">
+  <link rel="stylesheet" href="/assets/css/home-2026.css">
+  <link rel="stylesheet" href="/assets/css/home-2027.css?v=20261209">
+  <link rel="stylesheet" href="/assets/css/formacion-ia.css?v=20261212">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "inLanguage": "en",
+    "name": {{ page.title | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "url": "{{ canonical }}",
+    "isPartOf": {"@id": "https://atiemppo.com/#website"},
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"AI workshop for teams","url":"https://atiemppo.com/en/workshop/"},
+        {"@type":"ListItem","position":2,"name":"Individual AI training for executives","url":"https://atiemppo.com/en/sesion-personalizada/"}
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  {% include header.html %}
+  <main class="home-2027" id="main-content">
+    <div class="container formacion-ia">
+      <div class="formacion-intro">
+        <div><h1 style="margin-bottom:18px">AI training <span>for your team or for you</span></h1>
+          <p>Practise with your team or work one-on-one with Juan Pablo Matiz on your own reports.</p>
+          <a class="h27-link" href="#opciones" data-track-cta="formacion_pedir_pdf">Compare both options <span aria-hidden="true">↓</span></a>
+        </div>
+        {% include taller-conocimiento.html lang="en" %}
+      </div>
+      <div class="formacion-rutas" id="opciones">
+        <article class="formacion-ruta">
+          <div class="formacion-portada">
+            <div>
+              <p class="eyebrow">For teams</p>
+              <h2>AI and data workshop</h2>
+            </div>
+            <img src="/assets/images/formacion/taller.webp" width="720" height="540" alt="Team members practise on their computers with a facilitator.">
+          </div>
+          <div class="formacion-contenido">
+            <p class="formacion-duracion">2 hours · In person or online</p>
+            <p>Work through a familiar case with Bruno and other agents. Each participant chooses one action and a way to check the result.</p>
+            <a class="h27-link" href="/en/workshop/" data-track-cta="formacion_ver_workshop">Explore the workshop <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="formacion-ruta">
+          <div class="formacion-portada">
+            <div>
+              <p class="eyebrow">For executives</p>
+              <h2>Individual training</h2>
+            </div>
+            <img src="/assets/images/formacion/directivos.webp" width="720" height="480" alt="An executive works with the facilitator on her computer.">
+          </div>
+          <div class="formacion-contenido">
+            <p class="formacion-duracion">2 hours in person and two 1-hour online follow-ups</p>
+            <p>Define your challenge with Bruno on WhatsApp. Apply the DATO method on your computer and leave with a roadmap for using AI in your company.</p>
+            <a class="h27-link" href="/en/sesion-personalizada/" data-track-cta="formacion_ver_directivos">Explore individual training <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+    {% include decision-cards.html topic="training" lang=page.lang %}
+    <p class="container"><a class="h27-link" href="/en/cursos/">Explore courses on data analysis, teams and agents →</a></p>
+    <p class="container"><a href="/formacion-ia/#pedir-ficha" hreflang="es">Request programme PDFs and pricing in Spanish →</a></p>
+  </main>
+  {% include footer.html %}
+</body>
+</html>

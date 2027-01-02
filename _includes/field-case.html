@@ -1,0 +1,35 @@
+<section class="field-case container" id="operacion-en-campo" aria-labelledby="field-title">
+<style>
+.field-case{margin-block:clamp(36px,6vw,84px);color:#0b1526}
+.field-case .fc-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px);align-items:center}
+.field-case h2{font-size:clamp(32px,3.35vw,52px);line-height:1.08;letter-spacing:-.045em;margin:14px 0 22px}
+.field-case p{line-height:1.55;margin:0 0 16px}
+.field-case ol{list-style:none;padding:0;margin:0;counter-reset:step}
+.field-case li{position:relative;padding:0 0 24px 54px;counter-increment:step}
+.field-case li:last-child{padding-bottom:0}
+.field-case li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#204ee2;color:white;font-size:14px;font-weight:650}
+.field-case li:not(:last-child):after{content:"";position:absolute;left:17px;top:36px;height:calc(100% - 36px);border-left:2px dotted #91afff}
+.field-case h3{margin:0 0 5px;font-size:21px;letter-spacing:-.025em}
+.field-case li p{margin:0;color:#42536b}
+.field-case .fc-total{border-top:1px solid #c6d6fc;margin-top:24px;padding-top:20px}
+.field-case strong{color:#204ee2;display:block;font-size:clamp(28px,2.7vw,42px);letter-spacing:-.04em;line-height:1.16;margin-bottom:6px}
+@media(max-width:760px){.field-case .fc-layout{grid-template-columns:1fr}}
+</style>
+<div class="fc-layout">
+{% if page.lang == 'es' %}
+<div><p class="eyebrow">Caso de aplicación · Operación en campo</p>
+<h2 id="field-title">Del registro en campo al pago de incentivos</h2>
+<p>Desde hace más de ocho años acompañamos a una empresa en la gestión de su programa de incentivos. Desarrollamos una aplicación web y móvil que conecta la información recogida en campo con los puntajes y los pagos a terceros.</p>
+<p class="fc-total"><strong>Más de $2.000 millones COP</strong>Gestionamos estos pagos a terceros en 2026 por premios y bonificaciones.</p></div>
+<ol><li><h3>Captura en campo</h3><p>El equipo registra la información de cada actividad desde el celular o la web.</p></li>
+<li><h3>Cálculo de puntajes</h3><p>La aplicación convierte los registros en puntos según las reglas del programa.</p></li>
+<li><h3>Premios y bonificaciones</h3><p>Con los puntajes obtenidos se determinan los incentivos y gestionamos el proceso de pago a los beneficiarios.</p></li></ol>
+{% else %}
+<div><p class="eyebrow">Case study · Field operations</p><h2 id="field-title">From field records to incentive payments</h2>
+<p>For more than eight years, we have helped a company manage its incentive programme. We built a web and mobile app that connects field records, scores and third-party payments.</p>
+<p class="fc-total"><strong>Over COP 2 billion</strong>in third-party payments we managed in 2026 for prizes and bonuses.</p></div>
+<ol><li><h3>Field data collection</h3><p>The team records each activity on a phone or through the web app.</p></li>
+<li><h3>Scoring</h3><p>The app assigns points to each record using the programme rules.</p></li>
+<li><h3>Prizes and bonuses</h3><p>Scores determine incentives. We manage the payment process for recipients.</p></li></ol>
+{% endif %}
+</div></section>

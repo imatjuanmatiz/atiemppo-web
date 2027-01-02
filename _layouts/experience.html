@@ -38,6 +38,7 @@
       {% endif %}
     </div>
   </section>
+  {% if page.experience == 'personal' %}{% include decision-cards.html topic="training" lang=page.lang personal=true %}{% endif %}
   {% if page.experience == 'conferences' %}
   <section class="charlas-board" id="trayectoria" aria-labelledby="charlas-title">
     <div class="container">

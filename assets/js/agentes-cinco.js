@@ -135,7 +135,7 @@ function draw(dt){
  if(small)for(const box of masks)c.clearRect(...box);
  for(let i=0;i<6;i++){weights[i]=mix(weights[i],i===step?1:0,dt&&running?1-exp(-dt*6):1);icon(i,time,q)}
 }
-function tick(now){const dt=Math.min(.1,(now-last)/1000);time=(time+dt)%28;last=now;draw(dt);raf=requestAnimationFrame(tick)}
+function tick(now){const dt=Math.max(0,Math.min(.1,(now-last)/1000));time=(time+dt)%28;last=now;draw(dt);raf=requestAnimationFrame(tick)}
 function sync(){
  cancelAnimationFrame(raf);button.textContent=running?'Ⅱ':'▶';button.setAttribute('aria-label',running?(es?'Pausar animación':'Pause animation'):(es?'Reproducir animación':'Play animation'));draw(0);
  if(running&&visible&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick)}

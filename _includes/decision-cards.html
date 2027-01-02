@@ -1,0 +1,75 @@
+{% assign en_cards = false %}{% if include.lang == 'en' %}{% assign en_cards = true %}{% endif %}
+<style>
+.at-decisions{width:min(1120px,91%);margin:clamp(32px,5vw,72px) auto;color:#0b1526;font-family:"Instrument Sans",Arial,sans-serif}
+.at-decisions h2{font-size:clamp(26px,3vw,38px);line-height:1.12;letter-spacing:-.035em;margin:0 0 16px}
+.at-decisions p{line-height:1.55;max-width:78ch;margin:10px 0;color:#344765;font-size:17px}
+.at-decisions a{color:#204ee2;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.at-decisions a:focus-visible{outline:3px solid #204ee2;outline-offset:3px}
+.at-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.at-choice article{padding:clamp(18px,2vw,28px);border:1px solid #cfdbf3;border-radius:18px;background:white}
+.at-choice h3{font-size:22px;line-height:1.2;margin:0;color:#204ee2}
+@media(min-width:900px){.at-choice.three{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:899px){.at-choice.three{grid-template-columns:1fr}}
+@media(max-width:680px){.at-choice{grid-template-columns:1fr}}
+</style>
+{% if include.topic == 'cost' %}
+<section class="at-decisions" id="siguiente-paso" aria-labelledby="siguiente-paso-titulo">
+{% if en_cards %}
+<h2 id="siguiente-paso-titulo">Choose a tool for your task</h2>
+<div class="at-choice">
+<article><h3>Look up a trip</h3><p>Use SICETAC Instant on <a href="{{ site.data.sicetac.whatsapp_url_en }}">WhatsApp</a> or <a href="https://sicealinstante.vercel.app/">the web (ES)</a>. For ChatGPT, explore <a href="/en/atica/#atica-sice">ATICA-SICE</a>.</p><p><a href="{{ site.data.portal_offer.register_url }}">Create a free portal account</a>.</p></article>
+<article><h3>Simulate costs</h3><p>What if unloading takes two extra hours or diesel prices rise? Change one input at a time in <a href="https://sicetac-lab.vercel.app/">SICETAC Lab (ES)</a> and compare it with the official reference.</p></article>
+<article><h3>Analyse a network</h3><p>Track <a href="/en/indices-sicetac/">SICETAC indices</a> and explore free <a href="/en/reportes/">Living Reports</a>. Compare reference costs with estimated market rates for the same period.</p></article>
+<article><h3>Integrate and learn</h3><p>Request a quote for the <a href="/en/base-completa-sicetac/">database</a>, <a href="/en/sicetac-api/">API</a> or <a href="/en/consultoria/">specialist support</a>. Explore the <a href="/banco-de-conocimiento/" hreflang="es">Knowledge Bank (ES)</a> and <a href="/en/workshop/">team training</a>.</p></article>
+{% else %}
+<h2 id="siguiente-paso-titulo">¿Qué necesitas hacer con el SICETAC?</h2>
+<div class="at-choice">
+<article><h3>Consultar</h3><p>Con SICETAC al Instante puedes consultar una ruta por <a href="{{ site.data.sicetac.whatsapp_url }}">WhatsApp</a> o <a href="https://sicealinstante.vercel.app/">en la web</a>. Si usas ChatGPT, conoce <a href="/atica/#atica-sice">ATICA-SICE</a>.</p><p><a href="{{ site.data.portal_offer.register_url }}">Crea tu cuenta gratuita en el portal</a>.</p></article>
+<article><h3>Simular</h3><p>¿Qué cambia si el descargue tarda dos horas más o sube el ACPM? Ajusta una variable a la vez en <a href="https://sicetac-lab.vercel.app/">SICETAC Lab</a> y compara cada escenario con la referencia oficial.</p></article>
+<article><h3>Analizar</h3><p>Sigue los <a href="/indices-sicetac/">índices SICETAC</a> y consulta gratis los <a href="/reportes/">Reportes Vivos</a>. Compara la referencia con el valor estimado en plaza para el mismo período.</p></article>
+<article><h3>Integrar y aprender</h3><p>Solicita una cotización para la <a href="/base-completa-sicetac/">base completa</a>, la <a href="/sicetac-api/">API</a> o el <a href="/consultoria/">acompañamiento especializado</a>. Conoce el <a href="/banco-de-conocimiento/">Banco de Conocimiento</a> y la <a href="/formacion-ia/">formación para tu equipo</a>.</p></article>
+{% endif %}
+</div></section>
+{% elsif include.topic == 'consult' %}
+<section class="at-decisions">
+{% if en_cards %}
+<h2>What decision will you take to the committee?</h2>
+<p>Three illustrative cases. Our agents bring together comparable sources. Consultants check assumptions with your team and document the recommendation so you can repeat the analysis.</p>
+<div class="at-choice three">
+<article><h3>Profitability</h3><p>Is the industry facing the same margin squeeze? Compare similar companies over the same period and separate price changes from operating costs.</p></article>
+<article><h3>Freight budget</h3><p>How much should you budget next year? Test volume, fuel and waiting time by route to see which assumptions matter most.</p></article>
+<article><h3>Network design</h3><p>Where should a new distribution centre go? Compare distance, capacity and delivery times for each location before choosing one.</p></article>
+{% else %}
+<h2>¿Qué decisión necesitas llevar al comité?</h2>
+<p>Estos tres casos son ilustrativos. Nuestros agentes reúnen fuentes comparables. Los consultores aportan su experiencia, validan los supuestos con tu equipo y documentan la recomendación para que puedan repetir el análisis.</p>
+<div class="at-choice three">
+<article><h3>Rentabilidad</h3><p>¿El margen cayó también en tu industria? Comparamos empresas similares en el mismo período y separamos el efecto de los precios y los costos de operación.</p></article>
+<article><h3>Presupuesto de transporte</h3><p>¿Cuánto reservar para el próximo año? Probamos cambios de volumen, combustible y tiempos de espera por ruta para identificar qué mueve el presupuesto.</p></article>
+<article><h3>Diseño de red logística</h3><p>¿Dónde abrir un centro de distribución? Contrastamos distancias, capacidad y tiempos de entrega para evaluar qué ubicación cumple la promesa de servicio.</p></article>
+{% endif %}
+</div></section>
+{% elsif include.topic == 'agents' %}
+<section class="at-decisions">
+{% if en_cards %}
+<h2>How Bruno checks an answer</h2><p>Ask about a route and Bruno can turn to specialists in costs and road conditions. The <a href="/banco-de-conocimiento/">Logistics Knowledge Bank (ES)</a> gives them context to explain the sources and dates behind each figure.</p>
+<p><a href="/en/sicetac-al-instante/">SICETAC Instant</a> handles web and WhatsApp queries. <a href="/en/atica/#atica-sice">ATICA-SICE</a> connects to ChatGPT and MCP. The <a href="/en/atica/">ÁTICA pilot</a> connects shippers’ and carriers’ agents.</p>
+<p><a href="#operacion-en-campo">Case study · From field records to incentive payments ↓</a></p>
+{% else %}
+<h2>¿Cómo llega Bruno a una respuesta?</h2><p>Cuando preguntas por una ruta, Bruno puede consultar a los especialistas en costos y novedades viales. El <a href="/banco-de-conocimiento/">Banco de Conocimiento Logístico</a> les da contexto para explicar de dónde sale cada cifra y a qué fecha corresponde.</p>
+<p><a href="/sicetac-al-instante/">SICETAC al Instante</a> atiende consultas por web y WhatsApp. <a href="/atica/#atica-sice">ATICA-SICE</a> se conecta por ChatGPT y MCP. El <a href="/atica/">piloto de ÁTICA</a> conecta agentes de generadores de carga y transportadoras.</p>
+<p><a href="#operacion-en-campo">Caso de aplicación · Del registro en campo al pago de incentivos ↓</a></p>
+{% endif %}
+</section>
+{% else %}
+<section class="at-decisions">
+{% if en_cards %}
+<h2>Your team keeps the know-how</h2><p>In 2026 we built and tested our own agents. We teach what we learned along the way, from selecting sources to checking answers. You document the steps so you can use them again at work.</p>
+{% unless include.personal %}<p>The team workshop includes live practice. An additional month with Bruno on WhatsApp is optional and contracted separately. We confirm group size, setup, timing and data isolation before making an offer.</p>{% endunless %}
+<p>Juan Pablo Matiz also speaks at events and board meetings. <a href="https://juanmatiz.com/conferencias/">Explore his speaking experience (ES) →</a></p>
+{% else %}
+<h2>Tu conocimiento se queda en casa</h2><p>En 2026 construimos y probamos nuestros propios agentes. Enseñamos lo que aprendimos al elegir fuentes, detectar errores y verificar respuestas. Trabajas con una tarea real y documentas los pasos para repetirla en tu empresa.</p>
+{% unless include.personal %}<p>El taller incluye práctica en vivo. El mes posterior con Bruno por WhatsApp es opcional y se contrata aparte. Antes de ofrecerlo validamos cupo, modalidad, plazo y aislamiento de los datos del grupo.</p>{% endunless %}
+<p>Juan Pablo Matiz también ofrece conferencias para eventos y juntas directivas. <a href="https://juanmatiz.com/conferencias/">Conoce su trayectoria como conferencista →</a></p>
+{% endif %}
+</section>
+{% endif %}

@@ -154,7 +154,7 @@
   if (!floating || !main) return;
 
   var mobile = window.matchMedia("(max-width: 767px)");
-  var selector = 'a[href],button,input:not([type="hidden"]),select,textarea,summary,[role="button"],[role="tab"]';
+  var selector = '.formacion-ruta,.at-decisions p,.at-decisions h2,.formacion-intro,.field-case li,.field-case p,.at-lines article,.at-choice article,a[href],button,input:not([type="hidden"]),select,textarea,summary,[role="button"],[role="tab"]';
   var targets = new Set();
   var visible = new Set();
   var refreshTargets = true;

@@ -1,5 +1,8 @@
 ---
 layout: none
+translations:
+  es: /formacion-ia/
+  en: /en/formacion-ia/
 lang: es
 permalink: /formacion-ia/
 title: Formación en IA para equipos y directivos | ATIEMPPO
@@ -14,6 +17,8 @@ description: Compara el workshop de IA para empresas y el entrenamiento personal
   {% include analytics.html %}
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
+  <link rel="alternate" hreflang="es" href="https://atiemppo.com/formacion-ia/">
+  <link rel="alternate" hreflang="en" href="https://atiemppo.com/en/formacion-ia/">
   <link rel="canonical" href="{{ canonical }}">
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ page.description | escape }}">
@@ -92,6 +97,7 @@ description: Compara el workshop de IA para empresas y el entrenamiento personal
         </article>
       </div>
     </div>
+    {% include decision-cards.html topic="training" lang=page.lang %}
     <p class="container"><a class="h27-link" href="/cursos/">Ver cursos de análisis de datos, equipos y agentes →</a></p>
     {% include solicitud-ficha.html ruta="comparar" %}
   </main>
